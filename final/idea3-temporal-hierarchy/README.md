@@ -6,6 +6,7 @@ without moving or breaking the frozen baseline:
 - Midterm tree: `baseline/VL-temporal-boundary/`
 - Midterm search/reader: `SaiChaganty/idea3_search_reader/`
 - Integrated final plan: [`EXECUTION_PLAN.md`](EXECUTION_PLAN.md)
+- Search/reader handoff: [`SAI_HANDOFF.md`](SAI_HANDOFF.md)
 
 The new code adds context-aware `windowed_h0` boundaries, sequential per-video
 processing, resumable archive-by-archive Video-MME downloads, and structural
@@ -85,6 +86,11 @@ Sai receives tree JSON rather than regenerating tree embeddings. Sai owns:
 If search or reader work is not ready, tree generation and auditing can finish
 independently. Record the handoff directory and configuration; do not add search
 logic to the tree notebooks as an emergency workaround.
+
+The streaming downloader is intentionally specific to Video-MME's official ZIP
+layout. The per-video runtime is dataset-independent. CG-Bench and LVBench need
+their own local-path manifest adapter; the exact interface and ownership notes
+are in `SAI_HANDOFF.md`.
 
 ## Local tests
 
