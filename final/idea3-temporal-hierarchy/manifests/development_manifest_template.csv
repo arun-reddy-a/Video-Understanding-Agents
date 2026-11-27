@@ -1,0 +1,2 @@
+video_id,video_path,subtitle_path,asset_id
+example_001,/content/datasets/example/video.mp4,/content/datasets/example/subtitles.srt,optional_source_id

@@ -125,6 +125,7 @@ def process_assets(
     config: FinalTreeConfig,
     runtime: TreeRuntime | None = None,
     continue_on_error: bool = True,
+    cache_dir: str | Path | None = None,
 ) -> tuple[list[Path], list[tuple[str, str]]]:
     """Process local assets sequentially with one shared encoder runtime."""
     active_runtime = runtime or load_runtime(config)
@@ -133,7 +134,7 @@ def process_assets(
     for number, asset in enumerate(assets, 1):
         print(f"[{number}/{len(assets)}] {asset.video_id}: {config.boundary_method}/{config.mode}")
         try:
-            written.append(process_video(asset, config, active_runtime))
+            written.append(process_video(asset, config, active_runtime, cache_dir=cache_dir))
         except Exception as exc:
             failures.append((asset.video_id, str(exc)))
             LOG.exception("Failed to process %s", asset.video_id)
