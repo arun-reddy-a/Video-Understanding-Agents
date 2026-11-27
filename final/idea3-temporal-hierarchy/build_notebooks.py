@@ -89,17 +89,15 @@ fail, save the full traceback and stop; do not spend GPU time on indexing.
 def build_indexing() -> dict:
     return notebook([
         markdown(r'''
-# Idea 3 final - 02 streaming tree indexing
+# Idea 3 final - 02 Stage A development tree matrix
 
 **Owner: Sanay.** Run this after notebook 01 passes.
 
-This notebook downloads one official Video-MME archive at a time, extracts only
-the selected videos, processes one video at a time, saves trees and embedding
-caches to Google Drive, deletes the MP4, and deletes the archive. The progress
-file allows a later Colab session to resume.
-
-Start with `LIMIT = 1`. Audit that result in notebook 03. Then return here and
-raise the limit. A full run can take many GPU hours.
+This notebook implements Phase 2 and Stage A of `EXECUTION_PLAN.md`. It reads a
+development-only local-path manifest and generates the frozen adjacent-H0
+baselines plus windowed-H0 radii 1, 2, and 4 for video-only and multimodal
+trees. It does not use the old 24-video EDA sample and does not tune on
+Video-MME test questions.
 '''),
         code(SETUP),
         code(r'''
@@ -107,17 +105,15 @@ from google.colab import drive
 drive.mount("/content/drive")
 '''),
         markdown(r'''
-## Configuration
+## Required development manifest
 
-- Keep `LIMIT = 1` for the first run.
-- `windowed_h0` is the new method. Use `adjacent_h0` only for the frozen midterm
-  comparison on the same selection.
-- Radius 2 is a starting development setting, not a test-set choice.
-- Outputs and caches persist in Drive. Large videos remain in `/content` and are
-  deleted after each successful or failed attempt.
+Before running, stage the shared CG-Bench validation and/or LVBench training
+development videos in `/content` and create the CSV below. Do not point it at a
+test split. LVBench rows may leave `subtitle_path` empty; their primary Stage A
+run should use the video-only condition. Multimodal conditions require the
+subtitle file named in the manifest.
 '''),
         code(r'''
-import csv
 import sys
 from pathlib import Path
 
@@ -125,61 +121,33 @@ REPO = Path("/content/Video-Understanding-Agents")
 IDEA_DIR = REPO / "final" / "idea3-temporal-hierarchy"
 sys.path.insert(0, str(IDEA_DIR / "scripts"))
 
-SOURCE_SELECTION = REPO / "analysis/VL-temporal-boundary/manifests/long_stratified_24.csv"
-ACTIVE_SELECTION = Path("/content/idea3_active_selection.csv")
-LIMIT = 1  # Change to 24 only after the one-video run passes notebook 03.
+MANIFEST = Path("/content/development_manifest.csv")
+OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/development")
+DATASET_DIR = Path("/content/development-data")
 
-OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results")
-WORK_DIR = Path("/content/idea3-video-work")
-BOUNDARY_METHOD = "windowed_h0"  # or "adjacent_h0" for the midterm comparison
-CONTEXT_RADIUS = 2
-MODE = "multimodal"
-
-with SOURCE_SELECTION.open(newline="", encoding="utf-8-sig") as source:
-    rows = list(csv.DictReader(source))[:LIMIT]
-with ACTIVE_SELECTION.open("w", newline="", encoding="utf-8") as target:
-    writer = csv.DictWriter(target, fieldnames=rows[0].keys())
-    writer.writeheader(); writer.writerows(rows)
-print(f"Prepared {len(rows)} videos in {ACTIVE_SELECTION}")
+print((IDEA_DIR / "manifests/development_manifest_template.csv").read_text())
+assert MANIFEST.is_file(), (
+    f"Create {MANIFEST} from the printed template using development-only local paths."
+)
 '''),
         code(r'''
-from stream_videomme import stream_selected_videos
-from windowed_tree import FinalTreeConfig
+from stage_a_matrix import run_stage_a
 
-config = FinalTreeConfig(
-    dataset_dir=str(WORK_DIR),
-    output_dir=str(OUTPUT_DIR),
-    mode=MODE,
-    boundary_method=BOUNDARY_METHOD,
-    context_radius=CONTEXT_RADIUS,
-    max_videos=None,
-)
-progress = stream_selected_videos(
-    ACTIVE_SELECTION,
-    WORK_DIR,
-    config,
-    delete_archives=True,
-    delete_videos=True,
-    continue_on_error=True,
-)
-progress
+summary = run_stage_a(MANIFEST, OUTPUT_DIR, DATASET_DIR, continue_on_error=True)
+summary
 '''),
         code(r'''
 import json
-from stream_videomme import progress_path
-checkpoint = progress_path(OUTPUT_DIR, config)
-print(checkpoint.read_text() if checkpoint.exists() else "No progress file")
-print("Remaining temporary files:", [p.name for p in WORK_DIR.glob("*")])
+print((OUTPUT_DIR / "stage_a_summary.json").read_text())
+assert summary["complete"], "Stage A is incomplete; inspect failures before handoff."
 '''),
         markdown(r'''
 ## Stop/checkpoint
 
-Open notebook 03 and audit the generated tree before increasing `LIMIT` or
-changing the context radius. Do not tune a setting using final test accuracy.
-
-To resume after a disconnect, rerun this notebook with the same output directory
-and configuration. Each method/radius has a separate progress checkpoint;
-existing trees are skipped and partial archive downloads are resumed.
+Open notebook 03 to summarize and verify all eight conditions. Tree structure
+alone can reject invalid or pathological configurations, but the final radius
+must be frozen jointly using development evidence coverage or downstream
+development quality. Do not use final-test accuracy to choose it.
 '''),
     ])
 
@@ -189,9 +157,8 @@ def build_audit() -> dict:
         markdown(r'''
 # Idea 3 final - 03 audit generated trees
 
-**Owner: Sanay.** Run this after every one-video smoke index and after each
-development tree batch. It checks hierarchy invariants and creates CSV summaries
-that can be shared with Sai.
+**Owner: Sanay.** Run this after notebook 02. It verifies the complete Stage A
+matrix and creates one compact summary for Sai.
 '''),
         code(SETUP),
         code(r'''
@@ -200,45 +167,47 @@ drive.mount("/content/drive")
 '''),
         code(r'''
 import sys
+import json
 from pathlib import Path
 import pandas as pd
 
 REPO = Path("/content/Video-Understanding-Agents")
 IDEA_DIR = REPO / "final" / "idea3-temporal-hierarchy"
 sys.path.insert(0, str(IDEA_DIR / "scripts"))
-from audit_trees import audit_directory, compare_directories, write_csv
+from audit_trees import audit_directory
 
-OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results")
-MODE = "multimodal"
-NEW_DIR = OUTPUT_DIR / "trees/windowed_h0" / MODE
-OLD_DIR = OUTPUT_DIR / "trees/adjacent_h0" / MODE
-ANALYSIS_DIR = OUTPUT_DIR / "analysis"
-
-rows = audit_directory(NEW_DIR)
-audit_csv = write_csv(rows, ANALYSIS_DIR / "windowed_tree_audit.csv")
-display(pd.DataFrame(rows))
-assert rows, f"No trees found in {NEW_DIR}"
-assert all(row["valid"] for row in rows), "At least one tree failed its structural audit"
-print(f"All {len(rows)} trees valid; wrote {audit_csv}")
-'''),
-        code(r'''
-if OLD_DIR.exists():
-    comparisons = compare_directories(OLD_DIR, NEW_DIR, tolerance=10.0)
-    comparison_csv = write_csv(comparisons, ANALYSIS_DIR / "adjacent_vs_windowed.csv")
-    display(pd.DataFrame(comparisons))
-    print(f"Wrote {comparison_csv}")
-else:
-    print("No adjacent_h0 directory yet. This is expected for the first windowed smoke run.")
+OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/development")
+summary = json.loads((OUTPUT_DIR / "stage_a_summary.json").read_text())
+frames = []
+for condition in summary["conditions"]:
+    if not condition["applicable"]:
+        print(f"Skipping non-applicable condition {condition['condition']}")
+        continue
+    rows = audit_directory(condition["tree_dir"])
+    frame = pd.DataFrame(rows)
+    frame.insert(0, "condition", condition["condition"])
+    frames.append(frame)
+assert frames, "No applicable Stage A conditions were generated"
+combined = pd.concat(frames, ignore_index=True)
+display(combined)
+display(combined.groupby("condition").agg(
+    videos=("video_id", "count"), valid=("valid", "sum"),
+    mean_sections=("sections", "mean"),
+    mean_section_seconds=("mean_section_seconds", "mean"),
+    max_section_seconds=("max_section_seconds", "max"),
+))
+assert summary["complete"] and combined["valid"].all()
+combined.to_csv(OUTPUT_DIR / "analysis/stage_a_all_trees.csv", index=False)
 '''),
         markdown(r'''
 ## Decision/checkpoint
 
 Before scaling up, confirm:
 
-1. Every tree is valid.
-2. Section lengths are within the configured safeguards.
-3. The progress file records no unexplained failures.
-4. The work directory contains no leftover MP4 or video ZIP.
+1. All eight conditions contain the same development video IDs.
+2. Every tree is valid and section lengths respect the safeguards.
+3. Failures and indexing time are recorded in `stage_a_summary.json`.
+4. Radius selection is not made from final-test answers.
 
 After the development radius is frozen, give Sai the tree directory, config
 JSON, audit CSV, and selection manifest. Sai owns search/reader evaluation; this

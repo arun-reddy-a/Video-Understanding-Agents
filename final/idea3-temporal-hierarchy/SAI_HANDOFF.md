@@ -2,9 +2,12 @@
 
 ## What Sanay provides
 
-For every frozen tree condition, the handoff directory contains:
+The development handoff root is
+`MyDrive/MMML/video understanding/idea3_final_tree_results/development`.
+For every tree condition it contains:
 
-- One JSON tree per video under
+- One isolated condition directory such as
+  `conditions/windowed_h0_multimodal_r2/`; within it, JSON trees are under
   `trees/<boundary_method>/<tree_mode>/<video_id>.json`.
 - `config_<boundary_method>_<tree_mode>.json` with the exact tree settings.
 - A condition-specific `stream_progress_*.json` with completed videos and
@@ -12,7 +15,8 @@ For every frozen tree condition, the handoff directory contains:
 - `analysis/*_tree_audit.csv` proving hierarchy validity and summarizing tree
   size and leaf duration.
 - `analysis/adjacent_vs_windowed.csv` when both boundary methods exist.
-- The exact selection manifest used to generate the trees.
+- The exact `selection_manifest.csv`, `stage_a_config.json`, and
+  `stage_a_summary.json` used to generate the trees.
 
 New trees add top-level provenance fields, but the node schema is unchanged:
 
@@ -67,12 +71,11 @@ only dataset-specific part of Sanay's new code. The actual tree runtime in
 - optional local `subtitle_path`
 - optional source `asset_id`
 
-CG-Bench and LVBench need their own acquisition/manifest adapter before they can
-use the same tree runtime. That adapter is not silently approximated with the
-Video-MME downloader. If the team already has those datasets staged for the
-shared reader evaluation, pass their local paths into `VideoAsset` and reuse
-`process_assets`. Otherwise, record dataset acquisition as a shared evaluation
-dependency before promising a full three-dataset tree result.
+CG-Bench and LVBench acquisition is separate from this repository's tree code.
+Once staged for the shared reader evaluation, write a CSV with `video_id`,
+`video_path`, optional `subtitle_path`, and optional `asset_id`. Notebook 02 and
+`scripts/stage_a_matrix.py` consume this directly and generate all Stage A
+conditions without a dataset-specific downloader.
 
 LVBench has no subtitles, so it should use `mode="video_only"`. Missing
 Video-MME subtitle files automatically produce explicitly marked video-only
