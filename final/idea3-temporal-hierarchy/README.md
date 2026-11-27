@@ -43,8 +43,9 @@ Do not begin a full indexing run immediately. The intended sequence is:
 ## Storage behavior
 
 `02_stream_tree_indexing.ipynb` mounts Google Drive. Tree JSON, progress, and
-embedding caches are written to Drive. Source videos and archives use Colab's
-temporary `/content` storage.
+embedding caches are written under
+`MyDrive/MMML/video understanding/idea3_final_tree_results`. Source videos and
+archives use Colab's temporary `/content` storage.
 
 For each official archive, the driver:
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -9,14 +10,21 @@ NOTEBOOKS = ROOT / "notebooks"
 
 
 def markdown(text: str) -> dict:
-    return {"cell_type": "markdown", "metadata": {}, "source": text.strip().splitlines(True)}
+    source = text.strip()
+    return {"cell_type": "markdown", "id": _cell_id(source), "metadata": {},
+            "source": source.splitlines(True)}
 
 
 def code(text: str) -> dict:
+    source = text.strip()
     return {
-        "cell_type": "code", "execution_count": None, "metadata": {},
-        "outputs": [], "source": text.strip().splitlines(True),
+        "cell_type": "code", "id": _cell_id(source), "execution_count": None,
+        "metadata": {}, "outputs": [], "source": source.splitlines(True),
     }
+
+
+def _cell_id(source: str) -> str:
+    return hashlib.sha1(source.encode("utf-8")).hexdigest()[:12]
 
 
 def notebook(cells: list[dict]) -> dict:
@@ -121,7 +129,7 @@ SOURCE_SELECTION = REPO / "analysis/VL-temporal-boundary/manifests/long_stratifi
 ACTIVE_SELECTION = Path("/content/idea3_active_selection.csv")
 LIMIT = 1  # Change to 24 only after the one-video run passes notebook 03.
 
-OUTPUT_DIR = Path("/content/drive/MyDrive/idea3_final_tree_results")
+OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results")
 WORK_DIR = Path("/content/idea3-video-work")
 BOUNDARY_METHOD = "windowed_h0"  # or "adjacent_h0" for the midterm comparison
 CONTEXT_RADIUS = 2
@@ -200,7 +208,7 @@ IDEA_DIR = REPO / "final" / "idea3-temporal-hierarchy"
 sys.path.insert(0, str(IDEA_DIR / "scripts"))
 from audit_trees import audit_directory, compare_directories, write_csv
 
-OUTPUT_DIR = Path("/content/drive/MyDrive/idea3_final_tree_results")
+OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results")
 MODE = "multimodal"
 NEW_DIR = OUTPUT_DIR / "trees/windowed_h0" / MODE
 OLD_DIR = OUTPUT_DIR / "trees/adjacent_h0" / MODE
