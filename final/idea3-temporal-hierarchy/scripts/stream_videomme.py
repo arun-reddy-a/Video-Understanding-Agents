@@ -45,6 +45,13 @@ def _write_progress(path: Path, progress: dict) -> None:
     temporary.replace(path)
 
 
+def progress_path(output_dir: str | Path, config: FinalTreeConfig) -> Path:
+    """Return a condition-specific checkpoint so sweeps cannot skip each other."""
+    radius = config.context_radius if config.boundary_method == "windowed_h0" else 0
+    name = f"stream_progress_{config.boundary_method}_{config.mode}_r{radius}.json"
+    return Path(output_dir) / name
+
+
 def _is_complete(config: FinalTreeConfig, video_id: str) -> bool:
     expected = tree_output_path(config.output_dir, config, video_id)
     fallback = tree_output_path(
@@ -93,7 +100,7 @@ def stream_selected_videos(
     config.validate()
     records = read_selection(selection_csv)
     root = Path(work_dir); root.mkdir(parents=True, exist_ok=True)
-    progress_path = Path(config.output_dir) / "stream_progress.json"
+    checkpoint = progress_path(config.output_dir, config)
     progress = {
         "config": asdict(config),
         "selection_csv": str(selection_csv),
@@ -101,8 +108,8 @@ def stream_selected_videos(
         "failed": {},
         "missing_from_archives": [],
     }
-    if progress_path.is_file():
-        previous = json.loads(progress_path.read_text(encoding="utf-8"))
+    if checkpoint.is_file():
+        previous = json.loads(checkpoint.read_text(encoding="utf-8"))
         progress["completed"] = list(previous.get("completed", []))
         progress["failed"] = dict(previous.get("failed", {}))
 
@@ -147,7 +154,7 @@ def stream_selected_videos(
                         if delete_videos:
                             video_path.unlink(missing_ok=True)
                         progress["completed"] = sorted(completed)
-                        _write_progress(progress_path, progress)
+                        _write_progress(checkpoint, progress)
                     remaining.discard(asset_id)
         finally:
             if delete_archives:
@@ -155,7 +162,7 @@ def stream_selected_videos(
 
     progress["completed"] = sorted(completed)
     progress["missing_from_archives"] = sorted(remaining)
-    _write_progress(progress_path, progress)
+    _write_progress(checkpoint, progress)
     if remaining:
         raise RuntimeError(f"Selected assets were not found in official archives: {sorted(remaining)}")
     return progress

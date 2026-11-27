@@ -64,7 +64,7 @@ def test_streaming_processes_then_removes_video_and_archive(tmp_path, monkeypatc
     assert seen == {"video_existed": True, "subtitle_existed": True}
     assert not (tmp_path / "work" / "asset-a.mp4").exists()
     assert not (tmp_path / "work" / "videos_chunked_01.zip").exists()
-    assert (tmp_path / "out" / "stream_progress.json").is_file()
+    assert streaming.progress_path(config.output_dir, config).is_file()
 
 
 def test_completed_output_is_skipped_on_resume(tmp_path, monkeypatch):
