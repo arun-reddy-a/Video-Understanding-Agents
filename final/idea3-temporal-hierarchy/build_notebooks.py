@@ -239,7 +239,10 @@ MP4s and archives are deleted sequentially.
         code(SETUP),
         code(r'''
 from google.colab import drive
-drive.mount("/content/drive")
+if Path("/content/drive/MyDrive").is_dir():
+    print("Google Drive is already mounted.")
+else:
+    drive.mount("/content/drive")
 '''),
         code(r'''
 import shutil
