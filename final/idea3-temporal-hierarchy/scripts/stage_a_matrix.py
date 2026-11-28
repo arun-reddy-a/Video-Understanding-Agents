@@ -52,8 +52,15 @@ def load_manifest(path: str | Path) -> list[VideoAsset]:
     return assets
 
 
-def stage_a_conditions(base: FinalTreeConfig, output_root: str | Path) -> list[FinalTreeConfig]:
-    """Return the exact eight tree-only conditions preregistered in the plan."""
+def stage_a_conditions(
+    base: FinalTreeConfig,
+    output_root: str | Path,
+    radii: tuple[int, ...] = (1, 2, 3),
+) -> list[FinalTreeConfig]:
+    """Return adjacent baselines plus a configurable window-radius sweep."""
+    if not radii or any(radius < 1 for radius in radii):
+        raise ValueError("radii must contain positive integers")
+    radii = tuple(dict.fromkeys(radii))
     root = Path(output_root)
     specs = [
         ("adjacent_h0", mode, 0)
@@ -61,7 +68,7 @@ def stage_a_conditions(base: FinalTreeConfig, output_root: str | Path) -> list[F
     ] + [
         ("windowed_h0", mode, radius)
         for mode in ("video_only", "multimodal")
-        for radius in (1, 2, 3)
+        for radius in radii
     ]
     return [replace(
         base,
@@ -77,6 +84,7 @@ def run_stage_a(
     output_root: str | Path,
     dataset_dir: str | Path,
     continue_on_error: bool = True,
+    radii: tuple[int, ...] = (1, 2, 3),
 ) -> dict:
     """Run and audit Stage A, saving a resumable, machine-readable handoff."""
     assets = load_manifest(manifest_path)
@@ -84,7 +92,7 @@ def run_stage_a(
     root.mkdir(parents=True, exist_ok=True)
     shared_cache = root / "cache"
     base = FinalTreeConfig(dataset_dir=str(dataset_dir), output_dir=str(root))
-    conditions = stage_a_conditions(base, root)
+    conditions = stage_a_conditions(base, root, radii=radii)
     results: list[dict] = []
 
     # A mode-specific runtime is reused across its four boundary conditions.
@@ -143,6 +151,7 @@ def run_stage_a(
     frozen_manifest.write_bytes(Path(manifest_path).read_bytes())
     payload = {
         "stage": "A_tree_only_development",
+        "context_radii": list(dict.fromkeys(radii)),
         "selection_manifest": str(frozen_manifest),
         "shared_cache": str(shared_cache),
         "conditions": results,
@@ -164,10 +173,12 @@ def main() -> None:
     parser.add_argument("--output-root", required=True)
     parser.add_argument("--dataset-dir", required=True)
     parser.add_argument("--fail-fast", action="store_true")
+    parser.add_argument("--radii", nargs="+", type=int, default=[1, 2, 3])
     args = parser.parse_args()
     summary = run_stage_a(
         args.manifest, args.output_root, args.dataset_dir,
         continue_on_error=not args.fail_fast,
+        radii=tuple(args.radii),
     )
     print(json.dumps(summary, indent=2))
     if not summary["complete"]:

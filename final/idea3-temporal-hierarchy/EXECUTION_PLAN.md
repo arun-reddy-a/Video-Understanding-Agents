@@ -152,13 +152,15 @@ observations. Radius 2 is a fixed design choice, not selected using Video-MME
 answers. The existing grid, smoothing, persistence quantiles, and duration
 constraints remain unchanged.
 
-Generate radii 1, 2, and 3 as tree-only diagnostic outputs from the same cached
-embeddings. Their additional cost is small relative to decoding and encoding a
-video. Radius 2 remains the preregistered primary result; radii 1 and 3 are not
-used to select a better Video-MME reader score.
+Generate a small, explicitly configured radius sweep as tree-only diagnostic
+outputs from the same cached embeddings. Record the tested radii in the run
+configuration; an initial default such as 1/2/3 is operational rather than a
+methodological requirement. Their additional cost is small relative to decoding
+and encoding a video. Radius 2 remains the preregistered primary result; other
+radii are not used to select a better Video-MME reader score.
 
 If the frozen CG-Bench validation and LVBench training splits become available,
-the same radii 1, 2, and 3 support a development-only sensitivity analysis. This extension
+the recorded radius sweep supports a development-only sensitivity analysis. This extension
 may provide supporting sensitivity evidence and may nominate a setting for a
 future experiment, but it does not retroactively change the preregistered
 Video-MME radius-2 result.
@@ -309,9 +311,9 @@ viable configurations.
 | --- | --- | ---: | --- |
 | Midterm `adjacent_h0` | Video only | 0 | Frozen baseline |
 | Midterm `adjacent_h0` | Video + subtitles | 0 | Frozen baseline |
-| `windowed_h0` | Video only | 1, 3 | Tree-only sensitivity |
+| `windowed_h0` | Video only | Configured sweep except 2 | Tree-only sensitivity |
 | `windowed_h0` | Video only | 2 | Preregistered new tree |
-| `windowed_h0` | Video + subtitles | 1, 3 | Tree-only sensitivity |
+| `windowed_h0` | Video + subtitles | Configured sweep except 2 | Tree-only sensitivity |
 | `windowed_h0` | Video + subtitles | 2 | Preregistered main tree |
 
 Audit every generated tree and compare structural behavior and indexing cost.
@@ -324,8 +326,8 @@ evaluation.
 | --- | --- | ---: | --- |
 | Midterm `adjacent_h0` | Video only | 0 | Frozen baseline |
 | Midterm `adjacent_h0` | Video + subtitles | 0 | Frozen baseline |
-| `windowed_h0` | Video only | 1, 2, 3 | Window sweep |
-| `windowed_h0` | Video + subtitles | 1, 2, 3 | Main tree sweep |
+| `windowed_h0` | Video only | Configured sweep | Window sweep |
+| `windowed_h0` | Video + subtitles | Configured sweep | Main tree sweep |
 
 Run this table only after the frozen CG-Bench/LVBench development manifests are
 available. Reject configurations that violate hierarchy invariants, produce
@@ -401,8 +403,8 @@ Gate: all local unit tests pass without downloading videos or model weights.
 
 1. **Sanay:** Record radius 2 and all unchanged tree settings before reader
    results are observed.
-2. **Sanay:** Generate the eight Stage A1 tree conditions (two adjacent
-   baselines and radii 1/2/3 for both modes), reusing cached embeddings. Only
+2. **Sanay:** Generate two adjacent baselines plus the recorded radius sweep for
+   both modes, reusing cached embeddings. Only
    the two radius-2 windowed conditions enter the primary reader comparison.
 3. **Sanay:** Audit every tree for complete coverage, non-overlap, parent-child
    consistency, positive intervals, and reasonable leaf durations.
@@ -420,9 +422,9 @@ configuration is frozen. A null or negative downstream result is retained.
    and the LVBench training grid.
 2. Stage their media and create the local-path manifest documented in the
    README.
-3. Generate and audit the eight-condition Stage A2 matrix using cached
+3. Generate and audit the configured Stage A2 matrix using cached
    embeddings where possible.
-4. Compare radii 1, 2, and 3 using development evidence coverage, structural
+4. Compare the recorded radii using development evidence coverage, structural
    stability, and cost.
 5. Freeze any extension-specific setting before its external test run. Do not
    replace or relabel the preregistered Video-MME radius-2 result.

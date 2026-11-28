@@ -31,15 +31,24 @@ def test_load_manifest_supports_optional_subtitles(tmp_path):
 
 def test_stage_a_conditions_match_execution_plan_and_do_not_collide(tmp_path):
     base = FinalTreeConfig(str(tmp_path), str(tmp_path / "out"))
-    conditions = matrix.stage_a_conditions(base, tmp_path / "results")
+    conditions = matrix.stage_a_conditions(base, tmp_path / "results", radii=(1, 3, 5))
     keys = {(c.boundary_method, c.mode, c.context_radius) for c in conditions}
     assert len(conditions) == 8
     assert len({c.output_dir for c in conditions}) == 8
     assert ("adjacent_h0", "video_only", 0) in keys
     assert ("adjacent_h0", "multimodal", 0) in keys
     for mode in ("video_only", "multimodal"):
-        for radius in (1, 2, 3):
+        for radius in (1, 3, 5):
             assert ("windowed_h0", mode, radius) in keys
+
+
+def test_stage_a_conditions_reject_invalid_or_empty_radius_sweep(tmp_path):
+    base = FinalTreeConfig(str(tmp_path), str(tmp_path / "out"))
+    import pytest
+    with pytest.raises(ValueError):
+        matrix.stage_a_conditions(base, tmp_path / "results", radii=())
+    with pytest.raises(ValueError):
+        matrix.stage_a_conditions(base, tmp_path / "results", radii=(0, 2))
 
 
 def test_run_stage_a_writes_handoff_summary(tmp_path, monkeypatch):

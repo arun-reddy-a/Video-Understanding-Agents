@@ -95,7 +95,7 @@ def build_indexing() -> dict:
 
 This notebook implements Phase 2 and Stage A of `EXECUTION_PLAN.md`. It reads a
 development-only local-path manifest and generates the frozen adjacent-H0
-baselines plus windowed-H0 radii 1, 2, and 4 for video-only and multimodal
+baselines plus a recorded windowed-H0 radius sweep for video-only and multimodal
 trees. It does not use the old 24-video EDA sample and does not tune on
 Video-MME test questions.
 '''),
@@ -124,6 +124,7 @@ sys.path.insert(0, str(IDEA_DIR / "scripts"))
 MANIFEST = Path("/content/development_manifest.csv")
 OUTPUT_DIR = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/development")
 DATASET_DIR = Path("/content/development-data")
+RADII = (1, 2, 3)  # Diagnostic sweep; recorded in stage_a_summary.json.
 
 print((IDEA_DIR / "manifests/development_manifest_template.csv").read_text())
 assert MANIFEST.is_file(), (
@@ -133,7 +134,10 @@ assert MANIFEST.is_file(), (
         code(r'''
 from stage_a_matrix import run_stage_a
 
-summary = run_stage_a(MANIFEST, OUTPUT_DIR, DATASET_DIR, continue_on_error=True)
+summary = run_stage_a(
+    MANIFEST, OUTPUT_DIR, DATASET_DIR,
+    continue_on_error=True, radii=RADII,
+)
 summary
 '''),
         code(r'''
@@ -144,7 +148,7 @@ assert summary["complete"], "Stage A is incomplete; inspect failures before hand
         markdown(r'''
 ## Stop/checkpoint
 
-Open notebook 03 to summarize and verify all eight conditions. Tree structure
+Open notebook 03 to summarize and verify every configured condition. Tree structure
 alone can reject invalid or pathological configurations, but the final radius
 must be frozen jointly using development evidence coverage or downstream
 development quality. Do not use final-test accuracy to choose it.
@@ -204,7 +208,7 @@ combined.to_csv(OUTPUT_DIR / "analysis/stage_a_all_trees.csv", index=False)
 
 Before scaling up, confirm:
 
-1. All eight conditions contain the same development video IDs.
+1. All applicable conditions contain the same development video IDs.
 2. Every tree is valid and section lengths respect the safeguards.
 3. Failures and indexing time are recorded in `stage_a_summary.json`.
 4. Radius selection is not made from final-test answers.

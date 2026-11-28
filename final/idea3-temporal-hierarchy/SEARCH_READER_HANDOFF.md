@@ -5,7 +5,7 @@
 Read `HANDOFF_MANIFEST.json` first. Code and schema integration are ready. The
 currently stored video-616 tree is an infrastructure smoke artifact only. Do
 not begin the final comparison until `primary_data_ready` is `true` and
-all eight generated Video-MME tree-condition directories, audits, configurations,
+all configured Video-MME tree-condition directories, audits, configurations,
 and failure records are present.
 
 ## What Sanay provides

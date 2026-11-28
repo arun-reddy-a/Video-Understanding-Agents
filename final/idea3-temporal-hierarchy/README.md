@@ -42,8 +42,9 @@ Optional external extension:
    LVBench training grid) in `/content`.
 2. Copy `manifests/development_manifest_template.csv` to
    `/content/development_manifest.csv` and fill in local paths.
-3. Run notebook 02 once. It creates all eight Stage A2 conditions:
-   adjacent-H0 and windowed-H0 radii 1/2/3, each in video-only and multimodal
+3. Set the diagnostic radius list once, then run notebook 02. It creates the
+   adjacent baselines plus every configured Stage A2 radius condition:
+   adjacent-H0 and a configured windowed-H0 radius sweep, each in video-only and multimodal
    modes. LVBench is evaluated through its applicable video-only conditions.
 4. Run notebook 03 and require every expected tree to pass its audit.
 5. Provide the external-development handoff for evidence-coverage analysis.
@@ -115,6 +116,7 @@ After staging development media, the notebook is equivalent to:
 python final/idea3-temporal-hierarchy/scripts/stage_a_matrix.py \
   --manifest /content/development_manifest.csv \
   --dataset-dir /content/development-data \
+  --radii 1 2 3 \
   --output-root "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/development"
 ```
 

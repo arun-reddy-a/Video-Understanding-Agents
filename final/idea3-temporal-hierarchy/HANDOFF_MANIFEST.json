@@ -25,12 +25,10 @@
     "conditions": [
       "adjacent_h0/video_only/r0",
       "adjacent_h0/multimodal/r0",
-      "windowed_h0/video_only/r1",
       "windowed_h0/video_only/r2",
-      "windowed_h0/video_only/r3",
-      "windowed_h0/multimodal/r1",
       "windowed_h0/multimodal/r2",
-      "windowed_h0/multimodal/r3"
+      "windowed_h0/video_only/configured_diagnostic_radii",
+      "windowed_h0/multimodal/configured_diagnostic_radii"
     ],
     "required_artifacts": [
       "frozen Video-MME selection manifest",

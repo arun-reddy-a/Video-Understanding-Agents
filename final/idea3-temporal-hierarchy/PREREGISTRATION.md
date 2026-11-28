@@ -26,7 +26,8 @@ When the frozen CG-Bench validation and LVBench training-grid manifests and
 media become available, generate:
 
 - `adjacent_h0`, video-only and multimodal, radius 0.
-- `windowed_h0`, video-only and multimodal, radii 1, 2, and 3.
+- `windowed_h0`, video-only and multimodal, using the radii recorded in the run
+  configuration (initial default 1/2/3).
 
 This optional sweep supports sensitivity and evidence-coverage analysis. It is
 not required to run the preregistered Video-MME experiment and does not change

@@ -5,10 +5,11 @@ Status as of 27 November 2026. `EXECUTION_PLAN.md` remains the source of truth.
 ## Completed by Sanay
 
 - Preserved the frozen `adjacent_h0` implementation and node schema.
-- Implemented context-aware `windowed_h0` with radii 1, 2, and 4 support.
+- Implemented context-aware `windowed_h0` with a configurable positive-integer
+  radius sweep.
 - Added provenance, shared embedding caches, per-condition output isolation,
   hierarchy audits, and a dataset-neutral local-path manifest runner.
-- Added the exact eight-condition optional external Stage A2 matrix.
+- Added the configurable optional external Stage A2 matrix.
 - Added GitHub/Colab notebooks, a preregistration, README run order, and the
   handoff contract.
 - Passed all 41 low-resource tests locally and on an A100 Colab runtime.
