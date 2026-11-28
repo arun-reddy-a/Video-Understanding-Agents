@@ -3,7 +3,7 @@
   "status_date": "2026-11-27",
   "source_branch": "VL-temporal-boundries",
   "code_ready": true,
-  "primary_data_ready_for_sai": false,
+  "primary_data_ready": false,
   "drive_root": "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results",
   "available_data": {
     "purpose": "infrastructure_smoke_only",
@@ -25,8 +25,12 @@
     "conditions": [
       "adjacent_h0/video_only/r0",
       "adjacent_h0/multimodal/r0",
+      "windowed_h0/video_only/r1",
       "windowed_h0/video_only/r2",
-      "windowed_h0/multimodal/r2"
+      "windowed_h0/video_only/r3",
+      "windowed_h0/multimodal/r1",
+      "windowed_h0/multimodal/r2",
+      "windowed_h0/multimodal/r3"
     ],
     "required_artifacts": [
       "frozen Video-MME selection manifest",

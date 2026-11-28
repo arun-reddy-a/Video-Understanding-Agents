@@ -61,7 +61,7 @@ def stage_a_conditions(base: FinalTreeConfig, output_root: str | Path) -> list[F
     ] + [
         ("windowed_h0", mode, radius)
         for mode in ("video_only", "multimodal")
-        for radius in (1, 2, 4)
+        for radius in (1, 2, 3)
     ]
     return [replace(
         base,

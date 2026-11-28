@@ -158,7 +158,7 @@ def build_audit() -> dict:
 # Idea 3 final - 03 audit generated trees
 
 **Owner: Sanay.** Run this after notebook 02. It verifies the complete Stage A
-matrix and creates one compact summary for Sai.
+matrix and creates one compact search/reader handoff summary.
 '''),
         code(SETUP),
         code(r'''
@@ -209,8 +209,8 @@ Before scaling up, confirm:
 3. Failures and indexing time are recorded in `stage_a_summary.json`.
 4. Radius selection is not made from final-test answers.
 
-After the development radius is frozen, give Sai the tree directory, config
-JSON, audit CSV, and selection manifest. Sai owns search/reader evaluation; this
+After the development radius is frozen, provide the tree directory, config
+JSON, audit CSV, and selection manifest. Search/reader evaluation remains separate; this
 notebook does not select a method using final test answers.
 '''),
     ])

@@ -1,11 +1,11 @@
-# Handoff to Sai: Search, Reader, and Evaluation
+# Search, Reader, and Evaluation Handoff
 
 ## Current readiness
 
 Read `HANDOFF_MANIFEST.json` first. Code and schema integration are ready. The
 currently stored video-616 tree is an infrastructure smoke artifact only. Do
-not begin the final comparison until `primary_data_ready_for_sai` is `true` and
-all four preregistered Video-MME condition directories, audits, configurations,
+not begin the final comparison until `primary_data_ready` is `true` and
+all eight generated Video-MME tree-condition directories, audits, configurations,
 and failure records are present.
 
 ## What Sanay provides
@@ -51,7 +51,7 @@ New trees add top-level provenance fields, but the node schema is unchanged:
 The search loader should ignore unknown top-level fields and continue to use
 the existing node fields.
 
-## What Sai implements and runs
+## Search/reader implementation responsibilities
 
 1. Load old and new trees through the same search interface.
 2. Parameterize the total frame budget and uniform/tree allocation.

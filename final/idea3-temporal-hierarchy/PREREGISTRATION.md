@@ -26,7 +26,7 @@ When the frozen CG-Bench validation and LVBench training-grid manifests and
 media become available, generate:
 
 - `adjacent_h0`, video-only and multimodal, radius 0.
-- `windowed_h0`, video-only and multimodal, radii 1, 2, and 4.
+- `windowed_h0`, video-only and multimodal, radii 1, 2, and 3.
 
 This optional sweep supports sensitivity and evidence-coverage analysis. It is
 not required to run the preregistered Video-MME experiment and does not change
@@ -34,8 +34,8 @@ its radius after results are observed.
 
 ## Joint freeze
 
-Sanay provides all tree JSON, structural audits, indexing times, and provenance.
-Sai freezes the Video-MME frame allocation and subtitle protocol before reader
+The tree handoff provides all JSON, structural audits, indexing times, and
+provenance. The Video-MME frame allocation and subtitle protocol are frozen before reader
 evaluation. Radius 2 is already frozen for the primary result. Optional external
 settings are frozen separately using only their development splits.
 

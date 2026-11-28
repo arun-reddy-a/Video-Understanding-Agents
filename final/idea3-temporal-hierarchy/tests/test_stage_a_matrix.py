@@ -38,7 +38,7 @@ def test_stage_a_conditions_match_execution_plan_and_do_not_collide(tmp_path):
     assert ("adjacent_h0", "video_only", 0) in keys
     assert ("adjacent_h0", "multimodal", 0) in keys
     for mode in ("video_only", "multimodal"):
-        for radius in (1, 2, 4):
+        for radius in (1, 2, 3):
             assert ("windowed_h0", mode, radius) in keys
 
 

@@ -4,9 +4,9 @@ This is the final-assignment workspace for Idea 3. It extends the midterm tree
 without moving or breaking the frozen baseline:
 
 - Midterm tree: `baseline/VL-temporal-boundary/`
-- Midterm search/reader: `SaiChaganty/idea3_search_reader/`
+- Midterm search/reader: the existing `idea3_search_reader` workspace.
 - Integrated final plan: [`EXECUTION_PLAN.md`](EXECUTION_PLAN.md)
-- Search/reader handoff: [`SAI_HANDOFF.md`](SAI_HANDOFF.md)
+- Search/reader handoff: [`SEARCH_READER_HANDOFF.md`](SEARCH_READER_HANDOFF.md)
 - Machine-readable handoff inventory: [`HANDOFF_MANIFEST.json`](HANDOFF_MANIFEST.json)
 
 The new code adds context-aware `windowed_h0` boundaries, a dataset-neutral
@@ -33,7 +33,7 @@ Do not begin a full indexing run immediately. The intended sequence is:
 2. For the primary Video-MME run, keep radius 2 fixed and use
    `scripts/stream_videomme.py` to generate adjacent-H0 and windowed-H0 trees in
    video-only and multimodal modes for the frozen evaluation selection.
-3. Audit the primary trees and hand them to Sai for the once-only matched reader
+3. Audit the primary trees and provide them for the once-only matched reader
    evaluation. Do not change radius based on Video-MME answers.
 
 Optional external extension:
@@ -43,10 +43,10 @@ Optional external extension:
 2. Copy `manifests/development_manifest_template.csv` to
    `/content/development_manifest.csv` and fill in local paths.
 3. Run notebook 02 once. It creates all eight Stage A2 conditions:
-   adjacent-H0 and windowed-H0 radii 1/2/4, each in video-only and multimodal
+   adjacent-H0 and windowed-H0 radii 1/2/3, each in video-only and multimodal
    modes. LVBench is evaluated through its applicable video-only conditions.
 4. Run notebook 03 and require every expected tree to pass its audit.
-5. Give Sai the external-development handoff for evidence-coverage analysis.
+5. Provide the external-development handoff for evidence-coverage analysis.
 6. Freeze extension-specific settings before any external test run; do not
    relabel the preregistered Video-MME radius-2 result.
 
@@ -89,9 +89,9 @@ dataset to Drive.
 - Final tree generation after settings are frozen.
 - Indexing-time, boundary-stability, and selector-bias summaries.
 
-## What Sai runs
+## Search/reader responsibilities
 
-Sai receives tree JSON rather than regenerating tree embeddings. Sai owns:
+The search/reader side receives tree JSON rather than regenerating embeddings:
 
 - The uniform/tree frame-budget mixture.
 - Search and reader integration.
@@ -105,7 +105,7 @@ logic to the tree notebooks as an emergency workaround.
 
 The Stage A runner is dataset-independent and consumes local paths. Dataset
 acquisition remains shared infrastructure; it is deliberately separate from
-tree construction. The exact manifest interface is in `SAI_HANDOFF.md`.
+tree construction. The exact manifest interface is in `SEARCH_READER_HANDOFF.md`.
 
 ## Stage A command-line equivalent
 
