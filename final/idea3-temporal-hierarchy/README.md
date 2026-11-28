@@ -26,14 +26,19 @@ Colab**, or use these links after the commits are pushed:
    the optional external Stage A development matrix with Drive persistence.
 3. [`03_audit_trees.ipynb`](notebooks/03_audit_trees.ipynb) - combined hierarchy
    checks and structural summaries.
+4. [`04_full_videomme_tree_handoff.ipynb`](notebooks/04_full_videomme_tree_handoff.ipynb) -
+   the complete one-pass tree handoff for all 300 Video-MME long videos.
 
 Do not begin a full indexing run immediately. The intended sequence is:
 
 1. Run notebook 01 and require all tests to pass.
-2. For the primary Video-MME run, keep radius 2 fixed and use
-   `scripts/stream_videomme.py` to generate adjacent-H0 and windowed-H0 trees in
-   video-only and multimodal modes for the frozen evaluation selection.
-3. Audit the primary trees and provide them for the once-only matched reader
+2. Run notebook 04 for the complete Video-MME tree handoff. Radius 2 remains
+   the primary reader condition; the configured radius sweep is retained as
+   tree-only diagnostic information. The notebook uses the committed,
+   pinned 300-video manifest in `manifests/videomme_long_300.csv`.
+3. Require `tree_handoff_summary.json` to report `ready: true`. Then provide
+   the frozen manifest, all tree directories, configurations, audits,
+   checkpoints, failures, and timings for the once-only matched reader
    evaluation. Do not change radius based on Video-MME answers.
 
 Optional external extension:
@@ -77,6 +82,11 @@ separate checkpoint named
 `stream_progress_<method>_<mode>_r<radius>.json`, so an adjacent-tree run cannot
 accidentally skip a completed windowed-tree run. Official videos with no
 subtitle file fall back to a named video-only tree rather than being dropped.
+
+For the complete handoff, use `scripts/videomme_tree_matrix.py`, as notebook 04
+does. It downloads each archive once, embeds each extracted video once, and
+builds all configured conditions from the shared embeddings. Its
+`matrix_progress.json` prevents resuming with a different radius list.
 
 Colab still needs enough temporary space for one complete official ZIP plus one
 extracted video. If that single-archive requirement exceeds the runtime disk,

@@ -21,6 +21,11 @@
   },
   "required_primary_handoff": {
     "dataset": "Video-MME long",
+    "frozen_manifest": "manifests/videomme_long_300.csv",
+    "frozen_manifest_sha256": "55324ca5b6baee01ad5c09d8ec5eaa98b55306fe8b83e91ef540b37439a766af",
+    "output_root": "primary_videomme",
+    "readiness_file": "primary_videomme/tree_handoff_summary.json",
+    "production_notebook": "notebooks/04_full_videomme_tree_handoff.ipynb",
     "preregistered_context_radius": 2,
     "conditions": [
       "adjacent_h0/video_only/r0",

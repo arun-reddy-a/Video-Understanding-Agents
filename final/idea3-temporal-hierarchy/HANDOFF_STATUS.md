@@ -12,7 +12,7 @@ Status as of 27 November 2026. `EXECUTION_PLAN.md` remains the source of truth.
 - Added the configurable optional external Stage A2 matrix.
 - Added GitHub/Colab notebooks, a preregistration, README run order, and the
   handoff contract.
-- Passed all 41 low-resource tests locally and on an A100 Colab runtime.
+- Passed the existing low-resource test suite locally and on an A100 Colab runtime.
 - Completed a real-video infrastructure smoke test on Video-MME video 616. Its
   radius-2 multimodal tree is structurally valid, with 6 chapters and 26 leaf
   sections over 2,645.5 seconds. This validates the fixed radius-2 pipeline but
@@ -26,12 +26,21 @@ generates adjacent-H0 and radius-2 windowed-H0 trees in video-only and
 multimodal modes, audits them, and provides them for a budget-matched,
 once-only reader evaluation.
 
+Notebook 04 is the production entry point. It builds the pinned 300-video long
+manifest, processes each source video once, writes every configured condition
+from shared embeddings, removes temporary source media, and audits the result.
 The code is ready, but the full primary tree data has not yet been generated.
 `HANDOFF_MANIFEST.json` is the authoritative machine-readable inventory. Its
 `primary_data_ready` remains `false` until all primary
 conditions, their audits, and their failure records exist for the frozen
 Video-MME selection. Video 616 may be used to test the loader, but not as the
 final search/evaluation input.
+
+The complete generated handoff belongs at:
+
+`MyDrive/MMML/video understanding/idea3_final_tree_results/primary_videomme`
+
+It is usable only when `tree_handoff_summary.json` reports `ready: true`.
 
 ## Optional external development boundary
 

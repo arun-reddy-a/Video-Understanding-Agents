@@ -220,12 +220,88 @@ notebook does not select a method using final test answers.
     ])
 
 
+def build_videomme_handoff() -> dict:
+    return notebook([
+        markdown(r'''
+# Idea 3 final - 04 full Video-MME tree handoff
+
+This production notebook builds the pinned 300-video Video-MME long manifest,
+downloads one archive at a time into ephemeral `/content`, embeds each video
+once, and writes every configured tree condition from shared embeddings.
+
+Only generated trees, caches, checkpoints, audits, timings, and the frozen
+manifest persist in Drive. The repository and source media stay in `/content`;
+MP4s and archives are deleted sequentially.
+'''),
+        code(SETUP),
+        code(r'''
+from google.colab import drive
+drive.mount("/content/drive")
+'''),
+        code(r'''
+import shutil
+import sys
+from pathlib import Path
+
+REPO = Path("/content/Video-Understanding-Agents")
+IDEA_DIR = REPO / "final" / "idea3-temporal-hierarchy"
+sys.path.insert(0, str(IDEA_DIR / "scripts"))
+
+WORK_DIR = Path("/content/idea3-videomme-work")
+OUTPUT_ROOT = Path("/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/primary_videomme")
+MANIFEST = Path("/content/videomme_long_300.csv")
+RADII = (1, 2, 3)  # Diagnostic sweep; radius 2 is the primary reader condition.
+
+OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+print("Temporary media:", WORK_DIR)
+print("Durable generated artifacts:", OUTPUT_ROOT)
+'''),
+        code(r'''
+FROZEN_MANIFEST = IDEA_DIR / "manifests" / "videomme_long_300.csv"
+shutil.copy2(FROZEN_MANIFEST, MANIFEST)
+shutil.copy2(MANIFEST, OUTPUT_ROOT / "videomme_long_300.csv")
+print(f"Frozen manifest rows: {sum(1 for _ in MANIFEST.open(encoding='utf-8')) - 1}")
+'''),
+        code(r'''
+from videomme_tree_matrix import stream_tree_matrix
+
+result = stream_tree_matrix(
+    MANIFEST, WORK_DIR, OUTPUT_ROOT, radii=RADII,
+    delete_archives=True, delete_videos=True, continue_on_error=True,
+)
+result
+'''),
+        code(r'''
+import json
+
+summary = json.loads((OUTPUT_ROOT / "tree_handoff_summary.json").read_text())
+print(json.dumps({
+    "ready": summary["ready"], "completed": len(summary["completed"]),
+    "failed": summary["failed"],
+    "missing_from_archives": summary["missing_from_archives"],
+    "conditions": summary["conditions"],
+}, indent=2))
+assert summary["ready"], "Incomplete handoff; inspect failures and rerun to resume."
+assert not list(WORK_DIR.glob("*.mp4")), "Temporary MP4 cleanup failed"
+assert not list(WORK_DIR.glob("videos_chunked_*.zip")), "Archive cleanup failed"
+'''),
+        markdown(r'''
+## Handoff gate
+
+Do not mark the data ready until `tree_handoff_summary.json` reports
+`"ready": true`. Rerunning with the same manifest, output root, and radii
+resumes from `matrix_progress.json` and skips completed videos.
+'''),
+    ])
+
+
 def main() -> None:
     NOTEBOOKS.mkdir(parents=True, exist_ok=True)
     outputs = {
         "01_smoke_tests.ipynb": build_smoke(),
         "02_stream_tree_indexing.ipynb": build_indexing(),
         "03_audit_trees.ipynb": build_audit(),
+        "04_full_videomme_tree_handoff.ipynb": build_videomme_handoff(),
     }
     for name, payload in outputs.items():
         path = NOTEBOOKS / name

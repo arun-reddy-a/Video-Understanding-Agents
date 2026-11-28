@@ -8,6 +8,11 @@ not begin the final comparison until `primary_data_ready` is `true` and
 all configured Video-MME tree-condition directories, audits, configurations,
 and failure records are present.
 
+The complete Video-MME handoff is stored under
+`MyDrive/MMML/video understanding/idea3_final_tree_results/primary_videomme`.
+Require `tree_handoff_summary.json` to report `ready: true` before using it for
+the frozen comparison.
+
 ## What Sanay provides
 
 The optional external-development handoff root is
