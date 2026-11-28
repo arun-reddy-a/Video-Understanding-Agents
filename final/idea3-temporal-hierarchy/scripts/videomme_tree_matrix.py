@@ -152,6 +152,7 @@ def stream_tree_matrix(selection_csv: str | Path, work_dir: str | Path,
                     if all(_tree_exists(config, video_id, subtitle is not None) for config in configs):
                         completed.add(video_id); remaining.discard(asset_id)
                         progress["completed"] = sorted(completed); _write_json(checkpoint, progress)
+                        print(f"[{len(completed)}/{len(records)}] {video_id}: already complete", flush=True)
                         continue
                     video = root / f"{asset_id}.mp4"; started = time.perf_counter()
                     try:
@@ -162,8 +163,14 @@ def stream_tree_matrix(selection_csv: str | Path, work_dir: str | Path,
                         build_conditions_from_embeddings(asset, configs, encoded)
                         completed.add(video_id); progress["failed"].pop(video_id, None)
                         progress["per_video_seconds"][video_id] = time.perf_counter() - started
+                        print(
+                            f"[{len(completed)}/{len(records)}] {video_id}: "
+                            f"{progress['per_video_seconds'][video_id]:.1f}s",
+                            flush=True,
+                        )
                     except Exception as exc:
                         progress["failed"][video_id] = str(exc)
+                        print(f"[{len(completed)}/{len(records)}] {video_id}: FAILED: {exc}", flush=True)
                         if not continue_on_error:
                             raise
                     finally:

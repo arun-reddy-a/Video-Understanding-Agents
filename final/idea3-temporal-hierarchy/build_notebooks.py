@@ -102,7 +102,10 @@ Video-MME test questions.
         code(SETUP),
         code(r'''
 from google.colab import drive
-drive.mount("/content/drive")
+if Path("/content/drive/MyDrive").is_dir():
+    print("Google Drive is already mounted.")
+else:
+    drive.mount("/content/drive")
 '''),
         markdown(r'''
 ## Required development manifest
