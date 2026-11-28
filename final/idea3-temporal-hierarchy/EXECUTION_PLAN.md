@@ -142,16 +142,16 @@ a second topological library or a substantially different H1/repetition system.
 The report must describe it as context-aware H0 persistence over a temporal
 signal, not claim full point-cloud persistent homology.
 
-Initial development sweep:
+The primary Video-MME experiment preregisters a context radius of 2 grid
+observations. Radius 2 is a fixed design choice, not selected using Video-MME
+answers. The existing grid, smoothing, persistence quantiles, and duration
+constraints remain unchanged.
 
-- Context radius: 1, 2, or 4 grid observations.
-- Keep the existing grid, smoothing, and duration constraints fixed initially.
-- Only if all context radii clearly fail structurally should one persistence
-  quantile be varied.
-
-The final setting is selected using development data only. The goal is not to
-maximize the number of cuts; it is to retain a compact hierarchy while
-improving evidence coverage or downstream answer quality.
+If the frozen CG-Bench validation and LVBench training splits become available,
+run an optional development-only sweep over radii 1, 2, and 4. This extension
+may provide supporting sensitivity evidence and may nominate a setting for a
+future experiment, but it does not retroactively change the preregistered
+Video-MME radius-2 result.
 
 ### 4.3 Preserve the JSON handoff
 
@@ -202,10 +202,11 @@ Required conditions are:
 6. Uniform frames plus subtitles.
 7. New tree and coverage mixture plus subtitles.
 
-If both shared subtitle protocols (`lmms` and `judged`) are available, select
-one on development data for the primary result and report the other as a
-secondary ablation only if compute permits. Do not give tree search more
-subtitle tokens than uniform sampling.
+For the primary Video-MME result, preregister one shared subtitle protocol before
+reader results; use `lmms` unless the team records a different choice first. If
+both protocols are later compared on external development data, keep the other
+as a secondary ablation. Do not give tree search more subtitle tokens than
+uniform sampling.
 
 ## 5. Evaluation contract
 
@@ -214,9 +215,12 @@ older planning document.
 
 ### 5.1 Data use
 
-- **Development:** CG-Bench validation and LVBench training grid.
-- **Test:** Video-MME long, CG-Bench 2+, and LVBench evaluation grid.
-- Do not tune settings on Video-MME test questions.
+- **Primary assignment dataset:** Video-MME long. Use `windowed_h0` radius 2
+  exactly as preregistered; do not select settings from its answers.
+- **Optional development extension:** CG-Bench validation and LVBench training
+  grid, once their frozen video manifests and media are available.
+- **Optional external test extension:** CG-Bench 2+ and LVBench evaluation grid,
+  only after settings for that extension are frozen on its development splits.
 - Run each frozen test configuration once.
 - LVBench has no subtitles, so it evaluates the visual tree and search behavior.
 
@@ -289,7 +293,20 @@ search miss from a reader miss using evidence annotations on development data.
 Run experiments in stages so that expensive reader evaluation is used only for
 viable configurations.
 
-### Stage A: Tree-only development checks
+### Stage A1: Preregistered Video-MME tree checks
+
+| Tree | Modalities | Context radius | Purpose |
+| --- | --- | ---: | --- |
+| Midterm `adjacent_h0` | Video only | 0 | Frozen baseline |
+| Midterm `adjacent_h0` | Video + subtitles | 0 | Frozen baseline |
+| `windowed_h0` | Video only | 2 | Preregistered new tree |
+| `windowed_h0` | Video + subtitles | 2 | Preregistered main tree |
+
+Audit every generated tree and compare structural behavior and indexing cost.
+Do not rank configurations using Video-MME answers before the frozen reader
+evaluation.
+
+### Stage A2: Optional external development sensitivity
 
 | Tree | Modalities | Context radius | Purpose |
 | --- | --- | ---: | --- |
@@ -298,9 +315,11 @@ viable configurations.
 | `windowed_h0` | Video only | 1, 2, 4 | Window sweep |
 | `windowed_h0` | Video + subtitles | 1, 2, 4 | Main tree sweep |
 
-Reject configurations that violate hierarchy invariants, produce pathological
-section lengths, or substantially increase indexing cost without a structural
-benefit.
+Run this table only after the frozen CG-Bench/LVBench development manifests are
+available. Reject configurations that violate hierarchy invariants, produce
+pathological section lengths, or substantially increase indexing cost without
+a structural benefit. Treat it as an extension rather than a prerequisite for
+the primary Video-MME result.
 
 ### Stage B: Search development checks
 
@@ -366,21 +385,33 @@ Deliverable: a configuration manifest that can reproduce every named condition.
 
 Gate: all local unit tests pass without downloading videos or model weights.
 
-### Phase 2: Validate the tree on development data
+### Phase 2: Generate and validate the preregistered Video-MME trees
 
-1. **Sanay:** Generate the Stage A tree matrix using cached embeddings whenever
-   possible.
-2. **Sanay:** Audit every tree for complete coverage, non-overlap, parent-child
+1. **Sanay:** Record radius 2 and all unchanged tree settings before reader
+   results are observed.
+2. **Sanay:** Generate the four Stage A1 conditions, reusing cached embeddings.
+3. **Sanay:** Audit every tree for complete coverage, non-overlap, parent-child
    consistency, positive intervals, and reasonable leaf durations.
-3. **Sanay:** Produce a development summary of tree size, duration distribution,
-   boundary agreement, stability across radii, indexing time, and subtitle
-   influence.
-4. **Sanay:** Recommend one context radius using only development results.
-5. **Both:** Approve and freeze the new tree setting before search evaluation.
+4. **Sanay:** Produce a summary of tree size, duration distribution, boundary
+   agreement, indexing time, and subtitle influence.
+5. **Sai:** Confirm the same Video-MME questions, frame pool, budgets, reader,
+   prompt, and reader-call count are used for old and new trees.
 
-Gate: one `windowed_h0` configuration is structurally valid, compact, and
-frozen. If none improves downstream development coverage later, retain the
-best stable configuration and report the null result.
+Gate: the radius-2 `windowed_h0` trees are structurally valid and the complete
+configuration is frozen. A null or negative downstream result is retained.
+
+### Phase 2B: Optional CG-Bench/LVBench development extension
+
+1. Obtain the exact frozen video IDs and question files for CG-Bench validation
+   and the LVBench training grid.
+2. Stage their media and create the local-path manifest documented in the
+   README.
+3. Generate and audit the eight-condition Stage A2 matrix using cached
+   embeddings where possible.
+4. Compare radii 1, 2, and 4 using development evidence coverage, structural
+   stability, and cost.
+5. Freeze any extension-specific setting before its external test run. Do not
+   replace or relabel the preregistered Video-MME radius-2 result.
 
 ### Phase 3: Implement coverage-preserving search
 
@@ -416,17 +447,19 @@ tree-only and uniform-only behavior.
 Gate: a small shared sample produces valid, budget-matched reader inputs for
 every modality condition.
 
-### Phase 5: Development selection
+### Phase 5: Freeze primary settings and optionally select extension settings
 
-1. **Sai:** Reproduce one saved reader baseline exactly before new experiments.
-2. **Sai:** Run the uniform/tree allocation sweep on development data.
-3. **Sai:** Compute evidence coverage, all-moments coverage, correct-answer log
-   probability, accuracy, and cost.
-4. **Sai:** Run the matched modality comparison on development data.
-5. **Sanay:** Analyze tree structure and selector bias for each candidate tree.
-6. **Both:** Select one tree radius, one budget allocation, and one subtitle
-   protocol using the preregistered development criteria.
-7. **Both:** Freeze a final configuration file and test-condition list.
+1. **Sai:** Reproduce one saved Video-MME reader baseline exactly.
+2. **Both:** Before new Video-MME reader results, record radius 2, the fixed
+   uniform/tree allocation, the `lmms` subtitle protocol (unless another is
+   recorded first), and the complete condition list.
+3. **Sai:** Run the matched primary Video-MME conditions once and compute
+   correct-answer log probability, accuracy, temporal coverage, and cost.
+4. **Sanay:** Analyze tree structure and selector bias without changing the
+   configuration.
+5. **Optional:** When external development data are available, run the radius,
+   allocation, and modality sweeps there and freeze extension-specific settings
+   before their external test runs.
 
 Gate: no settings change after the test run begins.
 
@@ -474,8 +507,10 @@ If only two figures fit, combine the first two and retain the modality figure.
 
 - Owns tree construction and backward compatibility.
 - Implements and tests `windowed_h0`.
-- Generates and audits development and test trees.
-- Selects the tree setting jointly with Sai using development results.
+- Generates and audits the preregistered Video-MME trees and optional external
+  development/test trees.
+- Keeps radius 2 frozen for the primary result; analyzes optional radius
+  sensitivity when external development data become available.
 - Measures indexing cost and tree stability.
 - Analyzes boundary behavior and selector bias.
 - Writes the tree-method and tree-analysis portions of the final report.
@@ -494,7 +529,8 @@ If only two figures fit, combine the first two and retain the modality figure.
 ### Joint
 
 - Freeze the preregistration and final configurations.
-- Decide settings only from development results.
+- Preregister primary Video-MME settings; decide optional extension settings
+  only from their development results.
 - Verify that comparisons are budget matched.
 - Review success and failure cases.
 - Produce the final figures, discussion, poster, and contribution statement.
@@ -511,7 +547,8 @@ Idea 3 is complete when:
 - Subtitle conditions have fair baselines and matched token allowances.
 - The primary test configurations use the same reader, prompt, frame pool,
   resolution, frame count, and reader-call count.
-- Test settings were selected on development data and run once.
+- Primary Video-MME settings were preregistered and run once; optional external
+  test settings were selected only on their development data and run once.
 - Results include video-level uncertainty and a paired CLIP log-det comparison.
 - Distant-event coverage, correct-answer belief, cost, selector bias, and
   representative failures are analyzed.

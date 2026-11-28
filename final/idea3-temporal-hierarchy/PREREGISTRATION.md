@@ -3,32 +3,41 @@
 This document operationalizes `EXECUTION_PLAN.md`; that plan remains the source
 of truth.
 
-## Development and test separation
+## Primary Video-MME experiment
 
-- Development: CG-Bench validation and LVBench training grid.
-- Test: Video-MME long, CG-Bench 2+, and LVBench evaluation grid.
-- The old 24-video Video-MME sample and video 616 are midterm/infrastructure
-  evidence only. They will not select a context radius or search setting.
-- Test configurations run once after the joint freeze.
+- Main dataset: Video-MME long.
+- New tree: `windowed_h0`, context radius 2, fixed before reader results.
+- Baseline tree: frozen `adjacent_h0`, radius 0.
+- The old 24-video sample and video 616 are midterm/infrastructure evidence
+  only. They do not tune the primary configuration.
+- Reader configurations run once after the budget, subtitle protocol, and
+  search policy are frozen.
 
-## Sanay's Stage A sweep
+## Primary tree conditions
 
-For the same frozen development manifest, generate:
+Generate adjacent-H0 and windowed-H0 radius-2 trees in video-only and
+multimodal modes. Keep grid spacing, smoothing, persistence quantiles, duration
+safeguards, encoders, and node schema fixed. Report invalid trees, costs, and
+null or negative reader results.
+
+## Optional external development sweep
+
+When the frozen CG-Bench validation and LVBench training-grid manifests and
+media become available, generate:
 
 - `adjacent_h0`, video-only and multimodal, radius 0.
 - `windowed_h0`, video-only and multimodal, radii 1, 2, and 4.
 
-Keep grid spacing, smoothing, persistence quantiles, duration safeguards,
-encoders, and JSON node schema fixed. Reject configurations with invalid trees,
-pathological leaf durations, or unjustified indexing cost. Structural results
-alone do not prove question evidence coverage.
+This optional sweep supports sensitivity and evidence-coverage analysis. It is
+not required to run the preregistered Video-MME experiment and does not change
+its radius after results are observed.
 
 ## Joint freeze
 
 Sanay provides all tree JSON, structural audits, indexing times, and provenance.
-Sai evaluates evidence coverage and downstream development behavior. Together
-they freeze one radius, frame allocation, and subtitle protocol. No setting is
-changed after final-test evaluation begins.
+Sai freezes the Video-MME frame allocation and subtitle protocol before reader
+evaluation. Radius 2 is already frozen for the primary result. Optional external
+settings are frozen separately using only their development splits.
 
 ## Required handoff record
 

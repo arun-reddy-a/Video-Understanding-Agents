@@ -22,25 +22,32 @@ Colab**, or use these links after the commits are pushed:
 1. [`01_smoke_tests.ipynb`](notebooks/01_smoke_tests.ipynb) - CPU-friendly
    tests; no video download.
 2. [`02_stream_tree_indexing.ipynb`](notebooks/02_stream_tree_indexing.ipynb) -
-   the complete Stage A development matrix with Drive persistence.
+   the optional external Stage A development matrix with Drive persistence.
 3. [`03_audit_trees.ipynb`](notebooks/03_audit_trees.ipynb) - combined hierarchy
    checks and structural summaries.
 
 Do not begin a full indexing run immediately. The intended sequence is:
 
 1. Run notebook 01 and require all tests to pass.
-2. Stage the shared **development split only** (CG-Bench validation and/or
+2. For the primary Video-MME run, keep radius 2 fixed and use
+   `scripts/stream_videomme.py` to generate adjacent-H0 and windowed-H0 trees in
+   video-only and multimodal modes for the frozen evaluation selection.
+3. Audit the primary trees and hand them to Sai for the once-only matched reader
+   evaluation. Do not change radius based on Video-MME answers.
+
+Optional external extension:
+
+1. Stage the shared **development split only** (CG-Bench validation and/or
    LVBench training grid) in `/content`.
-3. Copy `manifests/development_manifest_template.csv` to
+2. Copy `manifests/development_manifest_template.csv` to
    `/content/development_manifest.csv` and fill in local paths.
-4. Run notebook 02 once. It creates all eight preregistered Stage A conditions:
+3. Run notebook 02 once. It creates all eight Stage A2 conditions:
    adjacent-H0 and windowed-H0 radii 1/2/4, each in video-only and multimodal
    modes. LVBench is evaluated through its applicable video-only conditions.
-5. Run notebook 03 and require every expected tree to pass its audit.
-6. Give Sai the development handoff so evidence coverage can inform the joint
-   radius decision. Structural statistics alone may reject a setting, but they
-   do not establish downstream usefulness.
-7. Jointly freeze one radius before generating any final-test tree.
+4. Run notebook 03 and require every expected tree to pass its audit.
+5. Give Sai the external-development handoff for evidence-coverage analysis.
+6. Freeze extension-specific settings before any external test run; do not
+   relabel the preregistered Video-MME radius-2 result.
 
 Do **not** expand the old 24-video EDA sample. It is a frozen midterm reference,
 not the final development set. The committed one-video Video-MME result is only
@@ -53,8 +60,8 @@ configuration, and embedding caches are written under
 `MyDrive/MMML/video understanding/idea3_final_tree_results/development`.
 Development videos remain in Colab's temporary `/content` storage.
 
-The optional Video-MME streaming driver used for smoke testing and the frozen
-test run handles each official archive as follows:
+The Video-MME streaming driver used for smoke testing and the primary frozen
+run handles each official archive as follows:
 
 1. Resumes or downloads the archive.
 2. Extracts one selected MP4.
@@ -114,6 +121,29 @@ Expected durable outputs include `stage_a_config.json`,
 `stage_a_summary.json`, `selection_manifest.csv`, a shared `cache/`, one
 isolated directory per condition under `conditions/`, and audit CSVs under
 `analysis/`.
+
+## Information needed for the optional CG-Bench/LVBench extension
+
+Provide the following before starting that extension:
+
+- The exact 63 CG-Bench validation video IDs from `answer_rl`'s frozen split.
+- The matching CG-Bench question/answer records and evidence-moment annotations.
+- Confirmation that the Google/Hugging Face account has accepted CG-Bench's
+  gated access terms, plus the pinned dataset revision used by the team.
+- The exact 79 LVBench training-grid video IDs and matching question/evidence
+  records.
+- For a later external test, the separately frozen 172 CG-Bench 2+ and 25
+  LVBench evaluation video IDs.
+- A record of unavailable videos; do not silently replace or drop them.
+- Local staged paths, converted into a CSV with
+  `video_id,video_path,subtitle_path,asset_id`. Leave `subtitle_path` blank for
+  LVBench. CG-Bench subtitle paths should be present only where the frozen
+  protocol provides them.
+
+Question files and split manifests should be versioned or checksummed. Media can
+remain outside Git and be processed sequentially through `/content`; durable
+trees, audits, configuration, and failure records belong in the project Drive
+folder.
 
 ## Local tests
 
