@@ -7,6 +7,7 @@ without moving or breaking the frozen baseline:
 - Midterm search/reader: `SaiChaganty/idea3_search_reader/`
 - Integrated final plan: [`EXECUTION_PLAN.md`](EXECUTION_PLAN.md)
 - Search/reader handoff: [`SAI_HANDOFF.md`](SAI_HANDOFF.md)
+- Machine-readable handoff inventory: [`HANDOFF_MANIFEST.json`](HANDOFF_MANIFEST.json)
 
 The new code adds context-aware `windowed_h0` boundaries, a dataset-neutral
 Stage A development runner, shared embedding caches, and structural audits. A

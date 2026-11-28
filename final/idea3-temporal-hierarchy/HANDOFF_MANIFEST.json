@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status_date": "2026-11-27",
+  "source_branch": "VL-temporal-boundries",
+  "code_ready": true,
+  "primary_data_ready_for_sai": false,
+  "drive_root": "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results",
+  "available_data": {
+    "purpose": "infrastructure_smoke_only",
+    "video_ids": ["616"],
+    "tree": "trees/windowed_h0/multimodal/616.json",
+    "condition": {
+      "boundary_method": "windowed_h0",
+      "context_radius": 2,
+      "tree_mode": "multimodal"
+    },
+    "audit": "audit_summary_616.json",
+    "notes": "RUN_NOTES_616.md",
+    "checkpoint": "stream_progress_windowed_h0_multimodal_r2.json",
+    "valid": true
+  },
+  "required_primary_handoff": {
+    "dataset": "Video-MME long",
+    "preregistered_context_radius": 2,
+    "conditions": [
+      "adjacent_h0/video_only/r0",
+      "adjacent_h0/multimodal/r0",
+      "windowed_h0/video_only/r2",
+      "windowed_h0/multimodal/r2"
+    ],
+    "required_artifacts": [
+      "frozen Video-MME selection manifest",
+      "one tree JSON per selected video and condition",
+      "exact configuration JSON per condition",
+      "structural audit CSV per condition",
+      "condition completion and failure records",
+      "indexing-time and cost summary"
+    ]
+  },
+  "optional_external_handoff": {
+    "status": "waiting_for_frozen_splits_and_media",
+    "output_root": "development",
+    "details": "README.md#information-needed-for-the-optional-cg-benchlvbench-extension"
+  }
+}

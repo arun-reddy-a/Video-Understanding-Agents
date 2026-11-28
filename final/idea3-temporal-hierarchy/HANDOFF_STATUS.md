@@ -25,6 +25,13 @@ generates adjacent-H0 and radius-2 windowed-H0 trees in video-only and
 multimodal modes, audits them, and gives them to Sai for a budget-matched,
 once-only reader evaluation.
 
+The code is ready, but the full primary tree data has not yet been generated.
+`HANDOFF_MANIFEST.json` is the authoritative machine-readable inventory. Its
+`primary_data_ready_for_sai` field remains `false` until all four primary
+conditions, their audits, and their failure records exist for the frozen
+Video-MME selection. Sai may use video 616 to test the loader, but not as the
+final search/evaluation input.
+
 ## Optional external development boundary
 
 The mounted Drive folder contains the smoke-test outputs but no frozen CG-Bench

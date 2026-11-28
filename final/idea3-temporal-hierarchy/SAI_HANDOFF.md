@@ -1,8 +1,16 @@
 # Handoff to Sai: Search, Reader, and Evaluation
 
+## Current readiness
+
+Read `HANDOFF_MANIFEST.json` first. Code and schema integration are ready. The
+currently stored video-616 tree is an infrastructure smoke artifact only. Do
+not begin the final comparison until `primary_data_ready_for_sai` is `true` and
+all four preregistered Video-MME condition directories, audits, configurations,
+and failure records are present.
+
 ## What Sanay provides
 
-The development handoff root is
+The optional external-development handoff root is
 `MyDrive/MMML/video understanding/idea3_final_tree_results/development`.
 For every tree condition it contains:
 
