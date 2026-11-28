@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "status_date": "2026-11-27",
+  "status_date": "2026-11-28",
   "source_branch": "VL-temporal-boundries",
   "code_ready": true,
-  "primary_data_ready": false,
+  "primary_data_ready": true,
   "drive_root": "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results",
   "available_data": {
     "purpose": "infrastructure_smoke_only",
@@ -26,6 +26,15 @@
     "output_root": "primary_videomme",
     "readiness_file": "primary_videomme/tree_handoff_summary.json",
     "production_notebook": "notebooks/04_full_videomme_tree_handoff.ipynb",
+    "executed_notebook": "notebooks/04_full_videomme_tree_handoff_output.ipynb",
+    "completion": {
+      "completed_videos": 300,
+      "failed_videos": 0,
+      "missing_videos": 0,
+      "conditions": 8,
+      "valid_trees_per_condition": 300,
+      "ready": true
+    },
     "preregistered_context_radius": 2,
     "conditions": [
       "adjacent_h0/video_only/r0",

@@ -1,6 +1,6 @@
 # Idea 3 tree handoff status
 
-Status as of 27 November 2026. `EXECUTION_PLAN.md` remains the source of truth.
+Status as of 28 November 2026. `EXECUTION_PLAN.md` remains the source of truth.
 
 ## Completed by Sanay
 
@@ -29,12 +29,13 @@ once-only reader evaluation.
 Notebook 04 is the production entry point. It builds the pinned 300-video long
 manifest, processes each source video once, writes every configured condition
 from shared embeddings, removes temporary source media, and audits the result.
-The code is ready, but the full primary tree data has not yet been generated.
+The full primary tree data was generated successfully on an L4 Colab runtime.
 `HANDOFF_MANIFEST.json` is the authoritative machine-readable inventory. Its
-`primary_data_ready` remains `false` until all primary
-conditions, their audits, and their failure records exist for the frozen
-Video-MME selection. Video 616 may be used to test the loader, but not as the
-final search/evaluation input.
+`primary_data_ready` is `true`: all 300 frozen Video-MME long videos completed
+with no failures or missing archive entries. Each of the eight configured
+conditions contains 300 structurally valid trees. Video 616 may still be used
+to test the loader, but the complete primary folder is the final
+search/evaluation input.
 
 The complete generated handoff belongs at:
 

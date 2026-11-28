@@ -41,6 +41,10 @@ Do not begin a full indexing run immediately. The intended sequence is:
    checkpoints, failures, and timings for the once-only matched reader
    evaluation. Do not change radius based on Video-MME answers.
 
+The production run completed on 28 November 2026. All 300 videos and all eight
+configured conditions passed the structural audit; the durable Drive folder is
+ready for the reader/search handoff.
+
 Optional external extension:
 
 1. Stage the shared **development split only** (CG-Bench validation and/or
