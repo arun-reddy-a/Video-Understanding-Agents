@@ -1,0 +1,401 @@
+qid,video,task,category,outcome,structure,n_moments,max_synergy,n_decisive,frac_decisive,max_e,p0_correct,p0_right,p0_max,T
+599-1,0JjgoicpYkU,OCR Problems,Perception,Reader-limited (no frame set fixes it),No decisive frame,0,0.24999235778237505,0,0.0,0.2500027894935306,0.095761,0,0.486315,707
+599-2,0JjgoicpYkU,Temporal Reasoning,Reasoning,Answerable without frames,Multiple moments,8,-0.7500006189575692,25,0.21551724137931033,1.2499994779384278,0.658083,1,0.658083,707
+599-3,0JjgoicpYkU,OCR Problems,Perception,Selection-limited (oracle frames fix it),Single moment,1,3.750615354958242e-06,1,0.008620689655172414,2.2500033000430237,0.220691,0,0.363858,707
+475-1,Hw5qjcnhrW4,Object Recognition,Perception,Answerable without frames,No decisive frame,0,0.06453458478812024,0,0.0,0.22315853671228147,0.999931,1,0.999931,309
+475-2,Hw5qjcnhrW4,Action Reasoning,Reasoning,Answerable without frames,Single moment,1,-0.12498561921696316,1,0.0196078431372549,0.6250054845316928,0.780489,1,0.780489,309
+475-3,Hw5qjcnhrW4,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,0.3750020091039209,5,0.09803921568627451,1.7499966509536855,0.456256,1,0.456256,309
+364-1,3fQxvz4ENDg,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.12399570114512137,10,0.19607843137254902,1.625466105183004,0.998049,1,0.998049,320
+364-2,3fQxvz4ENDg,OCR Problems,Perception,Answerable without frames,Multiple moments,3,-0.12500603783413933,8,0.1568627450980392,1.874999779451978,0.612084,1,0.612084,320
+364-3,3fQxvz4ENDg,Attribute Perception,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,1.0848676001984359e-06,4,0.0784313725490196,4.874999797526111,0.023594,0,0.885357,320
+533-1,5xi1iD4fkhc,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,-0.12499737709820091,2,0.03125,0.8749989830815237,0.368917,0,0.473698,383
+533-2,5xi1iD4fkhc,Action Recognition,Perception,Selection-limited (oracle frames fix it),Single moment,1,9.732263911432781e-07,1,0.015625,0.8749981986379264,0.330656,1,0.330656,383
+533-3,5xi1iD4fkhc,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,-0.24997366876747185,0,0.0,0.4999988318006636,0.032059,0,0.568252,383
+311-1,4jmMWohs1XM,Attribute Perception,Perception,Answerable without frames,Multiple moments,3,-1.749864541155815,15,0.26785714285714285,4.49988588621861,0.717256,1,0.717256,343
+311-2,4jmMWohs1XM,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,0.12500889451300057,8,0.14285714285714285,1.874995861075874,0.084132,0,0.621653,343
+311-3,4jmMWohs1XM,Attribute Perception,Perception,Answerable without frames,Multiple moments,4,-0.2500234929579832,19,0.3392857142857143,1.3749994801216696,0.826528,1,0.826528,343
+507-1,UTzl0lLoAJE,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.1586110225430737,9,0.17647058823529413,0.7621510577876247,0.999968,1,0.999968,309
+507-2,UTzl0lLoAJE,Temporal Perception,Perception,Solved by uniform-32,Single moment,1,0.4999987763447573,4,0.0784313725490196,1.7499996445566044,0.370653,0,0.420005,309
+507-3,UTzl0lLoAJE,Counting Problem,Reasoning,Solved by uniform-32,Single moment,1,-0.12499910693531668,1,0.0196078431372549,1.5000036634744298,0.3587,0,0.406461,309
+500-1,MZdvZBy1bE8,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,6,-0.3749998244464411,25,0.17006802721088435,1.6249970579186115,0.126562,0,0.728312,880
+500-2,MZdvZBy1bE8,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,4,-0.7499988842346532,11,0.07482993197278912,2.624998601809925,0.190505,0,0.586795,880
+500-3,MZdvZBy1bE8,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,4,-0.8749463171922836,92,0.6258503401360545,1.9999896346013852,0.854963,1,0.854963,880
+585-1,U8WCRz0Yh4Q,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,4.9967555862950874e-06,0,0.0,0.24999984211189097,0.182594,0,0.722172,424
+585-2,U8WCRz0Yh4Q,Action Recognition,Perception,Answerable without frames,Single moment,1,-0.3749863351176477,1,0.014285714285714285,0.7499895557429626,0.898188,1,0.898188,424
+585-3,U8WCRz0Yh4Q,Temporal Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,-0.12499437037748529,2,0.02857142857142857,1.4999966440445962,0.461473,1,0.461473,424
+444-1,EavQ0LtEICY,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,6,-0.12500336031776804,12,0.13043478260869565,0.7499992798024882,0.094955,0,0.701626,564
+444-2,EavQ0LtEICY,Action Recognition,Perception,Solved by uniform-32,Multiple moments,6,-0.1250024677385575,9,0.09782608695652174,0.7500027282274825,0.340406,1,0.340406,564
+444-3,EavQ0LtEICY,Attribute Perception,Perception,Answerable without frames,Multiple moments,5,-0.5000007055676159,16,0.17391304347826086,1.6250011206472679,0.210493,0,0.393253,564
+397-1,2za5RwplXdI,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,0.37499857171593853,7,0.0673076923076923,0.7499994412607035,0.275155,0,0.660063,629
+397-2,2za5RwplXdI,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,-0.4999944847956588,9,0.08653846153846154,2.4999983476119008,0.03124,0,0.627471,629
+397-3,2za5RwplXdI,Information Synopsis,Synopsis,Answerable without frames,Single moment,1,-0.3749982319121443,72,0.6923076923076923,1.75000036153064,0.18856,0,0.658138,629
+593-1,p9uIBCDhyr0,Action Recognition,Perception,Answerable without frames,Multiple moments,2,0.12527132287508547,10,0.13157894736842105,1.1250976407677626,0.995491,1,0.995491,458
+593-2,p9uIBCDhyr0,Action Recognition,Perception,Answerable without frames,Multiple moments,3,0.2499821950673431,6,0.07894736842105263,0.9999935437656233,0.750397,1,0.750397,458
+593-3,p9uIBCDhyr0,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,5,-2.2500104257286733,19,0.25,4.499994111452394,0.209048,0,0.643914,458
+561-1,A30IuIjQYYg,Spatial Reasoning,Reasoning,Solved by uniform-32,Multiple moments,5,-0.4999906580744735,6,0.14634146341463414,3.1250486007815015,0.714998,1,0.714998,251
+561-2,A30IuIjQYYg,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,0.3749943716234291,5,0.12195121951219512,0.75000233746642,0.201261,0,0.482801,251
+561-3,A30IuIjQYYg,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,2.3745778676698137e-08,0,0.0,0.1250003888854554,0.15179,0,0.770853,251
+549-1,skbELjWHyXA,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-0.8749917268583438,9,0.1232876712328767,3.749965451187017,0.639583,1,0.639583,481
+549-2,skbELjWHyXA,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Compositional (pair synergy),2,0.6250029999235763,2,0.0273972602739726,1.2499964250177036,0.183219,0,0.49804,481
+549-3,skbELjWHyXA,Action Reasoning,Reasoning,Answerable without frames,No decisive frame,0,-8.217846164004783e-06,0,0.0,0.24999496351112072,0.877173,1,0.877173,481
+436-1,erjwCQ-UZyw,Object Recognition,Perception,Solved by uniform-32,Multiple moments,4,-0.5007511841694994,20,0.2,7.37561616954845,0.000696,0,0.980646,600
+436-2,erjwCQ-UZyw,Counting Problem,Reasoning,Answerable without frames,Multiple moments,5,-1.3749979104433856,20,0.2,2.499998658484497,0.19265,0,0.761945,600
+436-3,erjwCQ-UZyw,Spatial Perception,Perception,Answerable without frames,Multiple moments,5,-0.872978651090567,43,0.43,2.750601902640585,0.992196,1,0.992196,600
+352-1,xa6SdvFA3w0,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,6,-1.2500010902068341,33,0.3,2.000010757136578,0.71717,1,0.71717,663
+352-2,xa6SdvFA3w0,Object Recognition,Perception,Answerable without frames,Multiple moments,5,-0.25002904449808483,18,0.16363636363636364,1.7499793684821907,0.874713,1,0.874713,663
+352-3,xa6SdvFA3w0,Temporal Reasoning,Reasoning,Solved by uniform-32,Single moment,1,1.056905786001039e-06,2,0.01818181818181818,0.874997498411934,0.346867,1,0.346867,663
+301-1,dphq5X-rMew,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,0.12500187198682122,0,0.0,0.499999029246026,0.374633,0,0.374633,415
+301-2,dphq5X-rMew,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,5,-0.12479161885052203,11,0.15714285714285714,2.000051074435868,0.959767,1,0.959767,415
+301-3,dphq5X-rMew,Object Recognition,Perception,Answerable without frames,Multiple moments,5,-0.3750210647275609,15,0.21428571428571427,2.250000371577732,0.857416,1,0.857416,415
+519-1,I0xrbzYT4Sc,Counting Problem,Reasoning,Solved by uniform-32,Multiple moments,2,-0.1250004231347852,4,0.05,0.7499984342758117,0.143847,0,0.443079,477
+519-2,I0xrbzYT4Sc,Action Recognition,Perception,Answerable without frames,Multiple moments,2,-1.8750048369868608,26,0.325,3.9999993779489835,0.193535,0,0.464266,477
+519-3,I0xrbzYT4Sc,Temporal Perception,Perception,Reader-limited (no frame set fixes it),Single moment,1,-0.12499950068337418,1,0.0125,0.6250010255333529,0.112164,0,0.34549,477
+340-1,p7HKvqRI_Bo,Information Synopsis,Synopsis,Selection-limited (oracle frames fix it),Multiple moments,2,0.12500294276694912,4,0.09090909090909091,2.124999693391705,0.185643,0,0.504629,270
+340-2,p7HKvqRI_Bo,Object Reasoning,Reasoning,Answerable without frames,Single moment,1,-0.3751123932753826,15,0.3409090909090909,4.124959129243651,0.546057,1,0.546057,270
+340-3,p7HKvqRI_Bo,Counting Problem,Reasoning,Answerable without frames,Multiple moments,2,-0.4999996447203723,2,0.045454545454545456,0.6250046761609065,0.390085,1,0.390085,270
+485-1,BEIVOKz4zXw,OCR Problems,Perception,Solved by uniform-32,Multiple moments,6,-0.7500143814253264,9,0.08490566037735849,2.25000758843579,0.806891,1,0.806891,645
+485-2,BEIVOKz4zXw,Counting Problem,Reasoning,Answerable without frames,Single moment,1,0.24999866223099398,1,0.009433962264150943,0.6249992475070366,0.207614,0,0.49804,645
+485-3,BEIVOKz4zXw,Temporal Perception,Perception,Answerable without frames,Multiple moments,5,-1.9763319259347156e-05,10,0.09433962264150944,0.7500366291650975,0.974382,1,0.974382,645
+461-1,UmIYanq5gH8,OCR Problems,Perception,Answerable without frames,Multiple moments,2,5.335548462603867e-06,4,0.047058823529411764,4.374975085156993,0.292666,1,0.292666,517
+461-2,UmIYanq5gH8,Action Recognition,Perception,Solved by uniform-32,Single moment,1,-0.12499959493352086,3,0.03529411764705882,0.750000843369422,0.258006,0,0.482019,517
+461-3,UmIYanq5gH8,Temporal Reasoning,Reasoning,Answerable without frames,No decisive frame,0,-1.4517715740680615e-07,0,0.0,0.12500136658613026,0.434303,1,0.434303,517
+382-1,6DAFkaGUiT4,Object Reasoning,Reasoning,Answerable without frames,No decisive frame,0,0.37500266976496266,0,0.0,0.37499825002195375,0.780979,1,0.780979,397
+382-2,6DAFkaGUiT4,Information Synopsis,Synopsis,Reader-limited (no frame set fixes it),Multiple moments,3,-0.625019545081726,25,0.38461538461538464,2.1250116585231997,0.017624,0,0.962252,397
+382-3,6DAFkaGUiT4,Object Recognition,Perception,Reader-limited (no frame set fixes it),Multiple moments,2,-0.24999640312392424,2,0.03076923076923077,0.8749982367521937,0.204086,0,0.489576,397
+508-1,QopYbLq-zIQ,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,-0.375013270145546,13,0.1015625,1.3750082352269037,0.059432,0,0.43915,774
+508-2,QopYbLq-zIQ,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,7,-0.7499952356606034,20,0.15625,2.3749968610502017,0.107198,0,0.544394,774
+508-3,QopYbLq-zIQ,OCR Problems,Perception,Solved by uniform-32,Multiple moments,8,-3.624513260206263,30,0.234375,5.499787728184645,0.663276,1,0.663276,774
+469-1,IQcTd4xZ44o,Spatial Perception,Perception,Reader-limited (no frame set fixes it),Multiple moments,5,-0.1250010057432127,6,0.075,0.8750022325943503,0.138265,0,0.425886,488
+469-2,IQcTd4xZ44o,OCR Problems,Perception,Solved by uniform-32,Multiple moments,2,-0.3749890859828424,10,0.125,2.1250189894825184,0.740432,1,0.740432,488
+469-3,IQcTd4xZ44o,Object Recognition,Perception,Answerable without frames,Multiple moments,2,0.12499933287235021,4,0.05,1.124998660218227,0.718026,1,0.718026,488
+370-1,y3am4T5LuKU,Action Recognition,Perception,Answerable without frames,Multiple moments,3,-0.12500413959913548,9,0.125,0.9999825952190089,0.961077,1,0.961077,448
+370-2,y3am4T5LuKU,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,-4.499799756397386,38,0.5277777777777778,5.625217935018374,0.567063,1,0.567063,448
+370-3,y3am4T5LuKU,Counting Problem,Reasoning,Answerable without frames,Compositional (pair synergy),2,0.625002958056321,3,0.041666666666666664,1.1249994909975765,0.175933,0,0.422041,448
+393-1,dcYgBU4t98E,Action Recognition,Perception,Reader-limited (no frame set fixes it),No decisive frame,0,0.1250003577367116,0,0.0,0.37500143844153055,0.211014,0,0.307024,412
+393-2,dcYgBU4t98E,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,-0.12499877904240242,0,0.0,0.3749992339435191,0.361509,1,0.361509,412
+393-3,dcYgBU4t98E,Action Recognition,Perception,Answerable without frames,Multiple moments,4,-1.99990264918352,31,0.45588235294117646,4.999962665317756,0.28007,0,0.359618,412
+509-1,MQEcUPeAdFs,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,8,-1.9999803335248272,44,0.3283582089552239,4.12501302014882,0.336401,0,0.431948,810
+509-2,MQEcUPeAdFs,Information Synopsis,Synopsis,Selection-limited (oracle frames fix it),Compositional (pair synergy),7,1.000009658906539,13,0.09701492537313433,1.8749968092202667,0.101301,0,0.582945,810
+509-3,MQEcUPeAdFs,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,-2.4843072361502294e-06,0,0.0,0.2499991655454623,0.108434,0,0.428865,810
+395-1,-XpJeDGh8No,Action Recognition,Perception,Solved by uniform-32,No decisive frame,0,0.12499699929382135,0,0.0,9.828608817930018e-06,0.807085,1,0.807085,691
+395-2,-XpJeDGh8No,Action Recognition,Perception,Solved by uniform-32,Multiple moments,5,-0.3749922920969624,17,0.14655172413793102,3.3750021932106296,0.171938,0,0.412458,691
+395-3,-XpJeDGh8No,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,7,-0.37500972540060395,18,0.15517241379310345,2.0000120565816246,0.735983,1,0.735983,691
+586-1,2ka5AleJ48I,Object Recognition,Perception,Reader-limited (no frame set fixes it),Multiple moments,3,-0.3749941689185189,5,0.053763440860215055,1.0000004609747521,0.249026,0,0.282183,578
+586-2,2ka5AleJ48I,Object Recognition,Perception,Solved by uniform-32,Multiple moments,6,-0.8750442582555964,36,0.3870967741935484,6.3750086670362585,0.033568,0,0.865743,578
+586-3,2ka5AleJ48I,Object Recognition,Perception,Solved by uniform-32,Multiple moments,3,-2.5000558937162696,13,0.13978494623655913,4.2500091639046165,0.372864,1,0.372864,578
+411-1,K759eXmaMTY,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,2,-0.11755766716478533,2,0.016129032258064516,1.0023470151273415,0.999691,1,0.999691,746
+411-2,K759eXmaMTY,Action Recognition,Perception,Answerable without frames,Multiple moments,2,-3.1255308089808986,20,0.16129032258064516,4.749386052907521,0.946579,1,0.946579,746
+411-3,K759eXmaMTY,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,6,-0.1250130256301789,24,0.1935483870967742,2.000000473511121,0.546815,1,0.546815,746
+420-1,FEzcqbzTwvA,Attribute Perception,Perception,Answerable without frames,Multiple moments,2,7.993561722985376e-06,3,0.024193548387096774,1.1250002892252071,0.744272,1,0.744272,746
+420-2,FEzcqbzTwvA,Temporal Perception,Perception,Solved by uniform-32,Multiple moments,2,-2.3750149047790234,47,0.3790322580645161,3.249993947816221,0.358258,0,0.521263,746
+420-3,FEzcqbzTwvA,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,4,-0.12498330876143804,8,0.06451612903225806,1.2500082141090503,0.773071,1,0.773071,746
+498-1,z2I5J1ArmeM,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,2,-0.5000145221548874,8,0.16666666666666666,2.124999060234814,0.557616,1,0.557616,298
+498-2,z2I5J1ArmeM,Action Recognition,Perception,Selection-limited (oracle frames fix it),Single moment,1,6.41047284077878e-06,5,0.10416666666666667,1.625001497383931,0.488293,1,0.488293,298
+498-3,z2I5J1ArmeM,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.12503974435247933,11,0.22916666666666666,0.8751309343428577,0.985714,1,0.985714,298
+524-1,IqejFRAcys8,Object Recognition,Perception,Solved by uniform-32,Multiple moments,4,-3.1249920351754774,34,0.4722222222222222,3.9999836783195297,0.383271,0,0.434303,430
+524-2,IqejFRAcys8,Action Recognition,Perception,Answerable without frames,Multiple moments,3,-0.12493905904963398,12,0.16666666666666666,0.8750643242964573,0.968193,1,0.968193,430
+524-3,IqejFRAcys8,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,2,-0.6250048655647462,28,0.3888888888888889,2.250029095697689,0.82707,1,0.82707,430
+598-1,fFYNmVb3NCQ,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,6,-0.12497791844945283,11,0.12359550561797752,2.124951914390286,0.928264,1,0.928264,577
+598-2,fFYNmVb3NCQ,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,3,-0.12498808618389923,3,0.033707865168539325,1.7500034958008768,0.861891,1,0.861891,577
+598-3,fFYNmVb3NCQ,Spatial Reasoning,Reasoning,Solved by uniform-32,Multiple moments,6,-0.6249993018551714,45,0.5056179775280899,1.9999974480529072,0.260518,0,0.551516,577
+431-1,RN1ZC7Tb2Pg,Action Recognition,Perception,Answerable without frames,No decisive frame,0,-0.12499990568516994,0,0.0,0.3750021061271317,0.585546,1,0.585546,519
+431-2,RN1ZC7Tb2Pg,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,2,-0.12499994236670231,2,0.023529411764705882,0.9999949445279375,0.117986,0,0.411811,519
+431-3,RN1ZC7Tb2Pg,Object Recognition,Perception,Answerable without frames,Multiple moments,4,-0.12500139005855293,10,0.11764705882352941,0.8750014061330933,0.301668,0,0.438924,519
+363-1,HwpzzAefx9M,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.3749764497330008,16,0.3333333333333333,6.37499181738945,0.579309,1,0.579309,284
+363-2,HwpzzAefx9M,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,3,0.3749522064798523,11,0.22916666666666666,2.37501851310187,0.688952,1,0.688952,284
+363-3,HwpzzAefx9M,Action Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),3,0.5000088309388282,9,0.1875,1.1250033746738215,0.636591,1,0.636591,284
+415-1,HeEyJo838PA,Counting Problem,Reasoning,Answerable without frames,Multiple moments,5,-0.5000079097172869,21,0.3088235294117647,1.9999959083030254,0.629326,1,0.629326,414
+415-2,HeEyJo838PA,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-0.37108369172490985,19,0.27941176470588236,1.6255299922244273,0.997023,1,0.997023,414
+415-3,HeEyJo838PA,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,0.3749963509981624,2,0.029411764705882353,1.125007123101481,0.812008,1,0.812008,414
+331-1,t6V9i8fFADI,OCR Problems,Perception,Selection-limited (oracle frames fix it),Single moment,1,-6.551543756394551e-06,3,0.05,3.8750058049516096,0.089626,0,0.850351,367
+331-2,t6V9i8fFADI,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,1.0419825957619366e-06,0,0.0,0.2500016674960034,0.141211,0,0.43496,367
+331-3,t6V9i8fFADI,Temporal Reasoning,Reasoning,Answerable without frames,Multiple moments,2,3.7746867447285837e-06,5,0.08333333333333333,1.2500044456725925,0.615944,1,0.615944,367
+514-1,iC56xtbUOnM,Action Recognition,Perception,Answerable without frames,Single moment,1,-0.6249976707263962,13,0.2765957446808511,2.750005961194056,0.548349,1,0.548349,293
+514-2,iC56xtbUOnM,Action Recognition,Perception,Answerable without frames,Multiple moments,2,-1.0000216358225393,12,0.2553191489361702,2.2499666499874644,0.897612,1,0.897612,293
+514-3,iC56xtbUOnM,Action Recognition,Perception,Reader-limited (no frame set fixes it),Single moment,1,-0.3750178584909678,24,0.5106382978723404,6.750039555031062,0.025676,0,0.515726,293
+568-1,von_IMi97-w,OCR Problems,Perception,Answerable without frames,Multiple moments,3,0.12524532870408311,6,0.046875,5.374846192828226,0.465706,1,0.465706,777
+568-2,von_IMi97-w,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,3,-2.4999960386053917,6,0.046875,4.249994133020884,0.198604,0,0.611742,777
+568-3,von_IMi97-w,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-0.12501163206092047,7,0.0546875,3.125016346274319,0.630796,1,0.630796,777
+481-1,CwzjlmBLfrQ,Action Recognition,Perception,Solved by uniform-32,Multiple moments,2,-2.124996034240499,17,0.2982456140350877,8.000192850419943,0.195246,0,0.530734,337
+481-2,CwzjlmBLfrQ,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,-0.12499664986521042,15,0.2631578947368421,1.499997360981117,0.609803,1,0.609803,337
+481-3,CwzjlmBLfrQ,OCR Problems,Perception,Answerable without frames,Multiple moments,3,-0.8749811889283206,15,0.2631578947368421,1.749963029984348,0.949565,1,0.949565,337
+320-1,z2APU5ob9Og,Object Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),1,0.5000023501352096,2,0.022222222222222223,3.7499923758515683,0.24648,0,0.521798,549
+320-2,z2APU5ob9Og,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Compositional (pair synergy),1,0.9999939405365985,1,0.011111111111111112,0.8750060604746295,0.546999,1,0.546999,549
+320-3,z2APU5ob9Og,Attribute Perception,Perception,Selection-limited (oracle frames fix it),Multiple moments,6,-0.1250755431527022,19,0.2111111111111111,5.000008862626201,0.124421,0,0.557616,549
+324-1,eWUAB194qhU,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,3,-1.9999859928137695,16,0.3333333333333333,8.374890923444017,0.373253,0,0.61539,294
+324-2,eWUAB194qhU,Object Recognition,Perception,Answerable without frames,Single moment,1,0.24876563318278677,1,0.020833333333333332,2.1184241392952075,0.999682,1,0.999682,294
+324-3,eWUAB194qhU,Action Reasoning,Reasoning,Answerable without frames,Single moment,1,-0.12331499753457997,2,0.041666666666666664,0.7493951078905887,0.999219,1,0.999219,294
+567-1,sr284c-q8oY,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-4.249906495222586,41,0.41,5.499850234236555,0.607008,1,0.607008,605
+567-2,sr284c-q8oY,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-1.6249839207892909,40,0.4,2.874998567770196,0.617282,1,0.617282,605
+567-3,sr284c-q8oY,Spatial Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,-4.271746779083152e-06,3,0.03,0.5000031846985568,0.258214,0,0.3757,605
+339-1,qFUuUzZNznY,Object Reasoning,Reasoning,Answerable without frames,Single moment,1,0.1260917978063576,1,0.012345679012345678,0.5004212933136074,0.998924,1,0.998924,493
+339-2,qFUuUzZNznY,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,2,0.00029076664394223073,5,0.06172839506172839,3.250042532326368,0.944656,1,0.944656,493
+339-3,qFUuUzZNznY,OCR Problems,Perception,Reader-limited (no frame set fixes it),Compositional (pair synergy),3,0.8750043798389107,3,0.037037037037037035,1.4999955853523508,0.110333,0,0.436374,493
+367-1,orVnyudsNuw,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,-1.6249876460813724,19,0.3064516129032258,8.499967857902995,0.022785,0,0.854993,374
+367-2,orVnyudsNuw,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,2,-2.5019470829557022e-06,2,0.03225806451612903,0.500001163886233,0.150398,0,0.360786,374
+367-3,orVnyudsNuw,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,0.12499881777378419,0,0.0,0.2499999569127136,0.223682,0,0.325455,374
+466-1,UIX6f0xMQ2U,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,0.12500258355297156,0,0.0,0.25000186984414974,0.313758,0,0.402874,358
+466-2,UIX6f0xMQ2U,Temporal Reasoning,Reasoning,Answerable without frames,Multiple moments,2,0.1249987768655082,3,0.05172413793103448,0.6250009746109876,0.372864,1,0.372864,358
+466-3,UIX6f0xMQ2U,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,1.0829044978510893e-06,2,0.034482758620689655,5.49994313403795,0.437714,1,0.437714,358
+555-1,Zjl2vmy02As,Action Recognition,Perception,Answerable without frames,Multiple moments,7,-2.4999961567692566,35,0.3804347826086957,3.8751409504294774,0.82829,1,0.82829,564
+555-2,Zjl2vmy02As,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,0.12500257271759252,2,0.021739130434782608,4.1250034762503915,0.187836,0,0.510591,564
+555-3,Zjl2vmy02As,Action Recognition,Perception,Selection-limited (oracle frames fix it),No decisive frame,0,0.1250010311904114,0,0.0,0.2500003053701456,0.325455,1,0.325455,564
+473-1,G-mmtUxSt5k,Counting Problem,Reasoning,Solved by uniform-32,Single moment,1,-0.12500052120809946,1,0.015625,0.5000020376815042,0.308667,0,0.449108,382
+473-2,G-mmtUxSt5k,Spatial Perception,Perception,Answerable without frames,Multiple moments,2,0.12500605818333643,7,0.109375,1.125001933662555,0.625126,1,0.625126,382
+473-3,G-mmtUxSt5k,Object Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),2,0.6250025565849915,14,0.21875,1.124999998445608,0.292738,0,0.546906,382
+564-1,tPQX0lMk6U0,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,-0.24999417852700623,5,0.0625,0.7499963733077437,0.128877,0,0.509716,479
+564-2,tPQX0lMk6U0,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,3.741023267833654e-07,2,0.025,2.375004891962707,0.432423,1,0.432423,479
+564-3,tPQX0lMk6U0,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,2,-0.24999920461784741,50,0.625,3.8749936013143866,0.152953,0,0.685487,479
+551-1,yfbeNtST6Fs,Object Recognition,Perception,Selection-limited (oracle frames fix it),Single moment,1,0.12499904641669013,2,0.016666666666666666,0.6250040927993302,0.481483,1,0.481483,768
+551-2,yfbeNtST6Fs,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,-1.750011746343834,9,0.075,3.2500014090750824,0.367792,1,0.367792,768
+551-3,yfbeNtST6Fs,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Compositional (pair synergy),1,0.8750031784669511,1,0.008333333333333333,0.999997070417585,0.212712,0,0.273127,768
+306-1,s_TGkDcjBqI,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,-0.24999595171587563,2,0.04,0.7499916721555331,0.054038,0,0.580959,310
+306-2,s_TGkDcjBqI,Action Recognition,Perception,Answerable without frames,Multiple moments,4,3.6664802784969197e-06,7,0.14,3.62492585177341,0.686431,1,0.686431,310
+306-3,s_TGkDcjBqI,Action Reasoning,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.2500001830543459,2,0.04,0.6249996286462324,0.281542,0,0.464185,310
+589-1,FYJJbwG_i8U,Action Recognition,Perception,Answerable without frames,Multiple moments,2,0.24999906027519936,5,0.06944444444444445,2.1249998608848975,0.233445,0,0.63457,432
+589-2,FYJJbwG_i8U,Action Recognition,Perception,Selection-limited (oracle frames fix it),Compositional (pair synergy),3,0.7499933981600806,13,0.18055555555555555,1.6250043460166157,0.108582,0,0.624849,432
+589-3,FYJJbwG_i8U,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.12500116863923272,1,0.013888888888888888,0.5000011261163926,0.148718,0,0.519077,432
+368-1,Hel5dqvImSw,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,3,0.24997945002402622,5,0.125,1.3750360638577486,0.965838,1,0.965838,257
+368-2,Hel5dqvImSw,Information Synopsis,Synopsis,Answerable without frames,No decisive frame,0,0.12500071402889767,0,0.0,0.3750015076731773,0.266751,0,0.388121,257
+368-3,Hel5dqvImSw,Spatial Reasoning,Reasoning,Solved by uniform-32,No decisive frame,0,-0.12499254360901024,0,0.0,0.25000382713295943,0.645824,1,0.645824,257
+336-1,ZCFkWDdmXG8,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,6,-0.12499572431164063,21,0.11931818181818182,5.49999985141912,0.58473,1,0.58473,1054
+336-2,ZCFkWDdmXG8,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,5,-0.2504348052777541,8,0.045454545454545456,1.4997003378008635,0.989065,1,0.989065,1054
+336-3,ZCFkWDdmXG8,Object Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),8,1.247580051987974,20,0.11363636363636363,2.1251342867269196,0.981762,1,0.981762,1054
+342-1,AmrrSfiMxGA,Action Recognition,Perception,Solved by uniform-32,Multiple moments,2,-0.37495063102673454,55,0.5555555555555556,1.7500091083352358,0.933452,1,0.933452,597
+342-2,AmrrSfiMxGA,Spatial Reasoning,Reasoning,Answerable without frames,Multiple moments,2,-0.49997934417823986,8,0.08080808080808081,1.2500007355454272,0.899801,1,0.899801,597
+342-3,AmrrSfiMxGA,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,4,-0.124998946866264,5,0.050505050505050504,1.125001257576387,0.643618,1,0.643618,597
+529-1,jWa2yrLGxCM,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,4,-2.431555872650648e-06,5,0.035211267605633804,1.1249986370069598,0.112282,0,0.73217,857
+529-2,jWa2yrLGxCM,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,-0.12499634441308705,1,0.007042253521126761,0.6249991849379529,0.118313,0,0.467937,857
+529-3,jWa2yrLGxCM,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.12500137158376945,4,0.028169014084507043,3.500003187165418,0.109006,0,0.805452,857
+515-1,a7jZszvFpTY,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,1.2693154758380842e-06,1,0.01694915254237288,0.6249955123835769,0.091628,0,0.465325,356
+515-2,a7jZszvFpTY,Action Recognition,Perception,Answerable without frames,Multiple moments,2,-0.24959585669941298,8,0.13559322033898305,2.2500390832460164,0.986496,1,0.986496,356
+515-3,a7jZszvFpTY,Object Recognition,Perception,Solved by uniform-32,Multiple moments,5,-1.7396805434452514,26,0.4406779661016949,2.3798358712667866,0.998955,1,0.998955,356
+574-1,BVJGvKaFG7U,Object Recognition,Perception,Solved by uniform-32,Single moment,1,-0.3749815043035558,15,0.3191489361702128,3.625009267542117,0.554827,1,0.554827,293
+574-2,BVJGvKaFG7U,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,-2.890860089421743e-06,2,0.0425531914893617,1.5000027616829854,0.277469,0,0.518381,293
+574-3,BVJGvKaFG7U,Counting Problem,Reasoning,Answerable without frames,Single moment,1,0.1250003059414514,2,0.0425531914893617,1.7499993988024132,0.298089,0,0.631055,293
+373-1,ce_uHxXsUWA,OCR Problems,Perception,Answerable without frames,Multiple moments,2,-0.12671922840297611,3,0.031914893617021274,0.8760202695367854,0.998844,1,0.998844,569
+373-2,ce_uHxXsUWA,Action Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),1,0.6249970125837053,1,0.010638297872340425,0.6249990427511859,0.55831,1,0.55831,569
+373-3,ce_uHxXsUWA,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,0.2500012913388444,15,0.1595744680851064,1.1249988598220049,0.103663,0,0.596538,569
+338-1,GFTKKyYSCKs,Object Reasoning,Reasoning,Answerable without frames,Single moment,1,0.250140460394662,1,0.020833333333333332,0.8747516626687437,0.993427,1,0.993427,295
+338-2,GFTKKyYSCKs,Information Synopsis,Synopsis,Answerable without frames,No decisive frame,0,0.12737072301778163,0,0.0,0.24995786165643352,0.999353,1,0.999353,295
+338-3,GFTKKyYSCKs,Object Recognition,Perception,Answerable without frames,No decisive frame,0,0.2499629650504378,0,0.0,0.37508575629201335,0.993444,1,0.993444,295
+406-1,r-ySDrO4uf4,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,2,-0.12499605238072997,3,0.05172413793103448,0.874996693523224,0.290214,0,0.54219,354
+406-2,r-ySDrO4uf4,Action Recognition,Perception,Answerable without frames,Multiple moments,3,0.25000074280031337,4,0.06896551724137931,0.8750017433771904,0.281542,0,0.464185,354
+406-3,r-ySDrO4uf4,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,2,0.24999497903828494,2,0.034482758620689655,0.5000066475379059,0.09697,0,0.492457,354
+422-1,FkZn5u3MIiY,Object Recognition,Perception,Solved by uniform-32,Single moment,1,-1.2489834205266117,22,0.1896551724137931,2.1254330744756498,0.992358,1,0.992358,696
+422-2,FkZn5u3MIiY,Attribute Perception,Perception,Answerable without frames,Multiple moments,4,-1.1249464716967457,32,0.27586206896551724,2.3750043234151583,0.908207,1,0.908207,696
+422-3,FkZn5u3MIiY,Temporal Perception,Perception,Reader-limited (no frame set fixes it),Single moment,1,-0.12500145354593228,4,0.034482758620689655,0.8749993516013401,0.089863,0,0.664001,696
+408-1,weOrNMHcDTI,Action Reasoning,Reasoning,Answerable without frames,Multiple moments,4,-1.5049754548951677,49,0.49,4.6277417229209625,0.974536,1,0.974536,611
+408-2,weOrNMHcDTI,Counting Problem,Reasoning,Answerable without frames,Single moment,1,-0.12500048963635368,1,0.01,0.6249988252494207,0.43698,1,0.43698,611
+408-3,weOrNMHcDTI,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,6,-1.3749887322034233,19,0.19,3.3749933197107964,0.517426,1,0.517426,611
+427-1,dTUaWnvIOp4,Spatial Perception,Perception,Solved by uniform-32,Multiple moments,2,-1.4999945347322168,28,0.5,6.124681875966667,0.628225,1,0.628225,341
+427-2,dTUaWnvIOp4,Object Reasoning,Reasoning,Answerable without frames,No decisive frame,0,0.25004589161542423,0,0.0,0.49998141942435126,0.967976,1,0.967976,341
+427-3,dTUaWnvIOp4,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,-0.12497626662530337,1,0.017857142857142856,1.1249741674478395,0.021169,0,0.481794,341
+348-1,HLxvq_M4218,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,5,-0.49851201452604865,9,0.15789473684210525,1.8747052414316423,0.997015,1,0.997015,385
+348-2,HLxvq_M4218,Information Synopsis,Synopsis,Answerable without frames,Single moment,1,0.49998317025612726,2,0.03508771929824561,1.0000477837885575,0.967593,1,0.967593,385
+348-3,HLxvq_M4218,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,2.2004648829732076e-06,0,0.0,0.49999905144484647,0.202727,0,0.33424,385
+377-1,RF86oSB6_bc,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,-0.3749844551654782,21,0.40384615384615385,4.12500328200527,0.499096,1,0.499096,314
+377-2,RF86oSB6_bc,OCR Problems,Perception,Reader-limited (no frame set fixes it),Multiple moments,2,-0.12499691546754288,2,0.038461538461538464,0.5000014192795817,0.271002,0,0.506298,314
+377-3,RF86oSB6_bc,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.12354364426246178,7,0.1346153846153846,0.875273221726756,0.999154,1,0.999154,314
+465-1,zW87tVnDKIU,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,6,0.2500032471336996,7,0.056,1.2499972919981963,0.396776,1,0.396776,770
+465-2,zW87tVnDKIU,Object Recognition,Perception,Selection-limited (oracle frames fix it),Compositional (pair synergy),2,1.125004036269024,4,0.032,1.5000023458957066,0.322149,0,0.322149,770
+465-3,zW87tVnDKIU,Temporal Reasoning,Reasoning,Answerable without frames,Multiple moments,9,-0.24999992659088477,28,0.224,3.7499978870131256,0.169272,0,0.669484,770
+467-1,vf3sPa2W0sA,Object Recognition,Perception,Answerable without frames,Multiple moments,2,-0.24999794551062937,5,0.11904761904761904,0.7499997429220286,0.404526,1,0.404526,254
+467-2,vf3sPa2W0sA,OCR Problems,Perception,Answerable without frames,Multiple moments,2,-0.2499968949244471,9,0.21428571428571427,6.000092409314682,0.704637,1,0.704637,254
+467-3,vf3sPa2W0sA,OCR Problems,Perception,Solved by uniform-32,Compositional (pair synergy),3,0.6249860344317248,5,0.11904761904761904,1.875014264373986,0.037451,0,0.663843,254
+544-1,_CqKv0Y1FB0,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,9.117699451888228e-06,0,0.0,0.2499946404272655,0.036417,0,0.939195,304
+544-2,_CqKv0Y1FB0,Temporal Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),3,0.5000068454618107,4,0.0784313725490196,1.7499991001214368,0.259167,0,0.548657,304
+544-3,_CqKv0Y1FB0,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,2,0.25001167855084283,3,0.058823529411764705,0.7500630814191629,0.976584,1,0.976584,304
+407-1,QxYHkKLaFmY,Object Recognition,Perception,Solved by uniform-32,Multiple moments,3,-1.7499964214879027,23,0.23711340206185566,5.124965574737998,0.397553,0,0.578437,589
+407-2,QxYHkKLaFmY,Object Recognition,Perception,Solved by uniform-32,Multiple moments,2,-1.3749709135887898,35,0.36082474226804123,5.0000225749692895,0.273506,0,0.656107,589
+407-3,QxYHkKLaFmY,Object Recognition,Perception,Solved by uniform-32,Multiple moments,5,-0.24999381790580433,28,0.28865979381443296,3.749984142543386,0.44423,1,0.44423,589
+458-1,6ksaVHtfBG8,OCR Problems,Perception,Answerable without frames,Multiple moments,2,-0.2633585136006005,12,0.3,1.0087750696441127,0.99983,1,0.99983,257
+458-2,6ksaVHtfBG8,Object Recognition,Perception,Answerable without frames,Single moment,1,0.24999441832685454,1,0.025,0.500001761650684,0.412458,1,0.412458,257
+458-3,6ksaVHtfBG8,OCR Problems,Perception,Answerable without frames,Single moment,1,0.4999809630695893,1,0.025,0.625000999016418,0.971056,1,0.971056,257
+357-1,DI6SemRT2iY,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,4,-0.49999490175847194,6,0.057692307692307696,4.4999900208335575,0.031956,0,0.566427,630
+357-2,DI6SemRT2iY,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,4,0.24999383826498622,6,0.057692307692307696,0.7500006119008624,0.912717,1,0.912717,630
+357-3,DI6SemRT2iY,Attribute Perception,Perception,Selection-limited (oracle frames fix it),Multiple moments,5,-0.8749848742430841,15,0.14423076923076922,2.2499998695502703,0.421834,1,0.421834,630
+414-1,NrtwBO_nyFA,Object Recognition,Perception,Answerable without frames,Multiple moments,6,-0.12499551716270885,22,0.2857142857142857,1.375000842682917,0.456003,1,0.456003,466
+414-2,NrtwBO_nyFA,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,4,-0.08702934249057392,15,0.19480519480519481,0.9808561913842162,0.999953,1,0.999953,466
+414-3,NrtwBO_nyFA,Object Recognition,Perception,Selection-limited (oracle frames fix it),Single moment,1,0.12499929507589114,1,0.012987012987012988,1.249999049566708,0.1892,0,0.353472,466
+566-1,4ME5ZfDg2aw,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,3,0.37499546101123327,6,0.06818181818181818,2.124999108413834,0.570783,1,0.570783,545
+566-2,4ME5ZfDg2aw,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,4,-7.500002944092612,51,0.5795454545454546,10.50003126728447,0.016116,0,0.776505,545
+566-3,4ME5ZfDg2aw,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,6,4.035783940259385e-06,8,0.09090909090909091,0.8749966129769499,0.125782,0,0.638773,545
+520-1,EFD9BLgMVK8,Object Recognition,Perception,Answerable without frames,Multiple moments,5,-0.2541604458460096,13,0.22807017543859648,0.7509194652729132,0.998747,1,0.998747,344
+520-2,EFD9BLgMVK8,Action Recognition,Perception,Answerable without frames,Multiple moments,2,0.125002101774621,3,0.05263157894736842,2.250000789624789,0.390661,0,0.442677,344
+520-3,EFD9BLgMVK8,Object Recognition,Perception,Solved by uniform-32,No decisive frame,0,-0.12040519913930048,0,0.0,0.37179563102441193,0.999485,1,0.999485,344
+536-1,-c8eATXUui8,Object Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),2,0.7499914234113414,5,0.050505050505050504,3.8750416018259677,0.5462,1,0.5462,593
+536-2,-c8eATXUui8,Action Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,2,-1.6123509654075718e-06,2,0.020202020202020204,0.5000029902746522,0.369669,1,0.369669,593
+536-3,-c8eATXUui8,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,7,-0.8748229259639153,19,0.1919191919191919,2.125007431613195,0.96195,1,0.96195,593
+322-1,UZTf3OXJDWA,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,3,-0.37471620317158383,59,0.42142857142857143,2.998759734939414,0.997209,1,0.997209,844
+322-2,UZTf3OXJDWA,Temporal Reasoning,Reasoning,Answerable without frames,Multiple moments,6,-0.25000593111852853,71,0.5071428571428571,2.750003869979367,0.181885,0,0.634842,844
+322-3,UZTf3OXJDWA,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,4,0.37499958247997545,14,0.1,5.750015293506975,0.09252,0,0.877807,844
+381-1,GWNzRtKzIRA,Counting Problem,Reasoning,Solved by uniform-32,No decisive frame,0,6.7818808071606895e-06,0,0.0,0.12499798954072938,0.559309,1,0.559309,339
+381-2,GWNzRtKzIRA,Information Synopsis,Synopsis,Answerable without frames,Compositional (pair synergy),3,0.6250016959535831,4,0.07017543859649122,1.0000028989413756,0.857934,1,0.857934,339
+381-3,GWNzRtKzIRA,Object Reasoning,Reasoning,Answerable without frames,No decisive frame,0,2.1216086221187425e-08,0,0.0,0.37500520127921355,0.234395,0,0.265605,339
+430-1,p86ZOmxiTx4,Object Recognition,Perception,Reader-limited (no frame set fixes it),Single moment,1,-0.4999885238980202,6,0.11764705882352941,1.3749925142447001,0.046783,0,0.939654,309
+430-2,p86ZOmxiTx4,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,2,-0.12499779044569981,3,0.058823529411764705,0.7499994267211434,0.111376,0,0.726261,309
+430-3,p86ZOmxiTx4,OCR Problems,Perception,Solved by uniform-32,Single moment,1,-0.24618125891705134,4,0.0784313725490196,0.7489330865555974,0.999574,1,0.999574,309
+460-1,rL9JCz7S8Jg,Temporal Perception,Perception,Answerable without frames,Multiple moments,2,-1.2372142638161776e-06,2,0.016260162601626018,3.2500075437873956,0.589206,1,0.589206,749
+460-2,rL9JCz7S8Jg,OCR Problems,Perception,Answerable without frames,Multiple moments,2,-0.12503683261663046,2,0.016260162601626018,0.7499671052478014,0.971214,1,0.971214,749
+460-3,rL9JCz7S8Jg,Action Recognition,Perception,Answerable without frames,Multiple moments,2,0.25002602519639794,10,0.08130081300813008,1.1249882784046248,0.927793,1,0.927793,749
+449-1,uKIk-QbbcO8,Attribute Perception,Perception,Selection-limited (oracle frames fix it),Multiple moments,8,-2.1248063820207,17,0.12408759124087591,7.874805410147238,0.002054,0,0.828483,824
+449-2,uKIk-QbbcO8,Counting Problem,Reasoning,Answerable without frames,Multiple moments,7,-1.6250069016780868,59,0.4306569343065693,3.750004032340607,0.059598,0,0.932274,824
+449-3,uKIk-QbbcO8,Counting Problem,Reasoning,Answerable without frames,Multiple moments,10,-0.49999547038746806,17,0.12408759124087591,1.4999958005670615,0.699988,1,0.699988,824
+579-1,a3o9a6pBKz8,Action Recognition,Perception,Answerable without frames,Multiple moments,8,4.221129112691457e-06,19,0.23170731707317074,1.0000030220853946,0.667133,1,0.667133,502
+579-2,a3o9a6pBKz8,Action Recognition,Perception,Solved by uniform-32,Multiple moments,5,0.37499698753990607,5,0.06097560975609756,1.250000261159045,0.395731,0,0.448422,502
+579-3,a3o9a6pBKz8,Action Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),3,1.2499824457409052,3,0.036585365853658534,0.8750007710130605,0.661277,1,0.661277,502
+328-1,ckn9zybpYZ8,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,0.4948032626788308,6,0.13636363636363635,1.0021732034455848,0.99958,1,0.99958,271
+328-2,ckn9zybpYZ8,OCR Problems,Perception,Solved by uniform-32,No decisive frame,0,0.000709850762002695,0,0.0,0.24933132348450116,0.998657,1,0.998657,271
+328-3,ckn9zybpYZ8,Attribute Perception,Perception,Reader-limited (no frame set fixes it),Single moment,1,0.2500025952736553,5,0.11363636363636363,1.6249994739049072,0.070632,0,0.460578,271
+402-1,44G3dPME330,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,0.2500030887767424,2,0.02564102564102564,0.6249966918266701,0.123313,0,0.709615,483
+402-2,44G3dPME330,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,3,0.12499991819145695,16,0.20512820512820512,2.1250032936804404,0.303943,0,0.567841,483
+402-3,44G3dPME330,Attribute Perception,Perception,Answerable without frames,Multiple moments,2,-1.4999939540457605,24,0.3076923076923077,4.250033243704242,0.836149,1,0.836149,483
+487-1,UeOy1WKeTRY,Attribute Perception,Perception,Answerable without frames,Multiple moments,2,-0.24997144504402158,62,0.6078431372549019,3.74995589941456,0.729091,1,0.729091,616
+487-2,UeOy1WKeTRY,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,0.2500009406587944,4,0.0392156862745098,0.9999981046201936,0.119673,0,0.473316,616
+487-3,UeOy1WKeTRY,Spatial Reasoning,Reasoning,Answerable without frames,Multiple moments,3,-0.7492029620879288,42,0.4117647058823529,1.8759547192508323,0.996282,1,0.996282,616
+426-1,vv6ATRPUjrI,Information Synopsis,Synopsis,Reader-limited (no frame set fixes it),Multiple moments,3,0.3750001328548822,3,0.06976744186046512,2.375000543182429,0.145445,0,0.738632,260
+426-2,vv6ATRPUjrI,Temporal Perception,Perception,Solved by uniform-32,Single moment,1,-4.125009240016185,24,0.5581395348837209,6.500010062565615,0.015067,0,0.822634,260
+426-3,vv6ATRPUjrI,Spatial Perception,Perception,Solved by uniform-32,Multiple moments,2,0.3751352703448205,6,0.13953488372093023,3.1254562236868004,0.982076,1,0.982076,260
+540-1,6DbsOZU8mBM,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,8,-0.8752252240400686,34,0.22972972972972974,4.124966064714489,0.590583,1,0.590583,894
+540-2,6DbsOZU8mBM,Temporal Perception,Perception,Selection-limited (oracle frames fix it),Multiple moments,6,-0.7499962355506236,18,0.12162162162162163,2.6250003210751762,0.114645,0,0.45343,894
+540-3,6DbsOZU8mBM,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,5,-1.1249960913583021,16,0.10810810810810811,2.1250050997475225,0.336201,0,0.336201,894
+396-1,QI9VIulqTCA,Object Recognition,Perception,Solved by uniform-32,Multiple moments,2,0.250000737826774,4,0.0625,1.500001681126485,0.652216,1,0.652216,395
+396-2,QI9VIulqTCA,Action Recognition,Perception,Solved by uniform-32,Multiple moments,3,0.12499725070720036,15,0.234375,0.8750216816299332,0.88967,1,0.88967,395
+396-3,QI9VIulqTCA,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,0.3749890911951401,25,0.390625,1.8750055877199712,0.028723,0,0.951183,395
+575-1,cFqLEwAvaHI,Object Recognition,Perception,Solved by uniform-32,Multiple moments,3,-1.2496454640312011,15,0.3488372093023256,2.374437159098691,0.992851,1,0.992851,253
+575-2,cFqLEwAvaHI,Action Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,-1.6250647257797421,15,0.3488372093023256,4.125495090777776,0.915248,1,0.915248,253
+575-3,cFqLEwAvaHI,Object Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),2,0.6253988493704741,8,0.18604651162790697,1.8750784964705955,0.965322,1,0.965322,253
+523-1,aAxGTnVNJiE,Temporal Reasoning,Reasoning,Answerable without frames,Single moment,1,-0.12503158922635738,2,0.023809523809523808,1.125010696894476,0.969215,1,0.969215,516
+523-2,aAxGTnVNJiE,Attribute Perception,Perception,Answerable without frames,Multiple moments,2,-0.5007022699792714,44,0.5238095238095238,1.2503555819213048,0.999206,1,0.999206,516
+523-3,aAxGTnVNJiE,Information Synopsis,Synopsis,Answerable without frames,Single moment,1,0.498740853129644,3,0.03571428571428571,0.6250174917590217,0.997227,1,0.997227,516
+349-1,V5M_grieetw,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,4,-1.1252195395077953,48,0.3870967741935484,4.250164917090584,0.863562,1,0.863562,750
+349-2,V5M_grieetw,Object Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),3,1.0000018135173876,7,0.056451612903225805,8.127667103870094,0.427587,1,0.427587,750
+349-3,V5M_grieetw,Temporal Perception,Perception,Answerable without frames,Multiple moments,3,1.0529357971522657e-05,7,0.056451612903225805,0.8750003865950386,0.669219,1,0.669219,750
+350-1,e-P5IFTqB98,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,4,0.4997686931483427,10,0.1694915254237288,1.4999116760040598,0.995171,1,0.995171,356
+350-2,e-P5IFTqB98,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,-0.12499635363204797,4,0.06779661016949153,1.6250231102476391,0.014024,0,0.867656,356
+350-3,e-P5IFTqB98,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,4,0.24999730294751998,8,0.13559322033898305,1.8750024286835112,0.145012,0,0.394185,356
+570-1,M_lwC5zPkyo,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,-1.0000032261265546,10,0.07092198581560284,2.8750037314256334,0.248268,0,0.463826,866
+570-2,M_lwC5zPkyo,Object Recognition,Perception,Answerable without frames,Multiple moments,6,-1.500004877399781,33,0.23404255319148937,2.874990266347625,0.467937,1,0.467937,866
+570-3,M_lwC5zPkyo,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,5,-0.24999199037216968,17,0.12056737588652482,1.3750070243385752,0.690455,1,0.690455,866
+361-1,gT2lNXqt2V0,Object Reasoning,Reasoning,Solved by uniform-32,Compositional (pair synergy),3,0.6251199160841732,6,0.13043478260869565,2.2500248238340856,0.840279,1,0.840279,280
+361-2,gT2lNXqt2V0,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,3,3.7614317643930306e-06,5,0.10869565217391304,6.124944431972713,0.556762,1,0.556762,280
+361-3,gT2lNXqt2V0,Attribute Perception,Perception,Solved by uniform-32,Single moment,1,-0.12588222252408343,1,0.021739130434782608,0.6256439133842457,0.997881,1,0.997881,280
+366-1,zOgYnntFl-k,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,4,-0.4999975007035754,15,0.19230769230769232,3.3750097203597864,0.286696,0,0.324869,474
+366-2,zOgYnntFl-k,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,2,-0.12499765867408053,2,0.02564102564102564,0.7499976287136815,0.175281,0,0.371069,474
+366-3,zOgYnntFl-k,Counting Problem,Reasoning,Answerable without frames,Single moment,1,-2.86374048141802e-06,1,0.01282051282051282,0.749998833212701,0.534968,1,0.534968,474
+547-1,x-ccfWcbht4,Object Reasoning,Reasoning,Answerable without frames,No decisive frame,0,-7.30420276706667e-07,0,0.0,0.37500209302588994,0.35096,1,0.35096,872
+547-2,x-ccfWcbht4,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,9,-0.7499972666977439,27,0.1875,1.125000659851601,0.344454,1,0.344454,872
+547-3,x-ccfWcbht4,Temporal Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),3,0.874977258015897,18,0.125,2.4999957532055603,0.263477,0,0.4344,872
+557-1,FtIF8VafVZY,Temporal Reasoning,Reasoning,Solved by uniform-32,Multiple moments,4,-0.1250061567468843,7,0.0603448275862069,1.2500035363883963,0.233425,0,0.299724,699
+557-2,FtIF8VafVZY,Action Recognition,Perception,Solved by uniform-32,Multiple moments,4,0.3750018639820212,9,0.07758620689655173,3.125000476218676,0.130192,0,0.454413,699
+557-3,FtIF8VafVZY,Action Recognition,Perception,Answerable without frames,Multiple moments,4,-0.3750007391040606,12,0.10344827586206896,2.50000214913786,0.17359,0,0.777978,699
+537-1,Pf1hNFndi60,Action Reasoning,Reasoning,Answerable without frames,Multiple moments,5,-0.7500019842900723,40,0.37037037037037035,2.2500076917400933,0.54826,1,0.54826,655
+537-2,Pf1hNFndi60,Counting Problem,Reasoning,Solved by uniform-32,Compositional (pair synergy),5,0.6249980826134754,5,0.046296296296296294,1.000001107366738,0.249215,0,0.362606,655
+537-3,Pf1hNFndi60,Object Recognition,Perception,Reader-limited (no frame set fixes it),Multiple moments,3,0.12503766888501433,14,0.12962962962962962,1.374975539406503,0.017238,0,0.732959,655
+501-1,ad_higXixRA,Object Reasoning,Reasoning,Solved by uniform-32,Single moment,1,-1.8750307487740088,24,0.5714285714285714,3.6250070500779863,0.744868,1,0.744868,259
+501-2,ad_higXixRA,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,0.12500043568032015,0,0.0,0.3750025755229356,0.427587,1,0.427587,259
+501-3,ad_higXixRA,OCR Problems,Perception,Selection-limited (oracle frames fix it),Single moment,1,0.12500286681031025,1,0.023809523809523808,1.2499938437186482,0.253009,0,0.324869,259
+470-1,ZFtxvf72NxA,Object Recognition,Perception,Solved by uniform-32,Multiple moments,4,-0.12503732651470756,11,0.1774193548387097,2.000046755034898,0.867736,1,0.867736,369
+470-2,ZFtxvf72NxA,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,-0.12499398249843241,7,0.11290322580645161,1.124996164760219,0.102577,0,0.459716,369
+470-3,ZFtxvf72NxA,Action Reasoning,Reasoning,Answerable without frames,Multiple moments,2,-0.37500130882981475,7,0.11290322580645161,3.1250066168935735,0.271712,0,0.447978,369
+590-1,VP4GtrEsefk,Attribute Perception,Perception,Answerable without frames,Multiple moments,7,-4.98895923906062e-05,10,0.11627906976744186,2.000102880533942,0.964616,1,0.964616,524
+590-2,VP4GtrEsefk,Object Recognition,Perception,Selection-limited (oracle frames fix it),No decisive frame,0,0.3749997126355398,0,0.0,0.3750015508170126,0.252935,0,0.286613,524
+590-3,VP4GtrEsefk,Action Recognition,Perception,Reader-limited (no frame set fixes it),Multiple moments,2,0.1249937609541163,3,0.03488372093023256,1.0000107314743347,0.062566,0,0.593614,524
+462-1,SBssmtYTJpM,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,-2.029947587911529e-06,4,0.06153846153846154,1.2500033147800877,0.318127,0,0.408484,398
+462-2,SBssmtYTJpM,OCR Problems,Perception,Solved by uniform-32,Multiple moments,3,-0.21019831642820463,3,0.046153846153846156,0.5996860865017286,0.99987,1,0.99987,398
+462-3,SBssmtYTJpM,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,2,0.12499918862796955,2,0.03076923076923077,3.124997393609369,0.156612,0,0.292589,398
+307-1,8l1NyR6UvxU,Temporal Reasoning,Reasoning,Solved by uniform-32,Multiple moments,3,-0.24999519791667435,4,0.07692307692307693,1.1250003862675926,0.272323,0,0.448984,315
+307-2,8l1NyR6UvxU,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,2,-0.6250001669741638,9,0.17307692307692307,2.8750004280845625,0.168875,0,0.756844,315
+307-3,8l1NyR6UvxU,Action Recognition,Perception,Reader-limited (no frame set fixes it),Multiple moments,5,-0.12500467912043922,6,0.11538461538461539,0.6250038372279687,0.165385,0,0.741206,315
+389-1,0rCbfsuKdYw,OCR Problems,Perception,Answerable without frames,Multiple moments,4,-0.12403546616342176,4,0.022988505747126436,6.999636746324043,0.392498,1,0.392498,1046
+389-2,0rCbfsuKdYw,Object Recognition,Perception,Answerable without frames,Multiple moments,8,-0.87412648101082,33,0.1896551724137931,2.8755933579091453,0.982688,1,0.982688,1046
+389-3,0rCbfsuKdYw,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,2,-3.565452766585153e-06,2,0.011494252873563218,0.7500016074083466,0.131513,0,0.520145,1046
+362-1,TtJVJ9UP7M0,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,6,0.24957210961211995,18,0.24,5.755012518610076,0.980452,1,0.980452,447
+362-2,TtJVJ9UP7M0,Action Recognition,Perception,Reader-limited (no frame set fixes it),Compositional (pair synergy),1,0.6250029211531287,1,0.013333333333333334,0.6249950370965134,0.125864,0,0.820733,447
+362-3,TtJVJ9UP7M0,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,5,-0.49998392189437313,15,0.2,2.5000177144509568,0.715697,1,0.715697,447
+429-1,uw30kZ_z0Q8,Information Synopsis,Synopsis,Selection-limited (oracle frames fix it),Multiple moments,4,4.656414603232406e-06,25,0.36231884057971014,2.999997264051087,0.055203,0,0.863518,421
+429-2,uw30kZ_z0Q8,Object Recognition,Perception,Answerable without frames,Multiple moments,4,0.12499952014982374,4,0.057971014492753624,3.3750084867512156,0.432423,1,0.432423,421
+429-3,uw30kZ_z0Q8,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,-0.12499630213721735,0,0.0,0.37500181554714307,0.124787,0,0.633721,421
+451-1,Mxkg3qLIPC8,Object Recognition,Perception,Solved by uniform-32,No decisive frame,0,0.010969056557676993,0,0.0,0.3747394507146353,0.999842,1,0.999842,299
+451-2,Mxkg3qLIPC8,Temporal Perception,Perception,Answerable without frames,Multiple moments,3,2.6091433781294526e-06,4,0.08333333333333333,2.250001983668924,0.471773,1,0.471773,299
+451-3,Mxkg3qLIPC8,Action Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,4,0.49999546624240776,4,0.08333333333333333,3.750001991576701,0.092006,0,0.872933,299
+525-1,HZJXPm0nhgY,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,1.8385219608951786e-06,22,0.205607476635514,1.7499992115155463,0.121123,0,0.422761,639
+525-2,HZJXPm0nhgY,Counting Problem,Reasoning,Solved by uniform-32,Single moment,1,-0.9999977239916717,7,0.06542056074766354,2.250003433540285,0.291596,0,0.42427,639
+525-3,HZJXPm0nhgY,Object Recognition,Perception,Solved by uniform-32,Multiple moments,4,-0.5002041703071427,36,0.3364485981308411,1.625196203130689,0.990983,1,0.990983,639
+456-1,2Gg4OQo7-zA,Information Synopsis,Synopsis,Answerable without frames,Compositional (pair synergy),7,1.0001495402055762,10,0.07246376811594203,6.250027541819971,0.140413,0,0.555343,838
+456-2,2Gg4OQo7-zA,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,3,0.12501185356772204,3,0.021739130434782608,2.874997403218474,0.346006,1,0.346006,838
+456-3,2Gg4OQo7-zA,OCR Problems,Perception,Selection-limited (oracle frames fix it),Multiple moments,4,-0.6250152724251614,13,0.09420289855072464,4.000015097238969,0.021315,0,0.549729,838
+404-1,4aPxxE345OM,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,2,0.1249983555951435,9,0.16981132075471697,0.7500009622186778,0.150311,0,0.462991,313
+404-2,4aPxxE345OM,Object Recognition,Perception,Solved by uniform-32,Multiple moments,3,-1.3749944043494633,6,0.11320754716981132,4.250012419901647,0.242446,0,0.513258,313
+404-3,4aPxxE345OM,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,0.1250005457557728,2,0.03773584905660377,0.7499975688242743,0.187569,0,0.577752,313
+303-1,kSBB5PsRV-k,OCR Problems,Perception,Solved by uniform-32,Multiple moments,3,-0.49999542680662956,9,0.1875,1.3750012141235648,0.267273,0,0.38888,286
+303-2,kSBB5PsRV-k,Temporal Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,0.49999813205993116,3,0.0625,0.875000619694966,0.171039,0,0.596985,286
+303-3,kSBB5PsRV-k,Information Synopsis,Synopsis,Selection-limited (oracle frames fix it),No decisive frame,0,0.3749934396782997,0,0.0,0.12500595243575385,0.546349,1,0.546349,286
+522-1,0ag_Qi5OEd0,Object Recognition,Perception,Answerable without frames,Multiple moments,3,0.24999526332372435,12,0.15,1.6249983371623486,0.324738,1,0.324738,489
+522-2,0ag_Qi5OEd0,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,3,-1.2499896579334422,18,0.225,7.873882372868888,0.741356,1,0.741356,489
+522-3,0ag_Qi5OEd0,Temporal Reasoning,Reasoning,Solved by uniform-32,Multiple moments,3,-4.06181026535446e-06,5,0.0625,0.7499976240873371,0.1878,0,0.510493,489
+384-1,ECgVLceb_LE,Spatial Perception,Perception,Reader-limited (no frame set fixes it),Compositional (pair synergy),2,1.000002404827665,2,0.0392156862745098,0.7499980313801021,0.288436,0,0.691921,320
+384-2,ECgVLceb_LE,Information Synopsis,Synopsis,Reader-limited (no frame set fixes it),Multiple moments,3,-0.2499997985320478,11,0.21568627450980393,1.0000029541294366,0.174979,0,0.692056,320
+384-3,ECgVLceb_LE,Attribute Perception,Perception,Answerable without frames,Single moment,1,0.2500030475507107,1,0.0196078431372549,0.8749959077260687,0.688256,1,0.688256,320
+463-1,u_f0697yLBI,OCR Problems,Perception,Selection-limited (oracle frames fix it),No decisive frame,0,0.25000547458602995,0,0.0,0.2499991950935796,0.120686,0,0.540876,349
+463-2,u_f0697yLBI,Temporal Reasoning,Reasoning,Solved by uniform-32,Single moment,1,-3.0359213660791085e-06,1,0.01694915254237288,1.0000046653429304,0.620615,1,0.620615,349
+463-3,u_f0697yLBI,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-0.6250110124177315,22,0.3728813559322034,1.4999922105459156,0.807269,1,0.807269,349
+578-1,l73rmrLTHQc,Action Recognition,Perception,Solved by uniform-32,No decisive frame,0,0.25000250499863585,0,0.0,0.2500042775849445,0.789189,1,0.789189,398
+578-2,l73rmrLTHQc,Counting Problem,Reasoning,Answerable without frames,Single moment,1,0.25000177859778594,1,0.015384615384615385,1.249999295953982,0.486124,0,0.486124,398
+578-3,l73rmrLTHQc,Action Recognition,Perception,Answerable without frames,Multiple moments,3,-3.093552473076855e-05,6,0.09230769230769231,1.2500140360816636,0.863777,1,0.863777,398
+526-1,3EQzRz-V7uE,Counting Problem,Reasoning,Solved by uniform-32,Single moment,1,1.075202703981759e-06,1,0.012048192771084338,1.1249988817077436,0.292589,0,0.292589,513
+526-2,3EQzRz-V7uE,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,2,0.1250038600627219,4,0.04819277108433735,1.8749964150550529,0.137057,0,0.788706,513
+526-3,3EQzRz-V7uE,Information Synopsis,Synopsis,Answerable without frames,Multiple moments,3,-0.1249476939724512,44,0.5301204819277109,1.249965048258903,0.934968,1,0.934968,513
+588-1,xre_3dxdhkQ,OCR Problems,Perception,Answerable without frames,Multiple moments,2,-0.12496235805597777,7,0.07777777777777778,1.1249782012488558,0.933174,1,0.933174,549
+588-2,xre_3dxdhkQ,Counting Problem,Reasoning,Solved by uniform-32,Single moment,1,-0.12500666144975814,1,0.011111111111111112,0.5000013408910229,0.408804,1,0.408804,549
+588-3,xre_3dxdhkQ,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.12500934725309065,5,0.05555555555555555,1.4999976221488454,0.89759,1,0.89759,549
+440-1,IN8t1d3pRMY,Counting Problem,Reasoning,Solved by uniform-32,No decisive frame,0,-0.1250010984104255,0,0.0,0.1250040491273865,0.408701,1,0.408701,487
+440-2,IN8t1d3pRMY,Counting Problem,Reasoning,Answerable without frames,No decisive frame,0,0.24999836384670893,0,0.0,0.37500096666205396,0.600875,1,0.600875,487
+440-3,IN8t1d3pRMY,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,2,1.3733593319242843e-06,5,0.0625,2.4999976574341605,0.163944,0,0.832574,487
+433-1,Gokw6n0qf-w,Temporal Perception,Perception,Answerable without frames,Multiple moments,3,0.24996404410271023,9,0.07964601769911504,1.7500089842433861,0.803923,1,0.803923,686
+433-2,Gokw6n0qf-w,Action Recognition,Perception,Answerable without frames,Multiple moments,3,0.3750067806341568,5,0.04424778761061947,2.3750026586450765,0.471351,0,0.471351,686
+433-3,Gokw6n0qf-w,Action Recognition,Perception,Solved by uniform-32,Multiple moments,5,0.2499976459596822,9,0.07964601769911504,4.625002051018937,0.076668,0,0.727405,686
+330-1,cMim0uU1yzA,Information Synopsis,Synopsis,Selection-limited (oracle frames fix it),Multiple moments,2,0.12616374152716503,3,0.03409090909090909,1.248625633857392,0.999671,1,0.999671,526
+330-2,cMim0uU1yzA,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Single moment,1,0.1249996375292095,1,0.011363636363636364,0.8749987656364062,0.081651,0,0.603322,526
+330-3,cMim0uU1yzA,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,0.12499827293711374,6,0.06818181818181818,1.2500053372917521,0.026576,0,0.776671,526
+399-1,I5cFBi02O34,Action Recognition,Perception,Solved by uniform-32,Multiple moments,2,0.12499883876001072,3,0.03614457831325301,0.749998152993602,0.339589,0,0.339589,501
+399-2,I5cFBi02O34,Action Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,4,-0.12500554323060786,15,0.18072289156626506,1.0000056710561123,0.062042,0,0.667018,501
+399-3,I5cFBi02O34,Action Reasoning,Reasoning,Answerable without frames,Multiple moments,2,0.2499939925178003,3,0.03614457831325301,1.000003617353382,0.591839,1,0.591839,501
+437-1,H54zMD-9Q-8,Object Recognition,Perception,Solved by uniform-32,Multiple moments,6,-6.250007987296872,23,0.19827586206896552,10.749700167334089,0.009794,0,0.881585,702
+437-2,H54zMD-9Q-8,Object Recognition,Perception,Solved by uniform-32,Multiple moments,5,0.4991667128655557,61,0.5258620689655172,1.500023801391099,0.982083,1,0.982083,702
+437-3,H54zMD-9Q-8,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,7,-1.125006308991279,38,0.3275862068965517,2.5000053748994424,0.0715,0,0.871053,702
+530-1,k7iaAhz2md0,Object Recognition,Perception,Answerable without frames,Multiple moments,3,-0.3749584940719686,20,0.29411764705882354,2.5001112383144415,0.965063,1,0.965063,411
+530-2,k7iaAhz2md0,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Compositional (pair synergy),1,0.874998127539796,1,0.014705882352941176,0.7499975431244716,0.308177,1,0.308177,411
+530-3,k7iaAhz2md0,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,2,-0.49214221090887467,23,0.3382352941176471,2.623229045810917,0.998423,1,0.998423,411
+556-1,XkFulQe9EVE,Action Recognition,Perception,Solved by uniform-32,Compositional (pair synergy),7,0.50000039349844,16,0.14814814814814814,4.7499927707929395,0.158921,0,0.55469,652
+556-2,XkFulQe9EVE,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,8.555456390668681e-06,0,0.0,0.37500696225470165,0.074765,0,0.626001,652
+556-3,XkFulQe9EVE,Temporal Perception,Perception,Answerable without frames,Multiple moments,8,-0.37477644891328943,23,0.21296296296296297,0.9999323292675246,0.982121,1,0.982121,652
+489-1,_w4XRiUVfY4,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),No decisive frame,0,-1.1736143169516211e-06,0,0.0,0.3749996806772865,0.383271,0,0.434303,741
+489-2,_w4XRiUVfY4,OCR Problems,Perception,Answerable without frames,Multiple moments,5,-0.7475444968382954,17,0.13934426229508196,2.1340689171441474,0.999366,1,0.999366,741
+489-3,_w4XRiUVfY4,Attribute Perception,Perception,Answerable without frames,Multiple moments,6,-0.24892554741068285,10,0.08196721311475409,0.9997602936092065,0.996482,1,0.996482,741
+302-1,K64wRD8eaus,Object Recognition,Perception,Answerable without frames,Multiple moments,5,0.2500162540707209,18,0.21428571428571427,0.874989229970847,0.801097,1,0.801097,506
+302-2,K64wRD8eaus,Object Reasoning,Reasoning,Answerable without frames,Multiple moments,2,1.0170692513966628e-05,6,0.07142857142857142,1.0000012445945363,0.634633,1,0.634633,506
+302-3,K64wRD8eaus,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,4,-5.428120616990384e-06,5,0.05952380952380952,0.7500045843517579,0.096477,0,0.381575,506
+505-1,kq9Q9-U0vrc,Attribute Perception,Perception,Reader-limited (no frame set fixes it),No decisive frame,0,1.1185659006818227e-06,0,0.0,0.12499971802772714,0.367891,0,0.416875,267
+505-2,kq9Q9-U0vrc,Object Reasoning,Reasoning,Answerable without frames,Compositional (pair synergy),5,1.1249968442806786,6,0.13953488372093023,0.9999957437378355,0.272479,0,0.349869,267
+505-3,kq9Q9-U0vrc,Temporal Perception,Perception,Solved by uniform-32,Multiple moments,4,-0.25000491453373064,6,0.13953488372093023,0.8750068816656693,0.887957,1,0.887957,267
+471-1,vgWlRdNOGx4,OCR Problems,Perception,Solved by uniform-32,Multiple moments,5,-0.25000417920570983,19,0.2753623188405797,2.625005618893492,0.124651,0,0.435076,421
+471-2,vgWlRdNOGx4,Temporal Reasoning,Reasoning,Answerable without frames,Single moment,1,0.12500649170950218,1,0.014492753623188406,0.5000046448905933,0.652369,1,0.652369,421
+471-3,vgWlRdNOGx4,Object Reasoning,Reasoning,Selection-limited (oracle frames fix it),Multiple moments,3,-0.12500085239039016,4,0.057971014492753624,1.2500012787103507,0.249688,0,0.363294,421
+581-1,kDo4y8-bZko,Object Reasoning,Reasoning,Answerable without frames,No decisive frame,0,0.3750011766735326,0,0.0,0.2500000253998331,0.663843,1,0.663843,462
+581-2,kDo4y8-bZko,Object Recognition,Perception,Selection-limited (oracle frames fix it),Multiple moments,4,-1.5001141714401998,24,0.3157894736842105,3.6249857339495906,0.501605,1,0.501605,462
+581-3,kDo4y8-bZko,Action Recognition,Perception,Answerable without frames,No decisive frame,0,0.4999989284822799,0,0.0,0.12499803282449884,0.517419,1,0.517419,462
+438-1,UIvP4xyw9H8,Counting Problem,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,0.1249979274096481,0,0.0,0.12500132459131208,0.262477,0,0.381902,674
+438-2,UIvP4xyw9H8,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.12500039127143758,1,0.009174311926605505,0.874998171408571,0.269821,0,0.392587,674
+438-3,UIvP4xyw9H8,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,7,-4.4999664507063555,22,0.2018348623853211,6.750022047094632,0.060933,0,0.510184,674
+327-1,iPi-QNYgAa4,Attribute Perception,Perception,Solved by uniform-32,Multiple moments,2,-0.5000011939811557,16,0.3018867924528302,2.250001970122688,0.169929,0,0.461915,327
+327-2,iPi-QNYgAa4,Temporal Reasoning,Reasoning,Reader-limited (no frame set fixes it),No decisive frame,0,0.3749977676167965,0,0.0,0.25000324860651346,0.153471,0,0.368159,327
+327-3,iPi-QNYgAa4,Object Reasoning,Reasoning,Reader-limited (no frame set fixes it),Multiple moments,3,0.49999199845172804,7,0.1320754716981132,1.6249943244767078,0.019468,0,0.938015,327
+480-1,awHc8IySU-I,Object Reasoning,Reasoning,Solved by uniform-32,Multiple moments,5,0.12499730509492601,8,0.0761904761904762,1.500002003101878,0.205902,0,0.435895,633
+480-2,awHc8IySU-I,Counting Problem,Reasoning,Selection-limited (oracle frames fix it),Single moment,1,0.12499969864917193,2,0.01904761904761905,1.2500027115993066,0.299374,0,0.339236,633
+480-3,awHc8IySU-I,Temporal Perception,Perception,Answerable without frames,No decisive frame,0,1.4300268436073793e-06,0,0.0,0.3749997386172099,0.780608,1,0.780608,633
+483-1,323v_FtWqvo,Spatial Reasoning,Reasoning,Answerable without frames,Single moment,1,9.113934436033588e-07,1,0.020833333333333332,0.5000036862670098,0.257949,0,0.546079,295
+483-2,323v_FtWqvo,Attribute Perception,Perception,Answerable without frames,Multiple moments,2,-0.12491176959034878,3,0.0625,1.1249381060426602,0.970464,1,0.970464,295
+483-3,323v_FtWqvo,Attribute Perception,Perception,Solved by uniform-32,Single moment,1,-1.0000093608812466,32,0.6666666666666666,2.00000677734794,0.639818,1,0.639818,295
+326-1,ZGGDKC3GlrI,Information Synopsis,Synopsis,Solved by uniform-32,Multiple moments,5,-1.0000385261981948,28,0.2413793103448276,8.87268642947552,0.455132,1,0.455132,702

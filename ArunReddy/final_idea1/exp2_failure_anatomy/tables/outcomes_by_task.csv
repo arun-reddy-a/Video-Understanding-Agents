@@ -1,0 +1,13 @@
+task,Answerable without frames,Solved by uniform-32,Selection-limited (oracle frames fix it),Reader-limited (no frame set fixes it),n
+Action Reasoning,30.8,26.9,7.7,34.6,26
+Action Recognition,42.6,27.8,20.4,9.3,54
+Attribute Perception,46.2,30.8,15.4,7.7,26
+Counting Problem,40.4,19.1,14.9,25.5,47
+Information Synopsis,63.2,15.8,13.2,7.9,38
+OCR Problems,34.3,25.7,31.4,8.6,35
+Object Reasoning,48.1,24.1,14.8,13.0,54
+Object Recognition,36.5,34.9,22.2,6.3,63
+Spatial Perception,33.3,33.3,0.0,33.3,6
+Spatial Reasoning,42.9,42.9,14.3,0.0,7
+Temporal Perception,50.0,28.6,7.1,14.3,14
+Temporal Reasoning,33.3,20.0,23.3,23.3,30

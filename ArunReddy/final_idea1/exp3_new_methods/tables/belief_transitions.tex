@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Answer transitions from the first look (uniform-8) to the final 32-frame read. CLIP log-det is shown as the same transition for a method that ignores the first look.}\label{tab:exp3_belief_transitions}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{method} & \textbf{first look (uniform-8)} & \textbf{final} & \textbf{n} \\
+\midrule
+B: reader-scored second look & right & right & 341 \\
+B: reader-scored second look & right & wrong & 78 \\
+B: reader-scored second look & wrong & right & 156 \\
+B: reader-scored second look & wrong & wrong & 325 \\
+CLIP log-det & right & right & 345 \\
+CLIP log-det & right & wrong & 74 \\
+CLIP log-det & wrong & right & 146 \\
+CLIP log-det & wrong & wrong & 335 \\
+\bottomrule
+\end{tabular}
+\end{table}

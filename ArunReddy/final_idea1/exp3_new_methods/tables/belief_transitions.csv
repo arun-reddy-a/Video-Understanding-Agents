@@ -1,0 +1,9 @@
+method,first look (uniform-8),final,n
+B: reader-scored second look,right,right,341
+B: reader-scored second look,right,wrong,78
+B: reader-scored second look,wrong,right,156
+B: reader-scored second look,wrong,wrong,325
+CLIP log-det,right,right,345
+CLIP log-det,right,wrong,74
+CLIP log-det,wrong,right,146
+CLIP log-det,wrong,wrong,335

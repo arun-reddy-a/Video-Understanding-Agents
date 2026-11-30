@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering\small
+\caption{Spearman correlation, within each question's probed pool, between the answer-free score and the actual change in log p(correct) — split by whether the first look was right.}\label{tab:exp3_score_validity}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{pool} & \textbf{signal} & \textbf{p0\_right} & \textbf{mean} & \textbf{count} \\
+\midrule
+test\_probe\_logdet & belief\_shift & first look wrong & 0.069 & 481 \\
+test\_probe\_logdet & belief\_shift & first look right & -0.046 & 419 \\
+test\_probe\_logdet & entropy\_drop & first look wrong & -0.475 & 481 \\
+test\_probe\_logdet & entropy\_drop & first look right & 0.841 & 419 \\
+\bottomrule
+\end{tabular}
+\end{table}

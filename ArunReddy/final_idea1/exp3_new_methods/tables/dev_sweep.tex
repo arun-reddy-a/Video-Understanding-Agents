@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{Every dev configuration; the frozen one per method (highest mean log p(correct)) is ticked. Uniform-8 is Method B's first look.}\label{tab:exp3_dev_sweep}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{config} & \textbf{n} & \textbf{acc [95\% CI]} & \textbf{mean log p(correct)} & \textbf{Δ log p vs CLIP log-det} & \textbf{frozen} \\
+\midrule
+A\_clip\_quota & 450 & 63.3 [58.4, 68.0] & -0.983 & +0.017 [-0.069, +0.101] &  \\
+A\_clip\_union & 450 & 61.6 [57.1, 66.2] & -0.977 & +0.023 [-0.058, +0.106] & ✓ \\
+A\_siglip\_quota & 450 & 59.6 [54.9, 64.4] & -1.004 & -0.003 [-0.090, +0.083] &  \\
+A\_siglip\_union & 450 & 60.7 [56.0, 65.8] & -1.009 & -0.008 [-0.087, +0.077] &  \\
+B\_belief\_shift\_b0.5 & 150 & 63.3 [54.0, 70.7] & -0.946 & +0.019 [-0.095, +0.142] & ✓ \\
+B\_belief\_shift\_b2.0 & 150 & 63.3 [54.7, 70.7] & -0.951 & +0.014 [-0.088, +0.111] &  \\
+B\_entropy\_drop\_b0.5 & 150 & 60.0 [51.3, 68.7] & -1.067 & -0.102 [-0.222, +0.017] &  \\
+B\_entropy\_drop\_b2.0 & 150 & 56.7 [48.7, 64.7] & -1.113 & -0.148 [-0.295, +0.014] &  \\
+clip\_logdet\_32 & 450 & 60.7 [56.0, 65.3] & -1.001 & +0.000 [+0.000, +0.000] &  \\
+uniform\_32 & 450 & 58.0 [53.3, 62.7] & -1.014 & -0.013 [-0.090, +0.061] &  \\
+uniform\_8 & 150 & 46.0 [37.3, 53.3] & -1.215 & -0.250 [-0.438, -0.070] &  \\
+\bottomrule
+\end{tabular}
+\end{table}

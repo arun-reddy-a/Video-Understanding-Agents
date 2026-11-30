@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Mean selection geometry per method: share of 32 equal segments covered, most frames in any 60 s window, span, mean pairwise CLIP similarity, and overlap with CLIP log-det's frames.}\label{tab:exp1_geometry}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{condition} & \textbf{coverage} & \textbf{burst60} & \textbf{span\_frac} & \textbf{redundancy} & \textbf{overlap\_ref} & \textbf{accuracy \%} \\
+\midrule
+Uniform-32 & 0.987 & 1.120 & 1.000 & 0.641 & 0.016 & 50.778 \\
+CLIP log-det & 0.556 & 5.416 & 0.951 & 0.587 & 1.000 & 54.556 \\
+SigLIP relevance top-k & 0.284 & 11.971 & 0.744 & 0.726 & 0.098 & 49.444 \\
+SigLIP log-det & 0.556 & 5.477 & 0.948 & 0.590 & 0.132 & 54.889 \\
+Blend + spread (midterm) & 0.789 & 2.046 & 0.957 & 0.670 & 0.060 & 53.000 \\
+Option-only variance, stratified & 0.952 & 2.018 & 0.973 & 0.621 & 0.021 & 53.444 \\
+CLIP log-det, option-aware & 0.542 & 5.766 & 0.954 & 0.575 & 0.573 & 57.778 \\
+Uniform-64 & 1.000 & 2.123 & 1.000 & 0.646 & 0.016 & 52.222 \\
+Uniform-128 & 1.000 & 3.717 & 1.000 & 0.649 & 0.014 & 55.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

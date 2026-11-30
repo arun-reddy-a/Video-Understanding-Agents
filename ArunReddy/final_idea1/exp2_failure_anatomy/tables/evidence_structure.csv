@@ -1,0 +1,5 @@
+outcome,No decisive frame,Single moment,Multiple moments,Compositional (pair synergy),n
+Answerable without frames,13.0,13.0,68.0,5.9,169
+Solved by uniform-32,7.7,15.4,68.3,8.7,104
+Selection-limited (oracle frames fix it),7.0,18.3,64.8,9.9,71
+Reader-limited (no frame set fixes it),21.4,23.2,50.0,5.4,56

@@ -1,0 +1,9 @@
+contrast,a,b,Δ acc [95% CI],Δ log p [95% CI],n
+Encoder: SigLIP vs CLIP (same log-det rule),SigLIP log-det,CLIP log-det,"+0.3 [-2.2, +2.8]","+0.030 [-0.017, +0.075]",900
+Option-aware quality in CLIP log-det,"CLIP log-det, option-aware",CLIP log-det,"+3.2 [+0.7, +5.6]","+0.067 [+0.023, +0.114]",900
+Set rule: log-det vs top-k (SigLIP relevance),SigLIP log-det,SigLIP relevance top-k,"+5.4 [+2.4, +8.6]","+0.144 [+0.083, +0.205]",900
+Midterm spread fix vs top-k,Blend + spread (midterm),SigLIP relevance top-k,"+3.6 [+0.6, +6.6]","+0.123 [+0.063, +0.190]",900
+Option-only stratified variance vs uniform,"Option-only variance, stratified",Uniform-32,"+2.7 [-0.1, +5.2]","+0.000 [-0.055, +0.054]",900
+Log-det (CLIP) vs uniform,CLIP log-det,Uniform-32,"+3.8 [+0.9, +6.7]","+0.011 [-0.049, +0.066]",900
+64 vs 32 uniform frames,Uniform-64,Uniform-32,"+1.4 [-0.9, +4.0]","-0.018 [-0.064, +0.033]",900
+128 vs 32 uniform frames,Uniform-128,Uniform-32,"+4.2 [+1.4, +6.9]","+0.004 [-0.044, +0.057]",900

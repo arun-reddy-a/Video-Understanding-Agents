@@ -1,0 +1,13 @@
+task,uniform,clip_logdet_b0.25,siglip_relevance_topk,siglip_logdet_b0.25,blend_a0.75+spread,seg_varz_optonly,clip_logdet_optaware,uniform_64,uniform_128,n
+Action Reasoning,51.7,52.8,46.7,54.4,50.6,50.6,58.3,52.2,53.3,180
+Action Recognition,49.2,55.6,52.4,58.7,54.0,52.4,55.6,49.2,49.2,63
+Attribute Perception,59.3,51.9,63.0,51.9,59.3,48.1,55.6,51.9,55.6,27
+Counting Problem,31.2,33.3,35.4,35.4,27.1,33.3,37.5,31.2,33.3,48
+Information Synopsis,68.7,72.4,62.0,71.8,74.2,72.4,74.2,67.5,73.6,163
+OCR Problems,50.0,28.6,35.7,50.0,64.3,50.0,57.1,50.0,42.9,14
+Object Reasoning,49.2,50.8,50.8,50.8,50.4,51.2,54.6,51.7,54.2,240
+Object Recognition,44.4,55.6,40.7,48.1,50.0,44.4,61.1,48.1,55.6,54
+Spatial Perception,33.3,33.3,0.0,33.3,0.0,33.3,0.0,33.3,33.3,3
+Spatial Reasoning,54.5,63.6,54.5,45.5,45.5,54.5,54.5,54.5,54.5,11
+Temporal Perception,33.3,33.3,50.0,16.7,33.3,50.0,33.3,33.3,33.3,6
+Temporal Reasoning,35.2,51.6,38.5,53.8,41.8,50.5,50.5,44.0,46.2,91

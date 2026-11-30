@@ -1,0 +1,32 @@
+# Experiment infra
+modal
+
+# Models
+torch
+torchvision
+transformers
+accelerate
+huggingface_hub
+qwen-vl-utils
+sentencepiece
+protobuf
+
+# Data / video
+numpy
+pandas
+pyarrow
+pillow
+av
+decord; platform_system == "Linux"
+
+# Analysis / figures
+scipy
+scikit-learn
+matplotlib
+tabulate
+tqdm
+nltk
+empath
+
+# Notebooks
+ipykernel

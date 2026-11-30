@@ -1,0 +1,358 @@
+{
+ "outcomes_overall": {
+  "Answerable without frames": 42.25,
+  "Solved by uniform-32": 26.0,
+  "Selection-limited (oracle frames fix it)": 17.75,
+  "Reader-limited (no frame set fixes it)": 14.000000000000002
+ },
+ "structure_overall": {
+  "Multiple moments": 0.65,
+  "Single moment": 0.16,
+  "No decisive frame": 0.1175,
+  "Compositional (pair synergy)": 0.0725
+ },
+ "decisive_frames": {
+  "median_share": 0.07868937048503612,
+  "median_count": 6.0
+ },
+ "interventions": {
+  "blind": {
+   "acc": 0.4225,
+   "lo": 0.3768844221105528,
+   "hi": 0.4723618090452261,
+   "p_correct": 0.35378416986277444
+  },
+  "uniform_8": {
+   "acc": 0.5375,
+   "lo": 0.48756218905472637,
+   "hi": 0.5833644278606965,
+   "p_correct": 0.4812494507522206
+  },
+  "uniform_32": {
+   "acc": 0.6025,
+   "lo": 0.5549507575757576,
+   "hi": 0.6492537313432836,
+   "p_correct": 0.551218567857286
+  },
+  "uniform_32_reversed": {
+   "acc": 0.575,
+   "lo": 0.525,
+   "hi": 0.6200150753768844,
+   "p_correct": 0.5171460208686767
+  },
+  "clip_logdet_32": {
+   "acc": 0.65,
+   "lo": 0.6035223465813917,
+   "hi": 0.6909547738693468,
+   "p_correct": 0.5925869984549353
+  },
+  "oracle_top2": {
+   "acc": 0.72,
+   "lo": 0.6799823232323233,
+   "hi": 0.758824120603015,
+   "p_correct": 0.6381681665149518
+  },
+  "oracle_top4": {
+   "acc": 0.7375,
+   "lo": 0.6940298507462687,
+   "hi": 0.78,
+   "p_correct": 0.6596778107155115
+  },
+  "oracle_top8": {
+   "acc": 0.745,
+   "lo": 0.7039800995024875,
+   "hi": 0.7814070351758794,
+   "p_correct": 0.6700600843504071
+  },
+  "oracle8+uniform24": {
+   "acc": 0.735,
+   "lo": 0.6940157878946974,
+   "hi": 0.7727498869289914,
+   "p_correct": 0.6617589142668294
+  },
+  "oracle4+low4": {
+   "acc": 0.71,
+   "lo": 0.665,
+   "hi": 0.7487562189054726,
+   "p_correct": 0.6325758235820104
+  },
+  "oracle4+low12": {
+   "acc": 0.665,
+   "lo": 0.6224847636815921,
+   "hi": 0.7064676616915423,
+   "p_correct": 0.5971600024994405
+  },
+  "oracle4+low28": {
+   "acc": 0.62,
+   "lo": 0.575,
+   "hi": 0.6633165829145728,
+   "p_correct": 0.5651404746121261
+  }
+ },
+ "signal_audit": {
+  "clip_relevance": {
+   "spearman": [
+    0.009093804673753494,
+    -0.0133612221820584,
+    0.030648194562814614
+   ],
+   "auroc_top5": [
+    0.5721831341367498,
+    0.552381876895064,
+    0.5919876319547599
+   ],
+   "top8_decisive": [
+    0.58,
+    0.5223283582089552,
+    0.635016959798995
+   ]
+  },
+  "siglip_relevance": {
+   "spearman": [
+    0.025327013801864195,
+    0.00289284097879581,
+    0.047235417575179454
+   ],
+   "auroc_top5": [
+    0.5928466749796337,
+    0.572624595277189,
+    0.6129955134431048
+   ],
+   "top8_decisive": [
+    0.5775,
+    0.5298507462686567,
+    0.6243936567164179
+   ]
+  },
+  "siglip_option_variance": {
+   "spearman": [
+    0.059666565896696874,
+    0.03683564414290556,
+    0.08144361347707735
+   ],
+   "auroc_top5": [
+    0.5920067078494303,
+    0.5735455690874567,
+    0.6103643024754424
+   ],
+   "top8_decisive": [
+    0.59,
+    0.5375,
+    0.6396040609137056
+   ]
+  },
+  "siglip_optonly_varz": {
+   "spearman": [
+    -0.013790365153385173,
+    -0.03085008355294191,
+    0.0050855451223219775
+   ],
+   "auroc_top5": [
+    0.5938861495291432,
+    0.572618590291043,
+    0.6158551659498167
+   ],
+   "top8_decisive": [
+    0.5775,
+    0.5299962686567165,
+    0.625
+   ]
+  },
+  "entropy_drop": {
+   "spearman": [
+    0.10739073359428528,
+    0.03227182976952297,
+    0.17932347065806062
+   ],
+   "auroc_top5": [
+    0.6788099404022725,
+    0.6404357011966177,
+    0.7158953015527576
+   ],
+   "top8_decisive": [
+    0.665,
+    0.6194029850746269,
+    0.71
+   ]
+  },
+  "belief_shift": {
+   "spearman": [
+    0.0056887535790324005,
+    -0.03926050086160035,
+    0.049678773185415116
+   ],
+   "auroc_top5": [
+    0.8681122127107861,
+    0.8490727688763684,
+    0.8863162736789627
+   ],
+   "top8_decisive": [
+    0.8025,
+    0.7587064676616916,
+    0.8409090909090909
+   ]
+  },
+  "random": {
+   "spearman": [
+    0.0031746005043643815,
+    -0.007626948085847956,
+    0.015007302949662198
+   ],
+   "auroc_top5": [
+    0.5135370729785766,
+    0.4986384304627609,
+    0.5267976801926025
+   ],
+   "top8_decisive": [
+    0.5275,
+    0.4749968592964824,
+    0.5804020100502513
+   ]
+  }
+ },
+ "confirmation_bias": {
+  "initially right": {
+   "n": 215,
+   "d_logp_correct": -0.10269961625934017,
+   "d_logp_lead_wrong": -0.5392014741957761,
+   "raise_correct": 0.5465116279069767,
+   "top8_e": 0.213339473147332,
+   "oracle8_e": 1.1345737484169174,
+   "random8_e": -0.006259132793101279
+  },
+  "initially wrong, confident (p \u2265 0.6)": {
+   "n": 62,
+   "d_logp_correct": 0.3269731435061415,
+   "d_logp_lead_wrong": -0.5704655762613897,
+   "raise_correct": 0.594758064516129,
+   "top8_e": 0.7880634231270996,
+   "oracle8_e": 1.6461760249845607,
+   "random8_e": 0.16053670472784987
+  },
+  "initially wrong, unsure": {
+   "n": 123,
+   "d_logp_correct": -0.07702730631001835,
+   "d_logp_lead_wrong": -0.4376727156002802,
+   "raise_correct": 0.4715447154471545,
+   "top8_e": 0.02591490075030013,
+   "oracle8_e": 0.9340705939943817,
+   "random8_e": -0.005462670955708959
+  }
+ },
+ "moment_hits": {
+  "uniform_8": {
+   "n": 353,
+   "share_hit": 0.4933517694140923,
+   "all moments hit (\u22652 moments)": 0.1625441696113074
+  },
+  "uniform_32": {
+   "n": 353,
+   "share_hit": 0.904957507082153,
+   "all moments hit (\u22652 moments)": 0.6890459363957597
+  },
+  "clip_logdet_32": {
+   "n": 353,
+   "share_hit": 0.8131076037591618,
+   "all moments hit (\u22652 moments)": 0.4840989399293286
+  },
+  "clip_topk_32": {
+   "n": 353,
+   "share_hit": 0.6283657088897882,
+   "all moments hit (\u22652 moments)": 0.2579505300353357
+  },
+  "siglip_topk_32": {
+   "n": 353,
+   "share_hit": 0.5856367192769459,
+   "all moments hit (\u22652 moments)": 0.20848056537102475
+  }
+ },
+ "synergy": {
+  "share_synergistic": 0.0725,
+  "median_max_synergy": -0.12376967270379158
+ },
+ "case_qids": [
+  "367-1",
+  "449-1"
+ ],
+ "tables": {
+  "outcomes": {
+   "csv": "tables/outcomes.csv",
+   "tex": "tables/outcomes.tex",
+   "caption": "Share of questions (%) in each outcome: answered with no frames; else answered by uniform-32; else fixed by some oracle frame set (selection-limited); else no frame set we tried fixes it (reader-limited)."
+  },
+  "outcomes_by_task": {
+   "csv": "tables/outcomes_by_task.csv",
+   "tex": "tables/outcomes_by_task.tex",
+   "caption": "Outcome shares (%) per task type."
+  },
+  "evidence_structure": {
+   "csv": "tables/evidence_structure.csv",
+   "tex": "tables/evidence_structure.tex",
+   "caption": "Evidence structure (%) per outcome: no single frame raises the margin by \u2265 0.5; one moment; several moments > 30 s apart; or a pair of frames that helps more together than apart (\u2265 0.5 nats)."
+  },
+  "interventions": {
+   "csv": "tables/interventions.csv",
+   "tex": "tables/interventions.tex",
+   "caption": "Accuracy for each controlled frame set (oracle = frames with the largest e(f))."
+  },
+  "signal_audit": {
+   "csv": "tables/signal_audit.csv",
+   "tex": "tables/signal_audit.tex",
+   "caption": "How well each per-frame signal ranks frames by their measured value e(f), averaged over questions."
+  },
+  "confirmation_bias": {
+   "csv": "tables/confirmation_bias.csv",
+   "tex": "tables/confirmation_bias.tex",
+   "caption": "For the 8 frames with the largest belief shift: mean change in log p(correct) and in log p(leading wrong option), share that raise p(correct), and their mean e(f) compared with the 8 best (oracle) and 8 random candidates."
+  },
+  "moment_hits": {
+   "csv": "tables/moment_hits.csv",
+   "tex": "tables/moment_hits.tex",
+   "caption": "Share of reader-defined evidence moments that contain at least one selected frame, and for questions with two or more moments, the share where every moment is hit."
+  }
+ },
+ "figures": {
+  "fig1_where_accuracy_is_lost": {
+   "pdf": "figures/fig1_where_accuracy_is_lost.pdf",
+   "png": "figures/fig1_where_accuracy_is_lost.png",
+   "poster": "poster/fig1_where_accuracy_is_lost.png",
+   "caption": "Each question is assigned to the first outcome that applies. Green is the headroom a better selector can recover; red is lost even with the frames the reader itself finds most helpful."
+  },
+  "fig2_dose_response": {
+   "pdf": "figures/fig2_dose_response.pdf",
+   "png": "figures/fig2_dose_response.png",
+   "poster": "poster/fig2_dose_response.png",
+   "caption": "Left: a few reader-chosen frames against uniform frames and against the same frames with uniform context. Middle: accuracy as low-value frames are added to the four best frames. Right: effect of reversing frame order."
+  },
+  "fig3_signal_audit": {
+   "pdf": "figures/fig3_signal_audit.pdf",
+   "png": "figures/fig3_signal_audit.png",
+   "poster": "poster/fig3_signal_audit.png",
+   "caption": "Blue: frozen-embedding scores; red: signals computed from the reader's response without the answer. Higher is better; dashed line = chance AUROC."
+  },
+  "fig4_confirmation_bias": {
+   "pdf": "figures/fig4_confirmation_bias.pdf",
+   "png": "figures/fig4_confirmation_bias.png",
+   "poster": "poster/fig4_confirmation_bias.png",
+   "caption": "Frames chosen by the answer-free belief-shift signal, split by whether the reader's 8-frame answer was right: do they move it toward the correct answer or further toward its wrong favourite?"
+  },
+  "fig5_moment_hits": {
+   "pdf": "figures/fig5_moment_hits.pdf",
+   "png": "figures/fig5_moment_hits.png",
+   "poster": "poster/fig5_moment_hits.png",
+   "caption": "Evidence moments are found from the reader's own frame values, so no human annotation is needed."
+  },
+  "fig6_synergy": {
+   "pdf": "figures/fig6_synergy.pdf",
+   "png": "figures/fig6_synergy.png",
+   "poster": "poster/fig6_synergy.png",
+   "caption": "Distribution of the largest pair synergy per question, by Video-MME category; right of the dashed line = evidence that needs two frames together."
+  },
+  "fig7_evidence_maps": {
+   "pdf": "figures/fig7_evidence_maps.pdf",
+   "png": "figures/fig7_evidence_maps.png",
+   "poster": "poster/fig7_evidence_maps.png",
+   "caption": "Measured frame value e(f) over each video (blue), evidence moments (green), and where uniform-32 samples (grey ticks)."
+  }
+ }
+}

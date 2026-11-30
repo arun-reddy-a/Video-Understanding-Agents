@@ -1,0 +1,5 @@
+pool,signal,p0_right,mean,count
+test_probe_logdet,belief_shift,first look wrong,0.06903367210371313,481
+test_probe_logdet,belief_shift,first look right,-0.04609915079207571,419
+test_probe_logdet,entropy_drop,first look wrong,-0.4750146435553487,481
+test_probe_logdet,entropy_drop,first look right,0.8411905095180628,419

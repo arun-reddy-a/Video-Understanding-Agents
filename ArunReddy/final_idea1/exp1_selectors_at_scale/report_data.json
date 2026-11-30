@@ -1,0 +1,598 @@
+{
+ "n_questions": {
+  "blend_a0.75+spread": 900,
+  "clip_logdet_b0.25": 900,
+  "clip_logdet_optaware": 900,
+  "seg_varz_optonly": 900,
+  "siglip_logdet_b0.25": 900,
+  "siglip_relevance_topk": 900,
+  "uniform": 900,
+  "uniform_128": 900,
+  "uniform_64": 900
+ },
+ "reproduction": [
+  {
+   "ours": "uniform",
+   "team": "uniform",
+   "n": 900,
+   "argmax agreement %": 97.11111111111111,
+   "mean |dp|": 0.007758458177290336,
+   "acc ours %": 50.77777777777778,
+   "acc team %": 51.22222222222222
+  },
+  {
+   "ours": "clip_logdet_b0.25",
+   "team": "clip_logdet_b0.25",
+   "n": 900,
+   "argmax agreement %": 80.33333333333333,
+   "mean |dp|": 0.0751912466659283,
+   "acc ours %": 54.55555555555556,
+   "acc team %": 55.222222222222214
+  }
+ ],
+ "main": {
+  "uniform": {
+   "acc": 0.5077777777777778,
+   "lo": 0.4766666666666667,
+   "hi": 0.5422222222222223,
+   "logp": -1.2246987735151718,
+   "vs_ref": {
+    "diff": -0.03777777777777778,
+    "lo": -0.06669444444444445,
+    "hi": -0.008888888888888889,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": -0.01066716922279932,
+    "lo": -0.06617984436201303,
+    "hi": 0.04895759641016566,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "clip_logdet_b0.25": {
+   "acc": 0.5455555555555556,
+   "lo": 0.5111111111111111,
+   "hi": 0.58,
+   "logp": -1.2140316042923727,
+   "vs_ref": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.03777777777777778,
+    "lo": 0.008888888888888889,
+    "hi": 0.06669444444444442,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "siglip_relevance_topk": {
+   "acc": 0.49444444444444446,
+   "lo": 0.46111111111111114,
+   "hi": 0.5266944444444444,
+   "logp": -1.3281787087425705,
+   "vs_ref": {
+    "diff": -0.051111111111111114,
+    "lo": -0.0811111111111111,
+    "hi": -0.02,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": -0.013333333333333334,
+    "lo": -0.044444444444444446,
+    "hi": 0.016694444444444418,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": -0.11414710445019795,
+    "lo": -0.17513071279784062,
+    "hi": -0.05218960304710087,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "siglip_logdet_b0.25": {
+   "acc": 0.5488888888888889,
+   "lo": 0.5188611111111111,
+   "hi": 0.58,
+   "logp": -1.1839767989843466,
+   "vs_ref": {
+    "diff": 0.0033333333333333335,
+    "lo": -0.022222222222222223,
+    "hi": 0.027777777777777776,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.04111111111111111,
+    "lo": 0.01,
+    "hi": 0.07111111111111111,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": 0.030054805308025814,
+    "lo": -0.01657285998969044,
+    "hi": 0.07525120125633757,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "blend_a0.75+spread": {
+   "acc": 0.53,
+   "lo": 0.49777777777777776,
+   "hi": 0.5622499999999999,
+   "logp": -1.2052222035690754,
+   "vs_ref": {
+    "diff": -0.015555555555555555,
+    "lo": -0.03888888888888889,
+    "hi": 0.0077777777777777776,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.022222222222222223,
+    "lo": -0.0033333333333333335,
+    "hi": 0.04777777777777778,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": 0.008809400723296933,
+    "lo": -0.04149754048137022,
+    "hi": 0.06571613299568446,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "seg_varz_optonly": {
+   "acc": 0.5344444444444445,
+   "lo": 0.5033055555555556,
+   "hi": 0.5644444444444444,
+   "logp": -1.22446207986522,
+   "vs_ref": {
+    "diff": -0.011111111111111112,
+    "lo": -0.03780555555555556,
+    "hi": 0.02,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.02666666666666667,
+    "lo": -0.0011111111111111111,
+    "hi": 0.052222222222222225,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": -0.010430475572847354,
+    "lo": -0.07839502765031729,
+    "hi": 0.05561792314111036,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "clip_logdet_optaware": {
+   "acc": 0.5777777777777777,
+   "lo": 0.5433333333333333,
+   "hi": 0.6111111111111112,
+   "logp": -1.1473437804863167,
+   "vs_ref": {
+    "diff": 0.03222222222222222,
+    "lo": 0.006666666666666667,
+    "hi": 0.055583333333333304,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.07,
+    "lo": 0.03777777777777778,
+    "hi": 0.09888888888888889,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": 0.06668782380605595,
+    "lo": 0.0225838828171621,
+    "hi": 0.11424019899552056,
+    "n": 900
+   },
+   "tokens": 4593.1466666666665,
+   "n": 900
+  },
+  "uniform_64": {
+   "acc": 0.5222222222222223,
+   "lo": 0.4910833333333333,
+   "hi": 0.5555555555555556,
+   "logp": -1.2424508227010886,
+   "vs_ref": {
+    "diff": -0.023333333333333334,
+    "lo": -0.05002777777777778,
+    "hi": 0.0033333333333333335,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.014444444444444444,
+    "lo": -0.008888888888888889,
+    "hi": 0.04,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": -0.028419218408716026,
+    "lo": -0.09125343163606882,
+    "hi": 0.03310602869894723,
+    "n": 900
+   },
+   "tokens": 9052.026666666667,
+   "n": 900
+  },
+  "uniform_128": {
+   "acc": 0.55,
+   "lo": 0.5188888888888888,
+   "hi": 0.5822499999999999,
+   "logp": -1.2206467470803681,
+   "vs_ref": {
+    "diff": 0.0044444444444444444,
+    "lo": -0.023333333333333334,
+    "hi": 0.03224999999999997,
+    "n": 900
+   },
+   "vs_uniform": {
+    "diff": 0.042222222222222223,
+    "lo": 0.014444444444444444,
+    "hi": 0.06888888888888889,
+    "n": 900
+   },
+   "vs_ref_logp": {
+    "diff": -0.006615142787995464,
+    "lo": -0.06419795012466563,
+    "hi": 0.05158123281828884,
+    "n": 900
+   },
+   "tokens": 17969.786666666667,
+   "n": 900
+  }
+ },
+ "attribution": [
+  {
+   "contrast": "Encoder: SigLIP vs CLIP (same log-det rule)",
+   "\u0394 acc [95% CI]": "+0.3 [-2.2, +2.8]",
+   "\u0394 log p [95% CI]": "+0.030 [-0.017, +0.075]",
+   "n": 900,
+   "_d": 0.0033333333333333335,
+   "_lo": -0.022222222222222223,
+   "_hi": 0.027777777777777776
+  },
+  {
+   "contrast": "Option-aware quality in CLIP log-det",
+   "\u0394 acc [95% CI]": "+3.2 [+0.7, +5.6]",
+   "\u0394 log p [95% CI]": "+0.067 [+0.023, +0.114]",
+   "n": 900,
+   "_d": 0.03222222222222222,
+   "_lo": 0.006666666666666667,
+   "_hi": 0.055583333333333304
+  },
+  {
+   "contrast": "Set rule: log-det vs top-k (SigLIP relevance)",
+   "\u0394 acc [95% CI]": "+5.4 [+2.4, +8.6]",
+   "\u0394 log p [95% CI]": "+0.144 [+0.083, +0.205]",
+   "n": 900,
+   "_d": 0.05444444444444444,
+   "_lo": 0.024444444444444446,
+   "_hi": 0.08555555555555555
+  },
+  {
+   "contrast": "Midterm spread fix vs top-k",
+   "\u0394 acc [95% CI]": "+3.6 [+0.6, +6.6]",
+   "\u0394 log p [95% CI]": "+0.123 [+0.063, +0.190]",
+   "n": 900,
+   "_d": 0.035555555555555556,
+   "_lo": 0.005555555555555556,
+   "_hi": 0.06555555555555556
+  },
+  {
+   "contrast": "Option-only stratified variance vs uniform",
+   "\u0394 acc [95% CI]": "+2.7 [-0.1, +5.2]",
+   "\u0394 log p [95% CI]": "+0.000 [-0.055, +0.054]",
+   "n": 900,
+   "_d": 0.02666666666666667,
+   "_lo": -0.0011111111111111111,
+   "_hi": 0.052222222222222225
+  },
+  {
+   "contrast": "Log-det (CLIP) vs uniform",
+   "\u0394 acc [95% CI]": "+3.8 [+0.9, +6.7]",
+   "\u0394 log p [95% CI]": "+0.011 [-0.049, +0.066]",
+   "n": 900,
+   "_d": 0.03777777777777778,
+   "_lo": 0.008888888888888889,
+   "_hi": 0.06669444444444442
+  },
+  {
+   "contrast": "64 vs 32 uniform frames",
+   "\u0394 acc [95% CI]": "+1.4 [-0.9, +4.0]",
+   "\u0394 log p [95% CI]": "-0.018 [-0.064, +0.033]",
+   "n": 900,
+   "_d": 0.014444444444444444,
+   "_lo": -0.008888888888888889,
+   "_hi": 0.04
+  },
+  {
+   "contrast": "128 vs 32 uniform frames",
+   "\u0394 acc [95% CI]": "+4.2 [+1.4, +6.9]",
+   "\u0394 log p [95% CI]": "+0.004 [-0.044, +0.057]",
+   "n": 900,
+   "_d": 0.042222222222222223,
+   "_lo": 0.014444444444444444,
+   "_hi": 0.06888888888888889
+  }
+ ],
+ "geometry": {
+  "uniform": {
+   "coverage": 0.9872916666666667,
+   "burst60": 1.12,
+   "span_frac": 0.9995793665379387,
+   "redundancy": 0.6409509138266245,
+   "overlap_ref": 0.0159375,
+   "accuracy %": 50.77777777777778
+  },
+  "clip_logdet_b0.25": {
+   "coverage": 0.5560069444444444,
+   "burst60": 5.415555555555556,
+   "span_frac": 0.9506914335611237,
+   "redundancy": 0.5869560708933407,
+   "overlap_ref": 1.0,
+   "accuracy %": 54.55555555555556
+  },
+  "siglip_relevance_topk": {
+   "coverage": 0.2839583333333333,
+   "burst60": 11.971111111111112,
+   "span_frac": 0.7444961364414006,
+   "redundancy": 0.7257170708974202,
+   "overlap_ref": 0.09833333333333333,
+   "accuracy %": 49.44444444444444
+  },
+  "siglip_logdet_b0.25": {
+   "coverage": 0.5560416666666667,
+   "burst60": 5.476666666666667,
+   "span_frac": 0.9483003097809138,
+   "redundancy": 0.5899261368976699,
+   "overlap_ref": 0.13201388888888888,
+   "accuracy %": 54.888888888888886
+  },
+  "blend_a0.75+spread": {
+   "coverage": 0.7885763888888889,
+   "burst60": 2.0455555555555556,
+   "span_frac": 0.9571466631393175,
+   "redundancy": 0.6696983045339584,
+   "overlap_ref": 0.06034722222222222,
+   "accuracy %": 53.0
+  },
+  "seg_varz_optonly": {
+   "coverage": 0.9519791666666667,
+   "burst60": 2.017777777777778,
+   "span_frac": 0.9729264217913476,
+   "redundancy": 0.6208049704300033,
+   "overlap_ref": 0.020520833333333332,
+   "accuracy %": 53.44444444444445
+  },
+  "clip_logdet_optaware": {
+   "coverage": 0.5423611111111111,
+   "burst60": 5.765555555555555,
+   "span_frac": 0.9536224123215111,
+   "redundancy": 0.5749591175715129,
+   "overlap_ref": 0.5725,
+   "accuracy %": 57.77777777777777
+  },
+  "uniform_64": {
+   "coverage": 1.0,
+   "burst60": 2.1233333333333335,
+   "span_frac": 0.9995793665379387,
+   "redundancy": 0.6459795799851418,
+   "overlap_ref": 0.015520833333333333,
+   "accuracy %": 52.22222222222223
+  },
+  "uniform_128": {
+   "coverage": 1.0,
+   "burst60": 3.716666666666667,
+   "span_frac": 0.9995793665379387,
+   "redundancy": 0.6490403266747793,
+   "overlap_ref": 0.014348958333333333,
+   "accuracy %": 55.00000000000001
+  }
+ },
+ "win_predictors": [
+  {
+   "predictor": "const",
+   "coef": -0.04806340676691162,
+   "lo": -0.13116103316534256,
+   "hi": 0.035034219631519314,
+   "p": 0.25694683421501363
+  },
+  {
+   "predictor": "d_coverage",
+   "coef": 0.08332323266019985,
+   "lo": -0.02110910375777679,
+   "hi": 0.18775556907817648,
+   "p": 0.11786623725948774
+  },
+  {
+   "predictor": "d_burst60",
+   "coef": -0.018129688686834768,
+   "lo": -0.08396409652493736,
+   "hi": 0.04770471915126782,
+   "p": 0.5893755793856172
+  },
+  {
+   "predictor": "d_redundancy",
+   "coef": -0.02581792970531366,
+   "lo": -0.06839735405012876,
+   "hi": 0.016761494639501436,
+   "p": 0.23466823138012582
+  },
+  {
+   "predictor": "blind_correct",
+   "coef": 0.010720519968667915,
+   "lo": -0.023906337967232898,
+   "hi": 0.04534737790456873,
+   "p": 0.5439787481262497
+  },
+  {
+   "predictor": "option_spread",
+   "coef": 0.00252687957078523,
+   "lo": -0.039824877902258624,
+   "hi": 0.04487863704382908,
+   "p": 0.9069080037139999
+  },
+  {
+   "predictor": "reasoning",
+   "coef": -0.0516382412206046,
+   "lo": -0.10933844102796442,
+   "hi": 0.006061958586755213,
+   "p": 0.07942176916712793
+  },
+  {
+   "predictor": "synopsis",
+   "coef": -0.0411167356399822,
+   "lo": -0.0917610613706614,
+   "hi": 0.009527590090696994,
+   "p": 0.1115553779605965
+  },
+  {
+   "predictor": "clip_logdet_optaware",
+   "coef": 0.12323692545219683,
+   "lo": -0.004291248399112796,
+   "hi": 0.25076509930350643,
+   "p": 0.05822337145398706
+  },
+  {
+   "predictor": "seg_varz_optonly",
+   "coef": -0.09029325152144899,
+   "lo": -0.18702282228381648,
+   "hi": 0.006436319240918503,
+   "p": 0.067317356998794
+  },
+  {
+   "predictor": "siglip_logdet_b0.25",
+   "coef": 0.08586844153192834,
+   "lo": -0.02174015016941054,
+   "hi": 0.1934770332332672,
+   "p": 0.1178192807446547
+  },
+  {
+   "predictor": "siglip_relevance_topk",
+   "coef": 0.102479369158866,
+   "lo": -0.08271975960325419,
+   "hi": 0.2876784979209862,
+   "p": 0.2781254186472246
+  }
+ ],
+ "cases": {
+  "method": "clip_logdet_optaware",
+  "qids": [
+   "601-2",
+   "867-3",
+   "878-1",
+   "781-1"
+  ]
+ },
+ "tables": {
+  "reproduction": {
+   "csv": "tables/reproduction.csv",
+   "tex": "tables/reproduction.tex",
+   "caption": "Agreement with the team's saved Video-MME long runs (same questions)."
+  },
+  "main": {
+   "csv": "tables/main.csv",
+   "tex": "tables/main.tex",
+   "caption": "Accuracy on Video-MME long with paired differences (points) against our CLIP log-det and uniform; intervals resample videos."
+  },
+  "main_untouched": {
+   "csv": "tables/main_untouched.csv",
+   "tex": "tables/main_untouched.tex",
+   "caption": "Same comparison on the questions whose videos the midterm never used (no possible tuning leakage)."
+  },
+  "attribution": {
+   "csv": "tables/attribution.csv",
+   "tex": "tables/attribution.tex",
+   "caption": "Controlled contrasts: each row changes one factor."
+  },
+  "acc_by_task": {
+   "csv": "tables/acc_by_task.csv",
+   "tex": "tables/acc_by_task.tex",
+   "caption": "Accuracy (%) per Video-MME task type."
+  },
+  "geometry": {
+   "csv": "tables/geometry.csv",
+   "tex": "tables/geometry.tex",
+   "caption": "Mean selection geometry per method: share of 32 equal segments covered, most frames in any 60 s window, span, mean pairwise CLIP similarity, and overlap with CLIP log-det's frames."
+  },
+  "win_predictors": {
+   "csv": "tables/win_predictors.csv",
+   "tex": "tables/win_predictors.tex",
+   "caption": "OLS of \u0394 log p(correct) (selector \u2212 CLIP log-det), pooled over the five selectors, standardised predictors, condition fixed effects, errors clustered by video."
+  },
+  "subgroups": {
+   "csv": "tables/subgroups.csv",
+   "tex": "tables/subgroups.tex",
+   "caption": "Paired accuracy difference against CLIP log-det by option-text spread tertile (1 \u2212 mean pairwise SigLIP cosine of the option-only texts) and by whether the no-frames reader already answers the question."
+  }
+ },
+ "figures": {
+  "fig1_forest_vs_logdet": {
+   "pdf": "figures/fig1_forest_vs_logdet.pdf",
+   "png": "figures/fig1_forest_vs_logdet.png",
+   "poster": "poster/fig1_forest_vs_logdet.png",
+   "caption": "Each selector minus CLIP log-det on the same questions: accuracy (left) and log-probability of the correct answer (right). Intervals crossing zero are not significant under the protocol."
+  },
+  "fig2_attribution": {
+   "pdf": "figures/fig2_attribution.pdf",
+   "png": "figures/fig2_attribution.png",
+   "poster": "poster/fig2_attribution.png",
+   "caption": "Each contrast changes a single factor (encoder, option information, selection rule, or number of frames) and reports the paired accuracy difference."
+  },
+  "fig3_task_heatmap": {
+   "pdf": "figures/fig3_task_heatmap.pdf",
+   "png": "figures/fig3_task_heatmap.png",
+   "poster": "poster/fig3_task_heatmap.png",
+   "caption": "Accuracy difference against CLIP log-det per task type (blue = better). Small tasks have wide uncertainty; n is shown per row."
+  },
+  "fig4_geometry_vs_accuracy": {
+   "pdf": "figures/fig4_geometry_vs_accuracy.pdf",
+   "png": "figures/fig4_geometry_vs_accuracy.png",
+   "poster": "poster/fig4_geometry_vs_accuracy.png",
+   "caption": "Each point is a method: accuracy against how much of the video its frames cover (left) and how redundant they are (right)."
+  },
+  "fig5_win_predictors": {
+   "pdf": "figures/fig5_win_predictors.pdf",
+   "png": "figures/fig5_win_predictors.png",
+   "poster": "poster/fig5_win_predictors.png",
+   "caption": "Standardised regression coefficients: which question and selection properties predict a selector doing better than CLIP log-det on a question."
+  },
+  "fig6_accuracy_vs_tokens": {
+   "pdf": "figures/fig6_accuracy_vs_tokens.pdf",
+   "png": "figures/fig6_accuracy_vs_tokens.png",
+   "poster": "poster/fig6_accuracy_vs_tokens.png",
+   "caption": "Accuracy against reader tokens: 32 selected frames compared with reading 64 or 128 uniform frames."
+  },
+  "fig7_frame_timelines": {
+   "pdf": "figures/fig7_frame_timelines.pdf",
+   "png": "figures/fig7_frame_timelines.png",
+   "poster": "poster/fig7_frame_timelines.png",
+   "caption": "Where each method's 32 frames fall in three videos on which the methods disagree most; right: correct/incorrect and p(correct)."
+  }
+ }
+}

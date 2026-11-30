@@ -1,0 +1,5 @@
+Video-MME category,Answerable without frames,Solved by uniform-32,Selection-limited (oracle frames fix it),Reader-limited (no frame set fixes it),n
+Perception,39.9,30.3,20.7,9.1,198
+Reasoning,40.2,23.2,15.2,21.3,164
+Synopsis,63.2,15.8,13.2,7.9,38
+All,42.2,26.0,17.8,14.0,400
