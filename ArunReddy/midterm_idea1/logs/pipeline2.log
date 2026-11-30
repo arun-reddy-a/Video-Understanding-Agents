@@ -1,0 +1,299 @@
+=== 20:30:58 4. test: evidence-value probe + oracle set (RQ1, RQ2)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+probe 790-3 done
+probe 790-2 done
+probe 699-1 done
+probe 699-2 done
+probe 649-3 done
+probe 649-2 done
+probe 649-1 done
+probe 884-2 done
+probe 884-3 done
+probe 895-2 done
+probe 780-2 done
+probe 780-1 done
+probe 780-3 done
+probe 815-1 done
+probe 723-2 done
+probe 682-1 done
+probe 682-3 done
+probe 874-1 done
+probe 894-1 done
+probe 778-1 done
+probe 718-3 done
+probe 676-2 done
+probe 676-1 done
+probe 821-1 done
+probe 898-1 done
+probe 898-3 done
+probe 755-1 done
+probe 785-1 done
+probe 785-3 done
+probe 704-3 done
+probe 639-1 done
+probe 639-2 done
+probe 639-3 done
+probe 836-1 done
+probe 896-3 done
+probe 896-1 done
+probe 761-3 done
+probe 800-3 done
+probe 800-2 done
+probe 692-2 done
+probe 692-1 done
+probe 892-1 done
+probe 892-3 done
+probe 748-3 done
+probe 784-2 done
+probe 784-1 done
+probe 709-2 done
+probe 709-3 done
+probe 709-1 done
+probe 647-2 done
+probe 647-1 done
+probe 647-3 done
+probe 855-2 done
+probe 855-1 done
+probe 899-3 done
+probe 766-3 done
+probe 798-3 done
+probe 691-1 done
+probe 691-3 done
+probe 856-3 done
+=== 20:40:12 4b. test: reader-scored selection without the answer (reuses probe reads)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+probesel 790-3 done
+probesel 790-2 done
+probesel 699-1 done
+probesel 699-2 done
+probesel 649-3 done
+probesel 649-2 done
+probesel 649-1 done
+probesel 884-2 done
+probesel 884-3 done
+probesel 895-2 done
+probesel 780-2 done
+probesel 780-1 done
+probesel 780-3 done
+probesel 815-1 done
+probesel 723-2 done
+probesel 682-1 done
+probesel 682-3 done
+probesel 874-1 done
+probesel 894-1 done
+probesel 778-1 done
+probesel 718-3 done
+probesel 676-2 done
+probesel 676-1 done
+probesel 821-1 done
+probesel 898-1 done
+probesel 898-3 done
+probesel 755-1 done
+probesel 785-1 done
+probesel 785-3 done
+probesel 704-3 done
+probesel 639-1 done
+probesel 639-2 done
+probesel 639-3 done
+probesel 836-1 done
+probesel 896-3 done
+probesel 896-1 done
+probesel 761-3 done
+probesel 800-3 done
+probesel 800-2 done
+probesel 692-2 done
+probesel 692-1 done
+probesel 892-1 done
+probesel 892-3 done
+probesel 748-3 done
+probesel 784-2 done
+probesel 784-1 done
+probesel 709-2 done
+probesel 709-3 done
+probesel 709-1 done
+probesel 647-2 done
+probesel 647-1 done
+probesel 647-3 done
+probesel 855-2 done
+probesel 855-1 done
+probesel 899-3 done
+probesel 766-3 done
+probesel 798-3 done
+probesel 691-1 done
+probesel 691-3 done
+probesel 856-3 done
+=== 20:42:39 4c. test: segment-stratified selection (coverage fix)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+eval RgJVug6iNs8 done (39 videos left)
+eval I2dv1jNM7gM done (38 videos left)
+eval mvpbZGwZ6_4 done (37 videos left)
+eval 0kRsiSdDFYg done (36 videos left)
+eval 1O1TfTrEnss done (35 videos left)
+eval 0iED5BojTMI done (34 videos left)
+eval 7TydWUguPRU done (33 videos left)
+eval n5DXniZGkME done (32 videos left)
+eval eKVTFXQPAhs done (31 videos left)
+eval h1cv8Fsn4eU done (30 videos left)
+eval tslKtm6Le1s done (29 videos left)
+eval rVPDIRSyS34 done (28 videos left)
+eval Z2G9bTvffAw done (27 videos left)
+eval eAIKvD_gLJo done (26 videos left)
+eval YPzzGPXW8fs done (25 videos left)
+eval c03YTDzmsK8 done (24 videos left)
+eval K9MQATj3894 done (23 videos left)
+eval HGv87QeBYnc done (22 videos left)
+eval jIx5Zi84Z3Q done (21 videos left)
+eval HTv4z899xgA done (20 videos left)
+eval PHe0bXAIuk0 done (19 videos left)
+eval wTlERUE8LVw done (18 videos left)
+eval xIWaK92gRlo done (17 videos left)
+eval UZhe_SVdXRc done (16 videos left)
+eval Cb91B0wZYLE done (15 videos left)
+eval TF9I1GxNdJQ done (14 videos left)
+eval B6tQyCH5hQM done (13 videos left)
+eval dXBREPP1hfo done (12 videos left)
+eval 8UQFaVCV8S8 done (11 videos left)
+eval mDxrdWZOTpM done (10 videos left)
+eval FvZFBZB10LA done (9 videos left)
+eval XRQ2L8BaI1A done (8 videos left)
+eval 0w4OTD4L0GQ done (7 videos left)
+eval vzfTpidE5wg done (6 videos left)
+eval f-1xE_5uXDg done (5 videos left)
+eval SB4NLADmT_k done (4 videos left)
+eval k2FIFQIYBvA done (3 videos left)
+eval lMxFbRc3Luk done (2 videos left)
+eval uC8TK7GH85o done (1 videos left)
+eval 3HEYqZgC4ko done (0 videos left)
+=== 20:50:18 5. test: spread ablation and variance variants
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+eval RgJVug6iNs8 done (39 videos left)
+eval I2dv1jNM7gM done (38 videos left)
+eval mvpbZGwZ6_4 done (37 videos left)
+eval 0kRsiSdDFYg done (36 videos left)
+eval 1O1TfTrEnss done (35 videos left)
+eval 0iED5BojTMI done (34 videos left)
+eval 7TydWUguPRU done (33 videos left)
+eval n5DXniZGkME done (32 videos left)
+eval eKVTFXQPAhs done (31 videos left)
+eval h1cv8Fsn4eU done (30 videos left)
+eval tslKtm6Le1s done (29 videos left)
+eval rVPDIRSyS34 done (28 videos left)
+eval Z2G9bTvffAw done (27 videos left)
+eval eAIKvD_gLJo done (26 videos left)
+eval YPzzGPXW8fs done (25 videos left)
+eval c03YTDzmsK8 done (24 videos left)
+eval K9MQATj3894 done (23 videos left)
+eval HGv87QeBYnc done (22 videos left)
+eval jIx5Zi84Z3Q done (21 videos left)
+eval HTv4z899xgA done (20 videos left)
+eval PHe0bXAIuk0 done (19 videos left)
+eval wTlERUE8LVw done (18 videos left)
+eval xIWaK92gRlo done (17 videos left)
+eval UZhe_SVdXRc done (16 videos left)
+eval Cb91B0wZYLE done (15 videos left)
+eval TF9I1GxNdJQ done (14 videos left)
+eval B6tQyCH5hQM done (13 videos left)
+eval dXBREPP1hfo done (12 videos left)
+eval 8UQFaVCV8S8 done (11 videos left)
+eval mDxrdWZOTpM done (10 videos left)
+eval FvZFBZB10LA done (9 videos left)
+eval XRQ2L8BaI1A done (8 videos left)
+eval 0w4OTD4L0GQ done (7 videos left)
+eval vzfTpidE5wg done (6 videos left)
+eval f-1xE_5uXDg done (5 videos left)
+eval SB4NLADmT_k done (4 videos left)
+eval k2FIFQIYBvA done (3 videos left)
+eval lMxFbRc3Luk done (2 videos left)
+eval uC8TK7GH85o done (1 videos left)
+eval 3HEYqZgC4ko done (0 videos left)
+=== 20:59:51 6. test: option text alone
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+eval RgJVug6iNs8 done (39 videos left)
+eval I2dv1jNM7gM done (38 videos left)
+eval mvpbZGwZ6_4 done (37 videos left)
+eval 0kRsiSdDFYg done (36 videos left)
+eval 1O1TfTrEnss done (35 videos left)
+eval 0iED5BojTMI done (34 videos left)
+eval 7TydWUguPRU done (33 videos left)
+eval n5DXniZGkME done (32 videos left)
+eval eKVTFXQPAhs done (31 videos left)
+eval h1cv8Fsn4eU done (30 videos left)
+eval tslKtm6Le1s done (29 videos left)
+eval rVPDIRSyS34 done (28 videos left)
+eval Z2G9bTvffAw done (27 videos left)
+eval eAIKvD_gLJo done (26 videos left)
+eval YPzzGPXW8fs done (25 videos left)
+eval c03YTDzmsK8 done (24 videos left)
+eval K9MQATj3894 done (23 videos left)
+eval HGv87QeBYnc done (22 videos left)
+eval jIx5Zi84Z3Q done (21 videos left)
+eval HTv4z899xgA done (20 videos left)
+eval PHe0bXAIuk0 done (19 videos left)
+eval wTlERUE8LVw done (18 videos left)
+eval xIWaK92gRlo done (17 videos left)
+eval UZhe_SVdXRc done (16 videos left)
+eval Cb91B0wZYLE done (15 videos left)
+eval TF9I1GxNdJQ done (14 videos left)
+eval B6tQyCH5hQM done (13 videos left)
+eval dXBREPP1hfo done (12 videos left)
+eval 8UQFaVCV8S8 done (11 videos left)
+eval mDxrdWZOTpM done (10 videos left)
+eval FvZFBZB10LA done (9 videos left)
+eval XRQ2L8BaI1A done (8 videos left)
+eval 0w4OTD4L0GQ done (7 videos left)
+eval vzfTpidE5wg done (6 videos left)
+eval f-1xE_5uXDg done (5 videos left)
+eval SB4NLADmT_k done (4 videos left)
+eval k2FIFQIYBvA done (3 videos left)
+eval lMxFbRc3Luk done (2 videos left)
+eval uC8TK7GH85o done (1 videos left)
+eval 3HEYqZgC4ko done (0 videos left)
+=== 21:06:44 7. test: k=8
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+eval RgJVug6iNs8 done (39 videos left)
+eval I2dv1jNM7gM done (38 videos left)
+eval mvpbZGwZ6_4 done (37 videos left)
+eval 0kRsiSdDFYg done (36 videos left)
+eval 1O1TfTrEnss done (35 videos left)
+eval 0iED5BojTMI done (34 videos left)
+eval 7TydWUguPRU done (33 videos left)
+eval n5DXniZGkME done (32 videos left)
+eval eKVTFXQPAhs done (31 videos left)
+eval h1cv8Fsn4eU done (30 videos left)
+eval tslKtm6Le1s done (29 videos left)
+eval rVPDIRSyS34 done (28 videos left)
+eval Z2G9bTvffAw done (27 videos left)
+eval eAIKvD_gLJo done (26 videos left)
+eval YPzzGPXW8fs done (25 videos left)
+eval c03YTDzmsK8 done (24 videos left)
+eval K9MQATj3894 done (23 videos left)
+eval HGv87QeBYnc done (22 videos left)
+eval jIx5Zi84Z3Q done (21 videos left)
+eval HTv4z899xgA done (20 videos left)
+eval PHe0bXAIuk0 done (19 videos left)
+eval wTlERUE8LVw done (18 videos left)
+eval xIWaK92gRlo done (17 videos left)
+eval UZhe_SVdXRc done (16 videos left)
+eval Cb91B0wZYLE done (15 videos left)
+eval TF9I1GxNdJQ done (14 videos left)
+eval B6tQyCH5hQM done (13 videos left)
+eval dXBREPP1hfo done (12 videos left)
+eval 8UQFaVCV8S8 done (11 videos left)
+eval mDxrdWZOTpM done (10 videos left)
+eval FvZFBZB10LA done (9 videos left)
+eval XRQ2L8BaI1A done (8 videos left)
+eval 0w4OTD4L0GQ done (7 videos left)
+eval vzfTpidE5wg done (6 videos left)
+eval f-1xE_5uXDg done (5 videos left)
+eval SB4NLADmT_k done (4 videos left)
+eval k2FIFQIYBvA done (3 videos left)
+eval lMxFbRc3Luk done (2 videos left)
+eval uC8TK7GH85o done (1 videos left)
+eval 3HEYqZgC4ko done (0 videos left)
+=== 21:10:03 done

@@ -1,0 +1,19 @@
+% Appendix material for Research Idea 1 (not graded; referenced from idea1_section.tex).
+\subsection{Research Idea 1: Additional Results}
+\label{app:idea1}
+
+Table~\ref{tab:idea1-ablation} lists every score variant we evaluated, and
+Table~\ref{tab:idea1-diag} the diagnostics behind Failures 1 and 4. Code, per-question
+predictions (\texttt{eval.csv}), and probe results (\texttt{probe.csv}) are in the project repository
+under \texttt{ArunReddy/midterm\_idea1}.
+
+\input{tab2_ablation}
+\input{tab3_diagnostics}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig1_main.png}
+  \caption{Test accuracy with 95\% bootstrap CIs for the references, the proposal baseline, and the
+  diagnosed fixes (same numbers as Table~\ref{tab:idea1-main}).}
+  \label{fig:idea1-main}
+\end{figure}

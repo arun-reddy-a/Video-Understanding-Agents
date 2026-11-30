@@ -1,0 +1,63 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.81s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:19<00:00, 10.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:19<00:00,  9.53s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+fp32vis=False 625-1 ans=B blind=[0.307 0.62  0.041 0.032] u16=[0.002 0.994 0.001 0.003] tok=2569 nan=False
+fp32vis=False 625-2 ans=D blind=[0.072 0.066 0.021 0.84 ] u16=[0.006 0.019 0.019 0.956] tok=2581 nan=False
+fp32vis=False 625-3 ans=D blind=[0.183 0.12  0.619 0.079] u16=[0.091 0.005 0.042 0.862] tok=2576 nan=False
+fp32vis=False 715-1 ans=A blind=[0.376 0.183 0.1   0.342] u16=[0.353 0.15  0.15  0.348] tok=2567 nan=False
+fp32vis=False 715-2 ans=A blind=[0.898 0.009 0.053 0.039] u16=[0.954 0.006 0.006 0.034] tok=2552 nan=False
+fp32vis=False 715-3 ans=C blind=[0.316 0.359 0.195 0.13 ] u16=[0.141 0.436 0.273 0.151] tok=2561 nan=False
+fp32vis=False 799-1 ans=B blind=[0.276 0.594 0.099 0.031] u16=[0.077 0.715 0.187 0.022] tok=2567 nan=False
+fp32vis=False 799-2 ans=C blind=[0.136 0.399 0.331 0.134] u16=[0.085 0.352 0.262 0.301] tok=2741 nan=False
+fp32vis=False 799-3 ans=A blind=[0.164 0.562 0.164 0.111] u16=[0.142 0.457 0.345 0.055] tok=2594 nan=False
+fp32vis=False 857-1 ans=A blind=[0.12  0.452 0.186 0.242] u16=[0.696 0.127 0.05  0.127] tok=2565 nan=False
+fp32vis=False 857-2 ans=D blind=[0.27  0.183 0.352 0.195] u16=[0.061 0.686 0.139 0.114] tok=2584 nan=False
+fp32vis=False 857-3 ans=B blind=[0.166 0.496 0.261 0.077] u16=[0.255 0.469 0.228 0.048] tok=2604 nan=False
+fp32vis=False: 12 q, blind acc 0.50, u16 acc 0.67, 3.54 s/item, peak mem 8.4 GB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:18<00:18, 18.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:22<00:00, 10.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:22<00:00, 11.33s/it]
+Traceback (most recent call last):
+  File "/home/arunreddy/MML/Video-Understanding-Agents/ArunReddy/midterm_idea1/smoke.py", line 30, in <module>
+    p2, n2 = r.score(items[1:] * 4)  # batch of 4 to time batched reads
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/Video-Understanding-Agents/ArunReddy/midterm_idea1/reader.py", line 94, in score
+    logits = self.model(**inputs).logits[:, -1, :].float()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1825, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1171, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1048, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arunreddy/MML/.venv/lib/python3.12/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 603, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 216.00 MiB. GPU 0 has a total capacity of 15.77 GiB of which 193.50 MiB is free. Process 24347 has 5.83 GiB memory in use. Including non-PyTorch memory, this process has 9.74 GiB memory in use. Of the allocated memory 9.29 GiB is allocated by PyTorch, and 81.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

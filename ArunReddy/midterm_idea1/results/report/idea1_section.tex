@@ -1,0 +1,170 @@
+% =====================================================================
+% Research Idea 1: Contrastive (discriminative) evidence selection
+% Assets: upload all files in this folder to the Overleaf project root.
+% Needs \usepackage{booktabs} and \usepackage{graphicx}; add idea1_refs.bib
+% entries to the team bibliography (rename keys if they already exist).
+% =====================================================================
+
+\section{Research Idea 1: Contrastive Evidence Selection}
+\label{sec:idea1}
+
+\subsection{Initial Implementation}
+\label{sec:idea1-impl}
+
+\paragraph{Idea.}
+A frame can be relevant to a question without helping to decide between its answers.
+Question-conditioned selectors \citep{tang2025aks} rank frames by relevance alone. LeAdQA
+\citep{dong2025leadqa} grounds each question--option pair separately, and Query-Conditioned
+Evidential Keyframe Sampling \citep{wang2026evidential} scores frames independently against an
+answer-aware objective. None of them ranks a frame by how \emph{differently} it supports the
+competing options. Option-aware agents \citep{pace2026,videohv2026} show that such evidence matters,
+but they need captioning and tens of thousands of LLM tokens per query. We ask whether the same
+discrimination can be obtained from cheap cross-modal embeddings.
+
+\paragraph{Problem instance.}
+A video is a sequence of frames $V=\{f_t\}_{t=1}^{T}$ sampled at 1\,fps. It comes with a question
+$q$, four answer options $\mathcal{O}=\{o_1,\dots,o_4\}$, and the correct option $o^\ast$. A selector
+chooses a set of at most $k$ frames, $S\subset V$. A frozen vision-language model (VLM) then answers from
+these frames alone, assigning each option a probability $p_\theta(o\mid S,q)$. The frozen VLM is the
+same for every method, so differences in accuracy come only from which frames are selected. We measure how decisively the VLM prefers the correct
+answer over its strongest competitor by the \emph{discriminative margin}
+\begin{equation}
+  m(S)=\log p_\theta(o^\ast\mid S,q)-\max_{o\neq o^\ast}\log p_\theta(o\mid S,q).
+  \label{eq:margin}
+\end{equation}
+The goal is to choose $S$ so that $m(S)$ is large, without knowing $o^\ast$.
+
+\paragraph{Baseline (the proposal's method).}
+A frozen SigLIP so400m dual encoder \citep{zhai2023siglip} maps frames and text into a shared space,
+giving unit-norm embeddings for each frame, for the question, and for each option written as
+``Answer: $o$. Question: $q$''. The option comes first because SigLIP reads only 64 text tokens. For
+frame $t$ we compute its cosine similarity to the question, $r_t$ (\emph{relevance}), and to each
+option, $s_{t,o}$. Its \emph{option variance} $\nu_t$ is the variance of $s_{t,o}$ over the four
+options: a high value means the frame matches some options much better than others. Writing
+$z(\cdot)$ for standardisation over all frames of the video, the frame's score is
+\begin{equation}
+  \sigma_t=\alpha\, z(r)_t+(1-\alpha)\, z(\nu)_t ,
+  \label{eq:blend}
+\end{equation}
+and the $k$ highest-scoring frames are passed to the VLM in temporal order with timestamps. The
+weight $\alpha$ was tuned on dev only; $\alpha{=}0.75$ was best (48.3\%, vs.\ 46.7\% for relevance
+alone and 41.7\% for variance alone).
+
+\paragraph{Frozen VLM, data and protocol.}
+The frozen VLM is Qwen2.5-VL-3B \citep{bai2025qwen25vl}; the 7B does not fit our 16\,GB V100.
+We read its next-token logits for the letters A--D, which gives $p_\theta(o\mid S,q)$ in one forward
+pass. We use the Video-MME long split \citep{fu2025videomme} without subtitles: 20 dev videos (60
+questions) for tuning $\alpha$, and 40 test videos (120 questions) for evaluation. We report
+accuracy with 95\% bootstrap confidence intervals. Methods are compared on the same questions with
+an exact McNemar test; $p_U$ and $p_V$ denote its $p$-value against uniform sampling and against
+option variance.
+
+\paragraph{VLM-grounded diagnostic.}
+Video-MME has no frame-level labels, so we measure a frame's usefulness with the frozen VLM itself.
+Starting from 8 uniform frames $S_0$, the \emph{evidence value} of a frame $f$ is how much adding it
+raises the margin, $e(f)=m(S_0\cup\{f\})-m(S_0)$. For 60 test questions we measure $e(f)$ for 32
+candidate frames each: the top 8 by relevance, by variance, and by z-scored variance, plus random
+frames. An \emph{oracle} set adds the 8 candidates with the highest $e(f)$ to $S_0$. Both use the
+correct answer, so they serve only for analysis.
+
+\subsection{Results and Discussion}
+\label{sec:idea1-results}
+
+\input{tab1_main}
+
+\paragraph{Main result.}
+The proposed blend ties uniform sampling (47.5\%, Table~\ref{tab:idea1-main}). Option variance
+alone scores 39.2\%, barely above the VLM with \emph{no frames} (37.5\%). No method differs
+significantly from uniform at $n{=}120$, and the picture is the same at $k{=}8$. The hypothesis is
+therefore not supported in its proposed form. Below we diagnose why, and test a fix for each cause.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_diagnosis.png}
+  \caption{Why option-variance selection fails (test, $k{=}16$). (a) Top-$k$ selectors cover
+  ${\sim}30\%$ of the 16 video segments, and ${\sim}45\%$ of their frames are near-duplicates;
+  spreading restores coverage. (b) On the 38 probe questions with a helpful frame ($e{>}0.5$), the
+  blend includes one 76\% of the time (uniform: 21\%), yet its accuracy is similar. (c) Top-variance
+  frames vote for the answer barely above chance, and as often for the textual odd-one-out.}
+  \label{fig:idea1-diag}
+\end{figure*}
+
+\paragraph{Failure 1: cross-modal alignment is dominated by text.}
+The four option texts share the question, so their embeddings nearly coincide, and the differences
+between a frame's option similarities are mostly noise. Variance is uncorrelated with relevance
+(Spearman $-0.04$), its frames are less relevant than average, and they vote for the answer 31\% of
+the time (chance 25\%) and for the textual odd-one-out 30\% of the time
+(Fig.~\ref{fig:idea1-diag}c). Debiasing each option's scores does not help (40.0\%). Removing the
+shared question from the option text does (39.2\%$\to$47.5\%, $p_V{=}0.031$), which confirms the
+cause.
+
+\paragraph{Failure 2: evidence without temporal context.}
+Every top-$k$ score clusters its frames in time (Fig.~\ref{fig:idea1-diag}a). The blend often
+\emph{finds} a helpful frame (76\%), but a burst of near-identical frames loses the ordering and
+context that reasoning questions need. In Fig.~\ref{fig:idea1-example}, all 16 variance frames fall
+within 80\,s and the VLM gives the answer probability 0.01. Spreading the same scores over the
+video raises variance to 50.0\% ($p_V{=}0.004$) and the blend to 52.5\%, the best result overall
+but not significantly above uniform ($p_U{=}0.26$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_example_856-3.png}
+  \caption{A failure case (Temporal Reasoning). (a) Frames selected per method, with the VLM's
+  probability of the correct answer. All variance frames lie in 13:20--14:40 and match option B,
+  and the VLM is confidently wrong; spreading the blend's scores recovers the answer. (b) VLM
+  posteriors. (c) Frames chosen by variance (one laundry scene) vs.\ frames the oracle adds, which
+  span the day's activities.}
+  \label{fig:idea1-example}
+\end{figure*}
+
+\paragraph{Failure 3: language priors, and cheap scores miss what the VLM uses.}
+On the 60 probe questions, 38\% are answered from the prior alone, 27\% stay wrong even with oracle
+frames, and only 10\% are \emph{evidence-limited}. Still, the oracle reaches 68.3\% against 51.7\%
+for uniform-16 ($p{=}0.002$), so better selection has real headroom. Embedding scores barely predict
+$e(f)$ (Spearman $\le 0.07$, AUC $\le 0.62$, Table~\ref{tab:idea1-diag}), although top-variance
+frames do carry evidence once added to a uniform context (mean $e{=}0.12$, against $0.02$ for random
+frames).
+
+\paragraph{Pilot: belief-targeted second look.}
+Adding 8 frames that separate the VLM's two leading options after uniform-8 did not help
+(45.0\%), because the answer is in that pair only 65\% of the time. Letting the VLM score
+candidates instead, by adding the 8 that most reduce its uncertainty (no answer used), reached
+55.0\% against 50.0\% for 8 random candidates (60 questions; $p{=}0.38$).
+
+\paragraph{Limitations.}
+The test set is small (confidence intervals of about ${\pm}9$ points), the fixes were evaluated on
+test after the diagnosis, the VLM is the 3B model, and a VLM-grounded hit rate replaces the
+proposed human-annotated evidence subset.
+
+\subsection{Updated Research Idea}
+\label{sec:idea1-update}
+
+The midterm results change the idea in three ways. (i) Contrast between nearly identical option
+embeddings is too weak, while the VLM's own response to a frame is a strong signal. (ii) Evidence
+must be selected as a \emph{set} that covers the video. (iii) A fixed pair of options fails when the
+VLM's leading pair is wrong. We propose \textbf{VLM-distilled contrastive evidence seeking}:
+the contrast is measured by the VLM and distilled into a cheap cross-modal model (co-learning).
+
+\paragraph{Learned cross-modal evidence model.}
+On dev videos, the probe records how much adding frame $f$ to $S_0$ changes the VLM's
+log-probability of each option $o$; call this $\Delta_o(f)$. A small network $g_\phi$, with
+parameters $\phi$, cross-attends from the question and option embeddings to SigLIP's patch features
+of $f$, which keep the fine detail that a single pooled vector loses. It is trained to predict
+$\Delta_o(f)$ with a squared-error loss, plus a ranking loss that preserves the VLM's ordering of
+frames by $e(f)$. At test time $g_\phi$ replaces the VLM probes, at embedding cost.
+
+\paragraph{Belief-weighted, coverage-aware selection.}
+Let $p_t(o)$ be the VLM's current probability for option $o$ and $\hat\Delta_o(f)$ the predicted
+change. A frame's value $c_t(f)$ is the expected size of the belief shift it causes, averaging
+$|\hat\Delta_o(f)-\bar\Delta(f)|$ over options weighted by $p_t(o)$, where $\bar\Delta(f)$ is the
+$p_t$-weighted mean change. This weights every plausible option instead of a fixed pair. With
+$S_t$ the frames chosen so far and $K$ a similarity kernel over frame content and time, the next
+$b$ frames are
+\begin{equation}
+  S_{t+1}=\arg\max_{|S|\le b}\ \sum_{f\in S} c_t(f)+\beta\log\det K_{S\cup S_t},
+\end{equation}
+where the determinant term \citep{chen2018dpp} rewards diverse, temporally spread sets and $\beta$
+balances the two. Starting from uniform-8, the loop updates $p_t$ after each batch and stops once
+the VLM is confident or the budget is spent. We will compare against this midterm baseline
+(Eq.~\ref{eq:blend}) on the full test split at $k\in\{8,16,32\}$, and repeat a subset with a second
+frozen VLM to check that the distilled evidence transfers.

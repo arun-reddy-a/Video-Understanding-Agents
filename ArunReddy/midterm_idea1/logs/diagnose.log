@@ -1,0 +1,42 @@
+== where the selected frames are (k=16)
+                acc  coverage   span  near_dup  relevance_z
+method                                                    
+uniform      0.475     1.000  0.937     0.000        0.007
+relevance    0.492     0.302  0.588     0.442        2.652
+var_raw      0.392     0.296  0.615     0.464       -0.298
+blend_a0.75  0.475     0.307  0.613     0.443        2.369
+max_opt      0.467     0.314  0.616     0.425        1.815
+per_option   0.458     0.363  0.695     0.372        1.908
+
+== accuracy vs coverage within method
+      method  acc | low coverage  acc | high coverage  n_low
+  relevance               0.507                0.469     71
+    var_raw               0.388                0.400     80
+blend_a0.75               0.474                0.476     78
+    max_opt               0.427                0.533     75
+ per_option               0.403                0.558     77
+
+== what option variance measures (mean over questions)
+ rho(var,relevance)                            -0.039
+rho(var,mean_opt)                              0.032
+rho(var_z,relevance)                          -0.038
+relevance z of top-var frames                 -0.298
+top-var vote = answer                          0.308
+top-var vote = odd-one-out                     0.300
+top-var_z vote = answer                        0.300
+option text spread                             0.227
+frac frames whose best option = odd-one-out    0.234
+
+== accuracy per task type
+                       uniform  relevance  var_raw  blend_a0.75  max_opt  per_option   n
+task_type                                                                              
+Action Reasoning         0.44       0.40     0.48         0.44     0.36        0.40  25
+Action Recognition       0.56       0.56     0.44         0.44     0.56        0.56   9
+Attribute Perception     0.40       0.40     0.00         0.40     0.40        0.40   5
+Counting Problem         0.56       0.44     0.33         0.56     0.33        0.33   9
+Information Synopsis     0.68       0.58     0.42         0.47     0.63        0.68  19
+OCR Problems             0.67       0.67     0.33         0.67     0.67        0.67   3
+Object Reasoning         0.44       0.59     0.44         0.53     0.56        0.50  32
+Object Recognition       0.43       0.43     0.43         0.29     0.43        0.29   7
+Temporal Perception      0.00       0.00     0.00         0.00     0.00        0.00   1
+Temporal Reasoning       0.20       0.30     0.20         0.50     0.20        0.20  10

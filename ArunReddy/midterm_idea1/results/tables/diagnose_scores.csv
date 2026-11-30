@@ -1,0 +1,10 @@
+,0
+"rho(var,relevance)",-0.039484440645022725
+"rho(var,mean_opt)",0.03239615812162858
+"rho(var_z,relevance)",-0.03759928691524766
+relevance z of top-var frames,-0.29789307713508606
+top-var vote = answer,0.30833333333333335
+top-var vote = odd-one-out,0.3
+top-var_z vote = answer,0.3
+option text spread,0.22736857285102208
+frac frames whose best option = odd-one-out,0.23428474198637078

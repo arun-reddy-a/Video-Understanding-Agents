@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Video-MME long, test split (120 questions, 40 videos), $k{=}16$ frames, frozen VLM (Qwen2.5-VL-3B). Accuracy (\%) with 95\% bootstrap CI; Perc./Reas./Syn. are Video-MME's three categories (n=25/76/19). $p_U$, $p_V$: exact McNemar test against uniform and against option variance. Cov.: fraction of the 16 equal video segments that contain a selected frame. Fixes were evaluated on test after the diagnosis and are diagnostic ablations, not tuned methods.}
+\label{tab:idea1-main}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Method & Acc. [95\% CI] & Perc. & Reas. & Syn. & $p_U$ & $p_V$ & Cov. \\
+\midrule
+Frozen VLM, no frames & 37.5 [29.2, 45.8] & 32.0 & 39.5 & 36.8 & 0.08 & -- & -- \\
+Uniform & 47.5 [38.3, 56.7] & 48.0 & 42.1 & 68.4 & -- & 0.087 & 1.00 \\
+Question relevance & 49.2 [40.0, 58.3] & 48.0 & 47.4 & 57.9 & 0.86 & 0.050 & 0.30 \\
+\midrule
+Option variance & 39.2 [30.8, 48.3] & 32.0 & 40.8 & 42.1 & 0.09 & -- & 0.30 \\
+\textbf{Blend ($\alpha$=0.75)} (baseline) & 47.5 [38.3, 56.7] & 40.0 & 50.0 & 47.4 & 1.00 & 0.064 & 0.31 \\
+\midrule
+Variance + spread & 50.0 [40.8, 59.2] & 32.0 & 52.6 & 63.2 & 0.66 & 0.004 & 0.79 \\
+Variance, option text only & 47.5 [38.3, 56.7] & 48.0 & 48.7 & 42.1 & 1.00 & 0.031 & 0.31 \\
+Segment-strat. variance (z), option only & 50.8 [41.7, 60.0] & 44.0 & 50.0 & 63.2 & 0.52 & 0.004 & 0.97 \\
+Blend ($\alpha$=0.75) + spread & 52.5 [43.3, 61.7] & 48.0 & 50.0 & 68.4 & 0.26 & 0.005 & 0.80 \\
+\bottomrule
+\end{tabular}
+\end{table*}

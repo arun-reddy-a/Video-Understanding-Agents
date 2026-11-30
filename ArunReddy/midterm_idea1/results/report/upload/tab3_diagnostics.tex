@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Diagnostics of option-variance selection (test). Top: properties of the score. Bottom: the VLM-grounded evidence value $e(f)$ of probed frames (60 questions, 32 candidates each), and how well cheap scores rank it.}
+\label{tab:idea1-diag}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Spearman(variance, question relevance), mean over questions & -0.04 \\
+Relevance z-score of the top-16 variance frames & -0.30 \\
+Top-16 variance frames vote for the answer (chance 0.25) & 0.31 \\
+Top-16 variance frames vote for the textual odd-one-out & 0.30 \\
+\midrule
+Mean $e(f)$: top relevance / top variance / random frames & 0.148 / 0.119 / 0.020 \\
+Share of candidates with $e(f)>0.5$ (helpful) / $<-0.5$ (misleading) & 0.12 / 0.07 \\
+Spearman($e(f)$, relevance) / (variance) / (top-2 margin) & +0.02 / +0.04 / +0.07 \\
+AUC for $e(f)>0.5$: relevance / variance / max option & 0.54 / 0.57 / 0.62 \\
+\bottomrule
+\end{tabular}
+\end{table}

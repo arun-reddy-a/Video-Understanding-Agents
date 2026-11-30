@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Ablations of the selection score (test, $k{=}16$, 120 questions). Margin: mean of $\log p(o^*)-\max_{o\neq o^*}\log p(o)$ under the frozen VLM. $p_U$: McNemar vs.\ uniform (47.5\%).}
+\label{tab:idea1-ablation}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Score & Acc. (\%) & Margin & $p_U$ \\
+\midrule
+Option variance (raw), proposal & 39.2 & -0.32 & 0.09 \\
+Variance, option-centred & 40.8 & -0.53 & 0.17 \\
+Variance, option z-scored (debiased) & 40.0 & -0.54 & 0.08 \\
+Top-2 option margin & 43.3 & -0.21 & 0.42 \\
+Max option similarity & 46.7 & -0.11 & 1.00 \\
+Mean option similarity & 44.2 & -0.23 & 0.50 \\
+Per-option retrieval & 45.8 & -0.09 & 0.84 \\
+\midrule
+Segment-strat. relevance & 45.8 & -0.08 & 0.83 \\
+Segment-strat. blend & 45.8 & -0.03 & 0.82 \\
+Segment-strat. variance (z) & 48.3 & +0.10 & 1.00 \\
+Segment-strat. max option (z) & 49.2 & -0.09 & 0.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
