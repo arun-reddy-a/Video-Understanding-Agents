@@ -165,6 +165,14 @@ python final/idea3-temporal-hierarchy/scripts/acquire_extension_assets.py \
   --drive-root "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/cg_lvbench_extension"
 ```
 
+For an unattended Colab run, the committed orchestrator performs acquisition
+and both development matrices sequentially while updating
+`development_pipeline_status.json` in Drive:
+
+```bash
+python final/idea3-temporal-hierarchy/scripts/run_extension_development_colab.py
+```
+
 Then run the development sweeps. CG-Bench receives the adjacent/radius-1/2/3
 video-only and multimodal conditions; LVBench receives the four applicable
 video-only conditions:
