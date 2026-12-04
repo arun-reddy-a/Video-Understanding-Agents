@@ -23,6 +23,7 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download, list_repo_tree
 
 CG_REPO = "shuzhig/cgbench"
+MINERVA_REPO = "haonan3/MINERVA"
 LV_REPO = "lmms-eval/LVBench"
 LV_CHUNKS = tuple(f"video_chunks/videos_chunk_{number:03d}.zip" for number in range(1, 15))
 SPLIT_FILES = ("cg_val_dev", "cgbench_test", "lvbench_dev", "lvbench_test")
@@ -79,7 +80,7 @@ def split_ids(split_dir: Path, name: str) -> list[str]:
     return sorted({str(row["video"]) for row in rows})
 
 
-def repo_maps() -> tuple[dict[str, str], dict[str, str]]:
+def repo_maps() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
     videos: dict[str, str] = {}
     subtitles: dict[str, str] = {}
     for item in list_repo_tree(CG_REPO, repo_type="dataset", recursive=True):
@@ -89,7 +90,16 @@ def repo_maps() -> tuple[dict[str, str], dict[str, str]]:
             videos[Path(path).stem] = path
         elif path.startswith("subtitles/") and suffix in {".srt", ".vtt"}:
             subtitles[Path(path).stem] = path
-    return videos, subtitles
+    minerva: dict[str, str] = {}
+    for item in list_repo_tree(MINERVA_REPO, repo_type="dataset", path_in_repo="video"):
+        path = getattr(item, "path", "")
+        if Path(path).suffix.lower() not in {".mp4", ".mkv", ".webm"}:
+            continue
+        video_id = Path(path).stem
+        # Prefer MP4 when MINERVA contains multiple containers for one ID.
+        if video_id not in minerva or Path(path).suffix.lower() == ".mp4":
+            minerva[video_id] = path
+    return videos, subtitles, minerva
 
 
 def _copy_durable(source: Path, target: Path) -> None:
@@ -120,11 +130,13 @@ def _download_cg_source(video_id: str, target: Path) -> None:
 
 
 def acquire_cg(ids: list[str], local_root: Path, drive_root: Path) -> tuple[dict, list[dict]]:
-    video_map, subtitle_map = repo_maps()
+    video_map, subtitle_map, minerva_map = repo_maps()
     failures: list[dict] = []
     records: dict[str, dict] = {}
     for number, video_id in enumerate(ids, 1):
-        video = local_root / "videos" / f"{video_id}.mp4"
+        source_path = video_map.get(video_id) or minerva_map.get(video_id)
+        suffix = Path(source_path).suffix.lower() if source_path else ".mp4"
+        video = local_root / "videos" / f"{video_id}{suffix}"
         subtitle = local_root / "subtitles" / f"{video_id}.srt"
         durable_video = drive_root / "videos" / video.name
         durable_subtitle = drive_root / "subtitles" / subtitle.name
@@ -133,8 +145,9 @@ def acquire_cg(ids: list[str], local_root: Path, drive_root: Path) -> tuple[dict
                 if durable_video.is_file():
                     video.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(durable_video, video)
-                elif video_id in video_map:
-                    downloaded = Path(hf_hub_download(CG_REPO, video_map[video_id], repo_type="dataset"))
+                elif source_path:
+                    source_repo = CG_REPO if video_id in video_map else MINERVA_REPO
+                    downloaded = Path(hf_hub_download(source_repo, source_path, repo_type="dataset"))
                     video.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(downloaded, video)
                 else:
@@ -160,7 +173,11 @@ def acquire_cg(ids: list[str], local_root: Path, drive_root: Path) -> tuple[dict
                 "subtitle_path": subtitle_path, "asset_id": video_id,
                 "video_bytes": video.stat().st_size,
                 "video_sha256": sha256(video),
-                "source": "cg_mirror" if video_id in video_map else "public_source_fallback",
+                "source": (
+                    "cg_mirror" if video_id in video_map else
+                    "haonan3/MINERVA" if video_id in minerva_map else
+                    "public_source_fallback"
+                ),
             }
             print(f"[CG {number}/{len(ids)}] {video_id}: ready", flush=True)
         except Exception as exc:  # preserve a complete failure ledger
