@@ -47,8 +47,8 @@ ready for the reader/search handoff.
 
 Optional external extension:
 
-1. Stage the shared **development split only** (CG-Bench validation and/or
-   LVBench training grid) in `/content`.
+1. Stage the frozen **development split only** (`cg_val_dev`: 63 videos and
+   `lvbench_dev`: 67 videos) in `/content`.
 2. Copy `manifests/development_manifest_template.csv` to
    `/content/development_manifest.csv` and fill in local paths.
 3. Set the diagnostic radius list once, then run notebook 02. It creates the
@@ -139,23 +139,54 @@ Expected durable outputs include `stage_a_config.json`,
 isolated directory per condition under `conditions/`, and audit CSVs under
 `analysis/`.
 
-## Information needed for the optional CG-Bench/LVBench extension
+## Frozen CG-Bench/LVBench extension
 
-Provide the following before starting that extension:
+The team supplied `splits_cg_lvbench.tgz` on 4 December 2026. Its four files
+and SHA-256 values are validated before acquisition:
 
-- The exact 63 CG-Bench validation video IDs from `answer_rl`'s frozen split.
-- The matching CG-Bench question/answer records and evidence-moment annotations.
-- Confirmation that the Google/Hugging Face account has accepted CG-Bench's
-  gated access terms, plus the pinned dataset revision used by the team.
-- The exact 79 LVBench training-grid video IDs and matching question/evidence
-  records.
-- For a later external test, the separately frozen 172 CG-Bench 2+ and 25
-  LVBench evaluation video IDs.
-- A record of unavailable videos; do not silently replace or drop them.
-- Local staged paths, converted into a CSV with
-  `video_id,video_path,subtitle_path,asset_id`. Leave `subtitle_path` blank for
-  LVBench. CG-Bench subtitle paths should be present only where the frozen
-  protocol provides them.
+- `cg_val_dev`: 594 questions over 63 videos (CG-Bench train plus MINERVA).
+- `lvbench_dev`: 1,011 questions over 67 videos.
+- `cgbench_test`: 1,738 questions over 171 videos.
+- `lvbench_test`: 360 questions over 24 videos.
+
+The archive is local input and remains ignored by Git. The acquisition script
+uses the compact public CG-Bench mirror, the public MINERVA repository for the
+MINERVA portion, and the lmms-eval LVBench archive release. It records the
+source, size, and SHA-256 for every video and refuses to report completion when
+an ID is missing. CG subtitles are used only where the published mirror has a
+matching file; LVBench remains video-only.
+
+Run acquisition first:
+
+```bash
+python final/idea3-temporal-hierarchy/scripts/acquire_extension_assets.py \
+  --split-archive /content/splits_cg_lvbench.tgz \
+  --work-root /content/idea3_extension \
+  --drive-root "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/cg_lvbench_extension"
+```
+
+Then run the development sweeps. CG-Bench receives the adjacent/radius-1/2/3
+video-only and multimodal conditions; LVBench receives the four applicable
+video-only conditions:
+
+```bash
+python final/idea3-temporal-hierarchy/scripts/extension_tree_matrix.py \
+  --manifest /content/idea3_extension/manifests/cg_val_dev.csv \
+  --work-dir /content/idea3_extension/tree_work/cg_val_dev \
+  --radii 1 2 3 \
+  --output-root "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/cg_lvbench_extension/trees/cg_val_dev"
+
+python final/idea3-temporal-hierarchy/scripts/extension_tree_matrix.py \
+  --manifest /content/idea3_extension/manifests/lvbench_dev.csv \
+  --work-dir /content/idea3_extension/tree_work/lvbench_dev \
+  --radii 1 2 3 --video-only \
+  --output-root "/content/drive/MyDrive/MMML/video understanding/idea3_final_tree_results/cg_lvbench_extension/trees/lvbench_dev"
+```
+
+Do not tune on either test split. After the extension radius is frozen from
+development-only structural/evidence analysis, generate test trees with that
+recorded configuration and hand the JSON, manifests, audits, and questions to
+the search/reader side.
 
 Question files and split manifests should be versioned or checksummed. Media can
 remain outside Git and be processed sequentially through `/content`; durable

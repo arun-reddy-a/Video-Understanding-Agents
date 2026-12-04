@@ -159,8 +159,8 @@ methodological requirement. Their additional cost is small relative to decoding
 and encoding a video. Radius 2 remains the preregistered primary result; other
 radii are not used to select a better Video-MME reader score.
 
-If the frozen CG-Bench validation and LVBench training splits become available,
-the recorded radius sweep supports a development-only sensitivity analysis. This extension
+The frozen CG-Bench validation and LVBench training splits are now available.
+The recorded radius sweep supports a development-only sensitivity analysis. This extension
 may provide supporting sensitivity evidence and may nominate a setting for a
 future experiment, but it does not retroactively change the preregistered
 Video-MME radius-2 result.
@@ -418,15 +418,16 @@ configuration is frozen. A null or negative downstream result is retained.
 
 ### Phase 2B: Optional CG-Bench/LVBench development extension
 
-1. Obtain the exact frozen video IDs and question files for CG-Bench validation
-   and the LVBench training grid.
+1. Validate the supplied frozen files: CG development has 63 videos/594
+   questions and LVBench development has 67 videos/1,011 questions.
 2. Stage their media and create the local-path manifest documented in the
    README.
 3. Generate and audit the configured Stage A2 matrix using cached
    embeddings where possible.
 4. Compare the recorded radii using development evidence coverage, structural
    stability, and cost.
-5. Freeze any extension-specific setting before its external test run. Do not
+5. Freeze any extension-specific setting before the separately frozen
+   171-video CG-Bench and 24-video LVBench external test runs. Do not
    replace or relabel the preregistered Video-MME radius-2 result.
 
 ### Phase 3: Implement coverage-preserving search
