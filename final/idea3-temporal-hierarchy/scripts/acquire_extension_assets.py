@@ -13,8 +13,10 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import shutil
 import subprocess
+import sys
 import tarfile
 import time
 import zipfile
@@ -107,7 +109,10 @@ def _copy_durable(source: Path, target: Path) -> None:
     if target.is_file() and target.stat().st_size == source.stat().st_size:
         return
     temporary = target.with_suffix(target.suffix + ".part")
-    shutil.copy2(source, temporary)
+    try:
+        os.link(source, temporary)
+    except OSError:  # Drive/FUSE and cross-filesystem destinations cannot hard-link.
+        shutil.copy2(source, temporary)
     temporary.replace(target)
 
 
@@ -115,7 +120,7 @@ def _download_cg_source(video_id: str, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     template = str(target.with_suffix(".%(ext)s"))
     command = [
-        "yt-dlp", "--no-playlist", "--retries", "10", "--fragment-retries", "10",
+        sys.executable, "-m", "yt_dlp", "--no-playlist", "--retries", "10", "--fragment-retries", "10",
         "--concurrent-fragments", "4", "--no-part", "--remux-video", "mp4",
         "-f", "bestvideo[height<=480][ext=mp4]/bestvideo[height<=480]/best[height<=480]/best",
         "-o", template, f"https://www.youtube.com/watch?v={video_id}",
@@ -256,15 +261,19 @@ def main() -> None:
     parser.add_argument("--split-archive", required=True)
     parser.add_argument("--work-root", default="/content/idea3_extension")
     parser.add_argument("--drive-root", required=True)
+    parser.add_argument(
+        "--splits", nargs="+", choices=SPLIT_FILES, default=list(SPLIT_FILES),
+        help="Acquire only these frozen splits (all splits by default).",
+    )
     args = parser.parse_args()
 
     started = time.time()
     work = Path(args.work_root); drive = Path(args.drive_root)
     split_dir = safe_extract_splits(Path(args.split_archive), work / "split_bundle")
     validation = validate_splits(split_dir)
-    selections = {name: split_ids(split_dir, name) for name in SPLIT_FILES}
-    cg_ids = sorted(set(selections["cg_val_dev"]) | set(selections["cgbench_test"]))
-    lv_ids = sorted(set(selections["lvbench_dev"]) | set(selections["lvbench_test"]))
+    selections = {name: split_ids(split_dir, name) for name in args.splits}
+    cg_ids = sorted({video_id for name, ids in selections.items() if name.startswith("cg") for video_id in ids})
+    lv_ids = sorted({video_id for name, ids in selections.items() if name.startswith("lv") for video_id in ids})
 
     cg_records, failures = acquire_cg(cg_ids, work / "assets" / "cgbench", drive / "assets" / "cgbench")
     lv_records, lv_failures = acquire_lv(
