@@ -173,6 +173,21 @@ and both development matrices sequentially while updating
 python final/idea3-temporal-hierarchy/scripts/run_extension_development_colab.py
 ```
 
+For the complete, resumable overnight extension handoff, use
+`run_extension_handoff_colab.py`. It checks Drive between stages, skips outputs
+whose readiness summaries already pass, records `overnight_handoff_status.json`,
+freezes the preregistered radius 2 from development-only diagnostics, and then
+generates and audits both frozen test splits:
+
+```bash
+python final/idea3-temporal-hierarchy/scripts/run_extension_handoff_colab.py
+```
+
+Launch it as a detached process when operating through the Colab CLI. A CLI
+disconnect does not stop the process. If Colab reclaims the VM, mount Drive,
+restore the split archive in `/content`, and launch the same command again; all
+validated stages and completed per-video trees are skipped.
+
 Then run the development sweeps. CG-Bench receives the adjacent/radius-1/2/3
 video-only and multimodal conditions; LVBench receives the four applicable
 video-only conditions:
