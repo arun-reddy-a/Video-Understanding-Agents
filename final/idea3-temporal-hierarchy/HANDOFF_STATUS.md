@@ -1,6 +1,6 @@
 # Idea 3 tree handoff status
 
-Status as of 28 November 2026. `EXECUTION_PLAN.md` remains the source of truth.
+Status as of 5 December 2026. `EXECUTION_PLAN.md` remains the source of truth.
 
 ## Completed by Sanay
 
@@ -43,31 +43,18 @@ The complete generated handoff belongs at:
 
 It is usable only when `tree_handoff_summary.json` reports `ready: true`.
 
-## Optional external development boundary
+## Optional external extension
 
-The mounted Drive folder contains the smoke-test outputs but no frozen CG-Bench
-validation or LVBench training-grid media/manifest. The repository also does
-not contain the team split membership needed to reconstruct those sets.
+The frozen CG-Bench/MINERVA and LVBench split bundle was subsequently supplied
+and validated. Development processing froze radius 2 before either test split
+was generated. The complete external handoff is stored at:
 
-The optional Stage A2 sensitivity run waits for one of the following shared
-inputs:
+`MyDrive/MMML/video understanding/idea3_final_tree_results/cg_lvbench_extension`
 
-1. A CSV containing `video_id,video_path,subtitle_path,asset_id` for the frozen
-   development videos already staged in Colab/Drive; or
-2. The team-owned frozen video-ID split plus authorized dataset access.
-
-CG-Bench is gated and cannot be downloaded without the account owner accepting
-its access terms. Choosing an arbitrary LVBench subset would change the frozen
-evaluation protocol, so it was not used as a substitute.
-
-## Optional-extension continuation
-
-Once the shared manifest and media exist, run notebooks 02 and 03. Notebook 02
-generates all applicable Stage A conditions under:
-
-`MyDrive/MMML/video understanding/idea3_final_tree_results/development`
-
-Notebook 03 validates every tree and writes the combined structural summary.
-Those artifacts then support development evidence-coverage
-analysis. Any extension-specific setting is frozen before its external test
-run and does not modify the primary Video-MME result.
+The final test-tree directories are `trees/cgbench_test` and
+`trees/lvbench_test`. LVBench completed on 5 December 2026 with 24/24 videos,
+zero failures, and 24 structurally valid trees in each of the preregistered
+`adjacent_h0_video_only_r0` and `windowed_h0_video_only_r2` conditions. Its 80
+result files were independently SHA-256 compared after transfer to the shared
+Drive folder. CG-Bench and LVBench remain optional external evidence and do not
+replace the primary Video-MME evaluation.

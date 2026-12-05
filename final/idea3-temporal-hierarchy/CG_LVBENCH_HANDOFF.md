@@ -64,3 +64,13 @@ Sanay's side is complete only when all of the following are true:
 
 Until all seven gates pass, `HANDOFF_STATUS.md` must not call this extension
 complete.
+
+## Completion record
+
+The frozen test-tree generation completed on 5 December 2026. The shared Drive
+handoff contains the CG-Bench test output and the complete LVBench test output.
+For LVBench, all 24 videos completed with no failures; both
+`adjacent_h0_video_only_r0` and `windowed_h0_video_only_r2` contain 24 valid
+trees. The 80 LVBench result files were copied into `trees/lvbench_test` and
+independently hash-matched against the validated staging output. Compute was
+then terminated and Cloud project billing was disabled.
