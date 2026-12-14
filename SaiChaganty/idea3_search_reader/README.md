@@ -7,10 +7,9 @@ This folder takes that tree and, for a given question, searches it down to a
 fixed budget of frames, then evaluates those frames with the team's
 Qwen2.5-VL-7B reader.
 
-Status: this is the **midterm** version of the pipeline. It is being extended
-for the final assignment (mixing in uniform frames to fix the whole-video
-coverage gap, and giving the reader the subtitles of the picked sections) —
-not yet reflected here.
+Status: this is the **midterm** version of the pipeline. The final-report version
+(uniform + tree mixing, CLIP scoring, CG-Bench and LVBench) is in
+[`../idea3_final`](../idea3_final/README.md).
 
 ## Files
 

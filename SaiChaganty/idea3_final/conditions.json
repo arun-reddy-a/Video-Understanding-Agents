@@ -1,0 +1,67 @@
+{
+  "budget": 32,
+  "note": "Frozen before any Idea 3 final reader result. Video-MME long, 900 questions. The reader sees frames only for every condition here. The three *_mm conditions were listed before any reader result and run once subtitle scores existed (MiniLM, Colab section 8).",
+  "conditions": {
+    "uniform": {
+      "tree": null,
+      "n_uniform": 32,
+      "subtitle_search": false,
+      "role": "reproduction check against Karan's saved uniform rows"
+    },
+    "tree_old_vo": {
+      "tree": "adjacent_h0_video_only_r0",
+      "n_uniform": 0,
+      "subtitle_search": false,
+      "role": "midterm tree, tree-only"
+    },
+    "tree_new_vo": {
+      "tree": "windowed_h0_video_only_r2",
+      "n_uniform": 0,
+      "subtitle_search": false,
+      "role": "new tree, tree-only (RQ1 vs tree_old_vo)"
+    },
+    "mix8_new_vo": {
+      "tree": "windowed_h0_video_only_r2",
+      "n_uniform": 8,
+      "subtitle_search": false,
+      "role": "coverage curve"
+    },
+    "mix16_new_vo": {
+      "tree": "windowed_h0_video_only_r2",
+      "n_uniform": 16,
+      "subtitle_search": false,
+      "role": "PRIMARY: fixed 16 uniform + 16 tree (RQ2)"
+    },
+    "mix24_new_vo": {
+      "tree": "windowed_h0_video_only_r2",
+      "n_uniform": 24,
+      "subtitle_search": false,
+      "role": "coverage curve"
+    },
+    "mix16_old_vo": {
+      "tree": "adjacent_h0_video_only_r0",
+      "n_uniform": 16,
+      "subtitle_search": false,
+      "role": "does the new tree still matter after mixing"
+    },
+    "tree_old_mm": {
+      "tree": "adjacent_h0_multimodal_r0",
+      "n_uniform": 0,
+      "subtitle_search": true,
+      "role": "midterm multimodal tree, subtitle-aware search"
+    },
+    "tree_new_mm": {
+      "tree": "windowed_h0_multimodal_r2",
+      "n_uniform": 0,
+      "subtitle_search": true,
+      "role": "new multimodal tree, subtitle-aware search"
+    },
+    "mix16_new_mm": {
+      "tree": "windowed_h0_multimodal_r2",
+      "n_uniform": 16,
+      "subtitle_search": true,
+      "role": "16 uniform + 16 from the new multimodal tree with subtitle-aware search"
+    }
+  },
+  "pending_subtitle_scores": {}
+}
